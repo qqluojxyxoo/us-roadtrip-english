@@ -1,0 +1,104 @@
+{
+ "id": "ep04_dining",
+ "num": 4,
+ "title": "Tipping, Drive-Thrus & 'How Are You Guys Doing Tonight?'",
+ "duration": 92.16,
+ "lines": [
+  {
+   "t": 0.0,
+   "sp": "Maya",
+   "en": "Let's eat. You sit down at a restaurant, and within ten seconds a server bounces over: 'Hey! How are you guys doing tonight?'",
+   "zh": "开饭。你在餐厅坐下,十秒内服务员就蹦过来:「嗨!你们今晚怎么样?」"
+  },
+  {
+   "t": 2.53,
+   "sp": "Theo",
+   "en": "And here's the thing — that's not a real question. It's just a hello. You just say, 'Good, thanks, how are you?'",
+   "zh": "重点来了——那不是真问诊,就是个招呼。你回一句:「挺好的,谢谢,你呢?」"
+  },
+  {
+   "t": 14.31,
+   "sp": "Maya",
+   "en": "American service is super friendly and super chatty. Lean into it — it's not fake, it's just the vibe.",
+   "zh": "美国服务又热情又话多。顺着来——不是假客气,就是那个调调。"
+  },
+  {
+   "t": 20.46,
+   "sp": "Theo",
+   "en": "To order, skip 'I want.' Say 'Could I get the ribeye?' or 'I'll have the burger.' Way more natural.",
+   "zh": "点菜别用「I want」。说「Could I get the ribeye?」或「I'll have the burger」。地道得多。"
+  },
+  {
+   "t": 26.84,
+   "sp": "Maya",
+   "en": "Mid-meal they'll swing by: 'How's everything tasting?' Just give a thumbs up — 'It's great, thank you.'",
+   "zh": "吃到一半他们会过来:「味道怎么样?」竖个大拇指就行——「很好,谢谢。」"
+  },
+  {
+   "t": 32.26,
+   "sp": "Theo",
+   "en": "Need something? 'Could we get some more water?' or 'Can we get a refill on the iced tea?' Refills are usually free.",
+   "zh": "要东西?「能加点水吗?」或「冰茶能续杯吗?」续杯通常免费。"
+  },
+  {
+   "t": 38.3,
+   "sp": "Maya",
+   "en": "When you're done, they won't rush you. To get the bill you have to ask: 'Could we get the check?'",
+   "zh": "吃完他们不会赶你。要买单得你开口:「能给我们账单吗(the check)?」"
+  },
+  {
+   "t": 43.4,
+   "sp": "Theo",
+   "en": "Leftovers? 'Could we get a box for the rest?' Totally normal, nobody blinks.",
+   "zh": "有剩的?「剩的能打包吗?」完全正常,没人觉得奇怪。"
+  },
+  {
+   "t": 48.3,
+   "sp": "Maya",
+   "en": "Now the big one — tipping. At a sit-down restaurant, eighteen to twenty percent is the default. Not optional.",
+   "zh": "现在重头戏——小费。正餐厅,税前 18% 到 20% 是默认,不是可给可不给。"
+  },
+  {
+   "t": 54.27,
+   "sp": "Theo",
+   "en": "The check often prints suggested amounts at the bottom, so you don't even have to do the math.",
+   "zh": "账单底部常印好了建议金额,你连算都不用算。"
+  },
+  {
+   "t": 59.86,
+   "sp": "Maya",
+   "en": "Servers get paid a low base wage and live on tips, so this really matters here.",
+   "zh": "服务员底薪很低、靠小费过活,所以这事在美国是真要紧。"
+  },
+  {
+   "t": 64.55,
+   "sp": "Theo",
+   "en": "One exception — a group of six or more often has an eighteen-percent gratuity already added. Don't double-tip.",
+   "zh": "一个例外——六人以上常已自动加了 18% 服务费。别重复给。"
+  },
+  {
+   "t": 72.02,
+   "sp": "Maya",
+   "en": "Quick word on the drive-thru, 'cause the speaker is always crackly. The voice goes, 'What can I get started for you?'",
+   "zh": "顺嘴说下得来速,因为那个对讲机音质永远很糊。声音会说:「您要点什么?」"
+  },
+  {
+   "t": 77.44,
+   "sp": "Theo",
+   "en": "Didn't catch it? Just say, 'Sorry, could you repeat the total?' They hear that all day long.",
+   "zh": "没听清?直接说:「不好意思,能再说一遍总价吗?」他们一天到晚听这句。"
+  },
+  {
+   "t": 82.13,
+   "sp": "Maya",
+   "en": "Want the meal with fries and a drink? Say 'combo' or 'meal.' Just the burger? 'Just the sandwich.'",
+   "zh": "要配薯条饮料的套餐?说「combo」或「meal」。只要汉堡?「just the sandwich」。"
+  },
+  {
+   "t": 87.12,
+   "sp": "Theo",
+   "en": "And good news — at fast food and coffee counters, you do NOT need to tip. 'No tip' is totally fine.",
+   "zh": "好消息——快餐和咖啡柜台,不用给小费。点「No tip」完全没问题。"
+  }
+ ]
+}

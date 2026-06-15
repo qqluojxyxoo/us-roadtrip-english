@@ -1,0 +1,80 @@
+{
+ "id": "ep03_gas",
+ "num": 3,
+ "title": "Pump, Pay, and the ZIP-Code Trap",
+ "duration": 69.12,
+ "lines": [
+  {
+   "t": 0.63,
+   "sp": "Maya",
+   "en": "Okay, you're on the road, the tank's getting low, you pull into a gas station. In the U.S. it's almost always self-serve.",
+   "zh": "好,你上路了,油快没了,拐进一个加油站。在美国,几乎都是自助加油。"
+  },
+  {
+   "t": 24.12,
+   "sp": "Theo",
+   "en": "You swipe your card right at the pump. Easy — except for one trap that gets every foreign traveler.",
+   "zh": "你直接在油泵上刷卡。很简单——除了一个专坑外国游客的陷阱。"
+  },
+  {
+   "t": 24.42,
+   "sp": "Maya",
+   "en": "The ZIP code. The pump asks for a U.S. ZIP code, you don't have one, and the screen just says 'see cashier.'",
+   "zh": "邮编。油泵要你输美国邮编,你没有,屏幕直接蹦出「请到收银台」。"
+  },
+  {
+   "t": 24.72,
+   "sp": "Theo",
+   "en": "Don't panic. There's a simple fix, and we'll walk you right through it.",
+   "zh": "别慌。有个简单办法,我们这就带你走一遍。"
+  },
+  {
+   "t": 25.86,
+   "sp": "Maya",
+   "en": "You just go inside and tell the clerk: 'My card won't go through at the pump — it's a foreign card. Can I prepay inside?'",
+   "zh": "你进店跟店员说:「我的卡在油泵刷不了——外国卡。我能在店里预付吗?」"
+  },
+  {
+   "t": 31.41,
+   "sp": "Theo",
+   "en": "They've seen it a thousand times. They'll ask, 'Which pump?' You say, 'Pump six — put forty on it, regular.'",
+   "zh": "他们见得多了。会问:「几号泵?」你说:「6 号泵——加 40 块,普通油。」"
+  },
+  {
+   "t": 36.64,
+   "sp": "Maya",
+   "en": "'Regular' is the cheapest gas — eighty-seven. For a rental, that's all you ever need.",
+   "zh": "「Regular」就是最便宜的油——87 号。租来的车,加这个就够。"
+  },
+  {
+   "t": 40.75,
+   "sp": "Theo",
+   "en": "And if you don't pump the whole forty? The difference goes right back on your card. No loss.",
+   "zh": "没加满那 40 块?差额会退回你卡里。不亏。"
+  },
+  {
+   "t": 45.6,
+   "sp": "Maya",
+   "en": "Pro move if your phone's set up: tap to pay with Apple Pay right at the pump. It often skips the whole ZIP thing.",
+   "zh": "如果你手机设置好了有个高招:在油泵上直接用 Apple Pay 拍卡。常常能绕过整个邮编问题。"
+  },
+  {
+   "t": 52.86,
+   "sp": "Theo",
+   "en": "And just want a full tank? 'Fill it up on pump six' — three words and you're done.",
+   "zh": "只想加满?「6 号泵加满(Fill it up)」——三个词搞定。"
+  },
+  {
+   "t": 58.13,
+   "sp": "Maya",
+   "en": "One warning out west: between the parks, gas stations get rare and pricey.",
+   "zh": "西部有个提醒:几个国家公园之间,加油站又少又贵。"
+  },
+  {
+   "t": 62.89,
+   "sp": "Theo",
+   "en": "See a sign that says 'Last gas for eighty miles'? Fill up. Half a tank? Fill up anyway. Trust me.",
+   "zh": "看到牌子写「往后 80 英里没加油站」?加满。剩半箱?照样加满。听我的。"
+  }
+ ]
+}

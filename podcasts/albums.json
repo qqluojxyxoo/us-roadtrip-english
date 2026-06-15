@@ -1,0 +1,52 @@
+{
+ "albums": [
+  {
+   "id": "us-roadtrip",
+   "title": "美国之旅 · Road Trip English",
+   "subtitle": "自驾英语情景播客 · 双语跟读",
+   "cover": "us-roadtrip/cover.jpg",
+   "episodes": [
+    {
+     "id": "ep01",
+     "num": 1,
+     "title": "Touchdown: Talking Your Way Through U.S. Customs",
+     "audio": "us-roadtrip/ep01.mp3",
+     "lyrics": "us-roadtrip/ep01.json",
+     "duration": 167.92
+    },
+    {
+     "id": "ep02_rental",
+     "num": 2,
+     "title": "Keys to the Kingdom: Beating the Rental-Car Upsell",
+     "audio": "us-roadtrip/ep02_rental.mp3",
+     "lyrics": "us-roadtrip/ep02_rental.json",
+     "duration": 93.8
+    },
+    {
+     "id": "ep03_gas",
+     "num": 3,
+     "title": "Pump, Pay, and the ZIP-Code Trap",
+     "audio": "us-roadtrip/ep03_gas.mp3",
+     "lyrics": "us-roadtrip/ep03_gas.json",
+     "duration": 69.12
+    },
+    {
+     "id": "ep04_dining",
+     "num": 4,
+     "title": "Tipping, Drive-Thrus & 'How Are You Guys Doing Tonight?'",
+     "audio": "us-roadtrip/ep04_dining.mp3",
+     "lyrics": "us-roadtrip/ep04_dining.json",
+     "duration": 92.16
+    },
+    {
+     "id": "ep05_hotel",
+     "num": 5,
+     "title": "Checking In: Resort Fees, Late Checkouts & the Art of the Comp",
+     "audio": "us-roadtrip/ep05_hotel.mp3",
+     "lyrics": "us-roadtrip/ep05_hotel.json",
+     "duration": 101.52
+    }
+   ]
+  }
+ ]
+}
