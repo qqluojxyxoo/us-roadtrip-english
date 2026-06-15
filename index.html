@@ -133,6 +133,24 @@ details.sc[open] > summary .tw{transform:rotate(90deg)}
 .blk li .tag.fc{background:var(--green)} .blk li .tag.fm{background:var(--ink2)} .blk li .tag.slang{background:var(--pink)}
 .blk.note li{font-size:14px}
 .blk.note b{color:var(--ink)}
+/* advanced (long-sentence) + variation blocks */
+.blk.adv{background:color-mix(in srgb,#af52de 9%,var(--card));border-color:color-mix(in srgb,#af52de 26%,var(--line))}
+.blk.adv .h{color:#8944c0}
+.blk.var{background:color-mix(in srgb,#5e5ce6 8%,var(--card));border-color:color-mix(in srgb,#5e5ce6 26%,var(--line))}
+.blk.var .h{color:#4f4dd0}
+@media (prefers-color-scheme: dark){.blk.adv .h{color:#d8a0f5}.blk.var .h{color:#a5a3ff}}
+.blk.adv li .en{font-weight:500}
+.sit{padding:9px 0;border-top:.5px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.sit:first-of-type{border-top:0;padding-top:2px}
+.sit .sh{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#4f4dd0;margin:0 0 5px;letter-spacing:.01em}
+@media (prefers-color-scheme: dark){.sit .sh{color:#a5a3ff}}
+.sit .sh::before{content:"▸";font-size:11px}
+.sit .l{margin:3px 0;font-size:14px;line-height:1.4;padding-left:2px}
+.sit .l .zh{display:block;font-size:12px;color:var(--mut);margin-top:1px}
+.sit .l .who2{display:inline-block;font-size:10px;font-weight:800;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px;letter-spacing:.02em}
+.sit .l.them .who2{background:var(--them);color:var(--them-ink,#1c1c1e)}
+.sit .l.you .who2{background:var(--you);color:#fff}
+.adv-tag{display:inline-block;font-size:10px;font-weight:700;background:#af52de;color:#fff;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px;letter-spacing:.03em}
 kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--card);border:.5px solid var(--line);border-radius:5px;padding:1px 5px}
 /* hide language */
 body.hide-zh .zh{display:none!important}
@@ -291,6 +309,36 @@ footer{max-width:var(--maxw);margin:40px auto 0;padding:24px 20px;color:var(--mu
         <li><span class="en">别催、别显得不耐烦。一句 <b>“Take your time, no problem.”</b> 比什么都管用。</span></li>
       </ul></div>
     </div></details>
+    <details class="sc"><summary><span class="ico">⚡️</span><span class="st">进阶 · 长句 &amp; 更多情况<span class="adv-tag">加厚</span><span class="zh">流利长句 + 同场景的不同岔路</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="blk adv"><p class="h">🗣️ 长句进阶 · 流利母语者的说法</p><ul>
+        <li><span class="en">“We're here on vacation — a two-week road trip out of LA, up through the national parks and back, flying home on the 30th.”</span><span class="zh">我们来度假——从 LA 出发自驾两周，穿过几个国家公园再回来，30 号飞回去。</span></li>
+        <li><span class="en">“We're staying with a friend in LA for the first few nights, and after that it's all hotels — I've got every booking saved on my phone if you'd like to see them.”</span><span class="zh">前几晚住 LA 朋友家，之后全是酒店——预订都存手机里了，需要的话可以给您看。</span></li>
+        <li><span class="en">“This is our first time driving across the States, so we kept the itinerary pretty loose in case the weather up in Yellowstone doesn't cooperate.”</span><span class="zh">第一次在美国开这么远，所以行程留了余地，怕黄石那边天气不给力。</span></li>
+        <li><span class="en">“I work in software back in Beijing; I've taken a couple of weeks off, and I've got a letter from my employer in my bag if you need to verify anything.”</span><span class="zh">我在北京做软件，请了两周假，包里有公司证明信，您要核实我随时能拿。</span></li>
+        <li><span class="en">“I'd rather not guess what you need — just let me know and I'll get it out for you.”</span><span class="zh">我不想瞎猜您要什么——您说一声，我就给您拿出来。</span></li>
+      </ul></div>
+      <div class="blk var"><p class="h">🔀 同场景 · 更多情况</p>
+        <div class="sit"><p class="sh">被问“会不会在美国找工作”（敏感，态度要干脆）</p>
+          <p class="l them"><span class="who2">CBP</span><span class="en">Do you plan to work or look for a job while you're here?</span><span class="zh">你打算在这边工作或找工作吗？</span></p>
+          <p class="l you"><span class="who2">你</span><span class="en">No, absolutely not — this is purely a vacation. I need to be back at my job on July 2nd.</span><span class="zh">不，绝对没有——纯度假。我 7 月 2 号就得回去上班。</span></p>
+        </div>
+        <div class="sit"><p class="sh">同伴英语不好，帮答</p>
+          <p class="l you"><span class="who2">你</span><span class="en">She doesn't speak much English — do you mind if I answer for both of us, or would you like me to translate for her?</span><span class="zh">她英语不太好——我能替我俩回答吗，还是您希望我帮她翻译？</span></p>
+        </div>
+        <div class="sit"><p class="sh">带了茶叶/特产当礼物，主动确认要不要申报</p>
+          <p class="l you"><span class="who2">你</span><span class="en">I've got some packaged tea and a few sealed snacks as gifts — should I be declaring any of that?</span><span class="zh">我带了点包装茶叶和密封零食当礼物——这些需要申报吗？</span></p>
+          <p class="l them"><span class="who2">CBP</span><span class="en">Tea's fine, as long as it's commercially sealed. You're good.</span><span class="zh">茶没问题，只要是商业密封的。可以过。</span></p>
+        </div>
+        <div class="sit"><p class="sh">kiosk 小票打了个 X / 被分流</p>
+          <p class="l them"><span class="who2">CBP</span><span class="en">The machine flagged you — it's random, nothing to worry about. Step over to that line for me.</span><span class="zh">机器把你标出来了——随机的，别担心。到那边队伍去。</span></p>
+          <p class="l you"><span class="who2">你</span><span class="en">Of course, no problem at all.</span><span class="zh">当然，完全没问题。</span></p>
+        </div>
+        <div class="sit"><p class="sh">被问现金（接近但低于上限）</p>
+          <p class="l you"><span class="who2">你</span><span class="en">We're carrying about eight thousand in cash between the two of us — under the limit, but I wanted to mention it up front.</span><span class="zh">我俩一共带了大约八千现金——没超限，但我想先主动说明。</span></p>
+        </div>
+      </div>
+    </div></details>
   </section>
 
   <!-- ===================== CH 2 ===================== -->
@@ -369,6 +417,35 @@ footer{max-width:var(--maxw);margin:40px auto 0;padding:24px 20px;color:var(--mu
         <li><span class="en">还车口找不到人：直接停到 “Rental Return”，钥匙留车，行李拿走，收据稍后到邮箱。</span></li>
       </ul></div>
     </div></details>
+    <details class="sc"><summary><span class="ico">⚡️</span><span class="st">进阶 · 长句 &amp; 更多情况<span class="adv-tag">加厚</span><span class="zh">流利长句 + 同场景的不同岔路</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="blk adv"><p class="h">🗣️ 长句进阶 · 流利母语者的说法</p><ul>
+        <li><span class="en">“I appreciate the offer, but I'm fully covered through my credit card, so I'll be declining all the optional coverage today.”</span><span class="zh">谢谢你推荐，不过我信用卡自带全险，今天所有可选保险都不要了。</span></li>
+        <li><span class="en">“Before I sign, could you break down the total daily rate for me — base rate, taxes, airport fees, all of it — so there are no surprises when I return it?”</span><span class="zh">签之前能帮我拆一下每天的总价吗——基础租金、税、机场费，全部——免得还车时有意外。</span></li>
+        <li><span class="en">“I'd like it noted on the contract that I declined the loss-damage waiver and all add-ons, just so we're both on the same page.”</span><span class="zh">麻烦在合同上注明我拒绝了车损险和所有附加项，咱俩都有数。</span></li>
+        <li><span class="en">“There's already a scuff on the rear bumper and a chip in the windshield — can you log both as pre-existing before I drive off?”</span><span class="zh">后保险杠有道蹭痕、挡风玻璃有个小坑——开走前能都记成原有损伤吗？</span></li>
+        <li><span class="en">“If I end up returning it a couple of hours late, how does that work — do you charge by the hour, or does it tip into a full extra day?”</span><span class="zh">万一我晚还几小时怎么算——按小时收，还是直接算多一天？</span></li>
+      </ul></div>
+      <div class="blk var"><p class="h">🔀 同场景 · 更多情况</p>
+        <div class="sit"><p class="sh">柜员反复劝保（第二轮升级话术）</p>
+          <p class="l them"><span class="who2">Hertz</span><span class="en">I really would feel better if you took at least the basic protection — these freeways can get hairy.</span><span class="zh">我还是建议你至少加个基础险——这些高速有时挺险的。</span></p>
+          <p class="l you"><span class="who2">你</span><span class="en">I hear you, and I appreciate the concern, but I've got it covered. Let's go ahead without it.</span><span class="zh">我懂，谢谢你关心，但我有保障。就不加了，咱继续吧。</span></p>
+        </div>
+        <div class="sit"><p class="sh">想确认升级是不是真免费</p>
+          <p class="l you"><span class="who2">你</span><span class="en">You mentioned an upgrade — is that complimentary, or would it bump up my daily rate? If there's any charge, I'm happy with what I booked.</span><span class="zh">你提到升级——是免费的，还是会涨每天的价？要加钱的话，我就用我订的那台。</span></p>
+        </div>
+        <div class="sit"><p class="sh">押金把卡刷爆/额度担心</p>
+          <p class="l you"><span class="who2">你</span><span class="en">What's the exact hold you're placing, and roughly when does it drop off? I just want to make sure it doesn't eat up my whole limit.</span><span class="zh">你具体押多少、大概什么时候解冻？我就想确认别把我额度占满。</span></p>
+        </div>
+        <div class="sit"><p class="sh">柜员要 IDP（国际驾照），你只有翻译件</p>
+          <p class="l them"><span class="who2">Hertz</span><span class="en">Do you have an international driving permit?</span><span class="zh">你有国际驾照吗？</span></p>
+          <p class="l you"><span class="who2">你</span><span class="en">I have my Chinese license with a certified English translation — Hertz accepts that. Here's both.</span><span class="zh">我有中国驾照加认证英文翻译件——Hertz 是认的。两个都在这儿。</span></p>
+        </div>
+        <div class="sit"><p class="sh">拿到车发现油不满 / 有未记录的损伤</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Hey, before I leave — the tank's only at three-quarters and there's a dent that's not on my sheet. Can we fix the paperwork now?</span><span class="zh">嘿，走之前——油只有四分之三，还有个凹痕没记在单上。现在能更正吗？</span></p>
+        </div>
+      </div>
+    </div></details>
   </section>
 
   <!-- ===================== CH 3 ===================== -->
@@ -430,6 +507,33 @@ footer{max-width:var(--maxw);margin:40px auto 0;padding:24px 20px;color:var(--mu
         <li><span class="en">很多加油站充气机要投 <b>quarters 25 美分硬币</b>，备点硬币；不少州法律规定加油客可免费用气，开口问。</span></li>
         <li><span class="en">胎压：路上看仪表盘 <b>TPMS ⚠️</b> 黄灯，或车门内侧贴纸标的 PSI（一般 33-36）。问 “What's the recommended PSI?” 看车门贴纸最准。</span></li>
       </ul></div>
+    </div></details>
+    <details class="sc"><summary><span class="ico">⚡️</span><span class="st">进阶 · 长句 &amp; 更多情况<span class="adv-tag">加厚</span><span class="zh">流利长句 + 油站各种岔路</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="blk adv"><p class="h">🗣️ 长句进阶 · 流利母语者的说法</p><ul>
+        <li><span class="en">“My card keeps getting rejected at the pump because it's foreign and won't take a US ZIP — is there any way you can just run it inside for whatever I pump?”</span><span class="zh">我卡是外国的、识别不了美国邮编，泵上一直刷不过——能不能在店里按我实际加的量给我结？</span></li>
+        <li><span class="en">“Can you authorize sixty on pump four, and if I don't use it all, the difference goes back automatically, right?”</span><span class="zh">4 号泵授权 60，没用完的会自动退回，对吧？</span></li>
+        <li><span class="en">“I'm returning a rental tonight, so I need to top it off completely and grab a printed receipt with the address on it — does this station print those?”</span><span class="zh">今晚要还租车，得加到全满并拿一张带地址的纸质小票——你们这能打吗？</span></li>
+        <li><span class="en">“We've got a long stretch with no services coming up, so I'm gonna fill it all the way up and hit the restroom before we head out.”</span><span class="zh">前面有一长段没补给点，我加满油、上个洗手间再出发。</span></li>
+      </ul></div>
+      <div class="blk var"><p class="h">🔀 同场景 · 更多情况</p>
+        <div class="sit"><p class="sh">油泵卡死/不出油</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Pump seven won't start even after you turned it on — the screen just says “please wait.” Can you reset it?</span><span class="zh">7 号泵你开了也不出油——屏幕一直显示“请稍候”。能重置一下吗？</span></p>
+        </div>
+        <div class="sit"><p class="sh">差点加错油（确认油号）</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Quick sanity check — this is a gas engine, not diesel, so I want the regular 87, the green handle's diesel, right?</span><span class="zh">确认一下——这是汽油车不是柴油，我加 87 普通，绿把手是柴油对吧？</span></p>
+          <p class="l them"><span class="who2">店员</span><span class="en">Right, green's diesel. Black handle, 87, you're good.</span><span class="zh">对，绿的是柴油。黑把手 87，没错。</span></p>
+        </div>
+        <div class="sit"><p class="sh">想用 Apple Pay 绕过邮编</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Does this pump take Apple Pay? Tapping my phone usually gets around the whole ZIP-code thing.</span><span class="zh">这泵能用 Apple Pay 吗？拍手机一般就能绕过邮编那一关。</span></p>
+        </div>
+        <div class="sit"><p class="sh">预付多了要退差额</p>
+          <p class="l you"><span class="who2">你</span><span class="en">I prepaid forty but it only took thirty-two to fill — can you refund the difference to the same card?</span><span class="zh">我预付了 40 但加满只用了 32——差额能退回原卡吗？</span></p>
+        </div>
+        <div class="sit"><p class="sh">借洗手间钥匙 + 充气</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Could I grab the restroom key, and is the air pump out back free if I'm buying gas?</span><span class="zh">能拿下洗手间钥匙吗？我加油的话后面打气机免费吗？</span></p>
+        </div>
+      </div>
     </div></details>
   </section>
 
@@ -534,6 +638,42 @@ footer{max-width:var(--maxw);margin:40px auto 0;padding:24px 20px;color:var(--mu
         <li><span class="en">名字难拼直接给个英文缩写或简单名，没人介意。取餐听<b>叫名字</b>或看杯子。</span></li>
         <li><span class="en">柜台咖啡<b>给不给小费随意</b>。iPad 弹 $1 / 15% / No tip——点 No tip 不失礼，但如果定制复杂、店员友好，丢 $1 是 nice gesture。</span></li>
       </ul></div>
+    </div></details>
+    <details class="sc"><summary><span class="ico">⚡️</span><span class="st">进阶 · 长句 &amp; 更多情况<span class="adv-tag">高频加厚</span><span class="zh">流利长句 + 一天三餐的各种岔路</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="blk adv"><p class="h">🗣️ 长句进阶 · 流利母语者的说法</p><ul>
+        <li><span class="en">“We're not in a huge rush, but we do have a show at nine — do you think we'd be able to order, eat, and be out of here by, say, a quarter to eight?”</span><span class="zh">我们不太赶，但 9 点有场演出——你看我们点单、吃完、大概 7:45 前能走得了吗？</span></li>
+        <li><span class="en">“Could you give us a sec? We're still deciding between the ribeye and the salmon, and we might split a starter to go with it.”</span><span class="zh">能再给我们点时间吗？还在肋眼和三文鱼之间纠结，可能再分一个前菜配着。</span></li>
+        <li><span class="en">“Whatever's the most popular thing here that isn't too heavy — that's what I'm in the mood for.”</span><span class="zh">你们这儿最受欢迎、又不太腻的那个——我就想吃那种。</span></li>
+        <li><span class="en">“She's got a shellfish allergy, so I just want to double-check there's no shrimp or crab anywhere in that dish, even in the sauce.”</span><span class="zh">她对贝类过敏，我想再确认这道菜里没有虾蟹，连酱里也不能有。</span></li>
+        <li><span class="en">“Everything was great, honestly — could we get the check whenever you get a chance, and box up whatever's left?”</span><span class="zh">说实话都很好——方便时给我们账单就行，剩的帮忙打包。</span></li>
+        <li><span class="en">“I think there might be a mistake on the bill — we never ordered the second appetizer. Could you take another look?”</span><span class="zh">账单好像有点问题——我们没点第二个前菜。能再核对下吗？</span></li>
+      </ul></div>
+      <div class="blk var"><p class="h">🔀 同场景 · 更多情况</p>
+        <div class="sit"><p class="sh">没订位、问等位多久</p>
+          <p class="l you"><span class="who2">你</span><span class="en">We don't have a reservation — how long's the wait for two? Is it quicker if we sit at the bar?</span><span class="zh">我们没订位——两个人要等多久？坐吧台是不是快点？</span></p>
+          <p class="l them"><span class="who2">Host</span><span class="en">About twenty-five minutes for a table, but the bar's first-come — grab a seat if you see one.</span><span class="zh">桌子大概等 25 分钟，吧台先到先得——看到空位就坐。</span></p>
+        </div>
+        <div class="sit"><p class="sh">菜上错/不熟，礼貌退回</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Sorry to be a pain — I ordered this medium but it came out pretty rare. Would you mind throwing it back on for a bit?</span><span class="zh">不好意思添麻烦——我点的五分熟，但这个挺生的。能再煎一会儿吗？</span></p>
+          <p class="l them"><span class="who2">Server</span><span class="en">Oh no, I'm sorry about that — I'll get that fixed right away.</span><span class="zh">哎呀抱歉——我马上给你弄好。</span></p>
+        </div>
+        <div class="sit"><p class="sh">点单定制（无麸质/换配菜/酱另上）</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Can I do that gluten-free, sub the bun for lettuce, and get the dressing on the side?</span><span class="zh">这个能做成无麸质、面包换生菜、酱单独上吗？</span></p>
+        </div>
+        <div class="sit"><p class="sh">问 happy hour / 当日特餐</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Are you still running happy hour, or did we just miss it? And is there a special tonight?</span><span class="zh">happy hour 还有吗，还是我们刚错过？今晚有特餐吗？</span></p>
+        </div>
+        <div class="sit"><p class="sh">分单/AA（各付各的）</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Could you split this down the middle on two cards? Same amount on each is fine.</span><span class="zh">能平摊到两张卡上吗？每张一样多就行。</span></p>
+        </div>
+        <div class="sit"><p class="sh">打包带走 / 外带电话点单</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Hi, I'd like to place a to-go order for pickup in about twenty minutes — is now a good time?</span><span class="zh">嗨，我想点个外带，大概 20 分钟后来取——现在方便点吗？</span></p>
+        </div>
+        <div class="sit"><p class="sh">服务员一直不来，礼貌招呼</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Excuse me — when you get a second, could we flag down our server? We're ready to order.</span><span class="zh">不好意思——有空帮我们叫下服务员好吗？我们能点单了。</span></p>
+        </div>
+      </div>
     </div></details>
   </section>
 
@@ -643,6 +783,36 @@ footer{max-width:var(--maxw);margin:40px auto 0;padding:24px 20px;color:var(--mu
         <li><span class="en">寄存行李 = <b>“hold / store our bags”</b>；取行李的牌叫 <b>claim ticket / luggage tag</b>。取回时给 bell desk <b>$1-2/件</b> 小费。</span></li>
         <li><span class="en">提前到没房：<b>“early check-in”</b>（看运气，免费但不保证）；想晚走：<b>“late checkout”</b>。标准入住一般 <b>3 PM</b>、退房 <b>11 AM-12 PM</b>。</span></li>
       </ul></div>
+    </div></details>
+    <details class="sc"><summary><span class="ico">⚡️</span><span class="st">进阶 · 长句 &amp; 更多情况<span class="adv-tag">高频加厚</span><span class="zh">流利长句 + 住店的各种岔路</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="blk adv"><p class="h">🗣️ 长句进阶 · 流利母语者的说法</p><ul>
+        <li><span class="en">“I know it's before three, but if there's any chance a non-smoking king has opened up early, we'd really appreciate getting in — we've been driving since dawn.”</span><span class="zh">我知道还没到 3 点，但要是有间无烟大床房提前空出来，能让我们先入住就太好了——我们天没亮就开车了。</span></li>
+        <li><span class="en">“Could you walk me through exactly what the resort fee covers? If we're paying forty-four a night, I at least want to make sure we're using the pool and the gym.”</span><span class="zh">能给我讲清度假费到底含什么吗？每晚交 44，我至少想确认泳池健身房我们用得上。</span></li>
+        <li><span class="en">“We've got an early start tomorrow, so would it be possible to settle the bill tonight and just leave the key in the room when we head out?”</span><span class="zh">我们明天一早出发，能今晚先把账结了、走的时候钥匙留房里就行吗？</span></li>
+        <li><span class="en">“There's a charge on here I don't recognize — looks like a minibar item, but we never touched it. Could you take that off?”</span><span class="zh">账单上有笔我不认识的费用——像是迷你吧的，但我们没动过。能划掉吗？</span></li>
+        <li><span class="en">“The room above us has been stomping around since midnight — I hate to complain, but is there any chance you could move us or have a word with them?”</span><span class="zh">楼上从半夜就一直咚咚响——我也不想投诉，但能给我们换个房，或者跟他们说一声吗？</span></li>
+      </ul></div>
+      <div class="blk var"><p class="h">🔀 同场景 · 更多情况</p>
+        <div class="sit"><p class="sh">续住一晚 / 临时改计划</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Our plans shifted — any chance we could extend one more night, and stay in the same room so we don't have to repack?</span><span class="zh">我们计划变了——能再续一晚吗？最好同一间房，免得重新收拾。</span></p>
+        </div>
+        <div class="sit"><p class="sh">房卡失灵 / 锁在门外</p>
+          <p class="l you"><span class="who2">你</span><span class="en">My key card stopped working — it won't turn green. Could you re-key it? Room 1812, and here's my ID.</span><span class="zh">我房卡失灵了——不变绿。能重做一张吗？1812 房，证件给你。</span></p>
+        </div>
+        <div class="sit"><p class="sh">要求叫醒 / 前台打印登机牌</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Could we get a wake-up call at 5:30, and would you be able to print a couple of boarding passes for us at the desk?</span><span class="zh">能安排 5:30 叫醒吗？另外前台能帮我们打两张登机牌吗？</span></p>
+        </div>
+        <div class="sit"><p class="sh">停车找不到 / 代客取车</p>
+          <p class="l you"><span class="who2">你</span><span class="en">We valeted last night — here's the ticket. No rush, but could you have it pulled around in about ten minutes?</span><span class="zh">昨晚代客泊的——票给你。不急，大概 10 分钟后帮我把车开过来行吗？</span></p>
+        </div>
+        <div class="sit"><p class="sh">房间没收拾 / 缺备品</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Housekeeping skipped us today — could we get the room made up, plus extra towels and a couple of coffee pods?</span><span class="zh">今天客房没打扫我们房——能收拾一下吗？再加点毛巾和几颗咖啡胶囊。</span></p>
+        </div>
+        <div class="sit"><p class="sh">退房后行李寄存 + 用泳池</p>
+          <p class="l you"><span class="who2">你</span><span class="en">We're checked out but our flight's not till tonight — can you hold our bags, and are we still okay to use the pool?</span><span class="zh">我们退房了但航班今晚才走——能寄存行李吗？还能用泳池吗？</span></p>
+        </div>
+      </div>
     </div></details>
   </section>
 
@@ -839,6 +1009,31 @@ footer{max-width:var(--maxw);margin:40px auto 0;padding:24px 20px;color:var(--mu
         <li><span class="en">体育博彩区 = <b>sportsbook</b>，下注说 “I'd like to put $50 on the Lakers, point spread.” 不懂就让柜员帮你 “Can you walk me through this bet?”</span></li>
       </ul></div>
     </div></details>
+    <details class="sc"><summary><span class="ico">⚡️</span><span class="st">进阶 · 长句 &amp; 更多情况<span class="adv-tag">加厚</span><span class="zh">流利长句 + 赌场秀场的各种岔路</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="blk adv"><p class="h">🗣️ 长句进阶 · 流利母语者的说法</p><ul>
+        <li><span class="en">“I'm pretty new to the table — would you mind walking me through the minimums and how the side bets work before I jump in?”</span><span class="zh">我对这桌不太熟——下注前你能给我讲讲最低注和边注怎么玩吗？</span></li>
+        <li><span class="en">“We're only in town for one night, so we're not chasing comps — just here to have a good time and maybe catch a show later.”</span><span class="zh">我们就待一晚，不冲着 comp——就来玩开心点，可能晚点看场秀。</span></li>
+        <li><span class="en">“Is there any way to swap these for two seats a little more toward the center? I'm happy to pay the difference if it's an upgrade.”</span><span class="zh">能不能换两个稍微靠中间的座位？要是升级我乐意补差价。</span></li>
+        <li><span class="en">“We'd rather skip the bottle service and just do general admission — what's the cover, and how long's the line looking right now?”</span><span class="zh">我们不想订桌，就买普通票——门票多少？现在队排多长？</span></li>
+      </ul></div>
+      <div class="blk var"><p class="h">🔀 同场景 · 更多情况</p>
+        <div class="sit"><p class="sh">老虎机中了要兑奖 / 出税表</p>
+          <p class="l them"><span class="who2">Attendant</span><span class="en">Nice hit! Anything over twelve hundred, I'll need your ID and a tax form before I can pay it out.</span><span class="zh">中得好！超过 1200 的，付钱前我得要你证件并填张税表。</span></p>
+          <p class="l you"><span class="who2">你</span><span class="en">Sure — I'm a foreign visitor, here's my passport. Does the tax get withheld up front?</span><span class="zh">好——我是外国游客，护照给你。税是当场预扣吗？</span></p>
+        </div>
+        <div class="sit"><p class="sh">秀场迟到被拦</p>
+          <p class="l them"><span class="who2">Usher</span><span class="en">The show's already started — I'll have to seat you at the next break so we don't disturb the others.</span><span class="zh">演出开始了——为不打扰别人，我得等下一个换场点再带你入座。</span></p>
+          <p class="l you"><span class="who2">你</span><span class="en">No problem at all, we'll wait right here.</span><span class="zh">完全没问题，我们就在这儿等。</span></p>
+        </div>
+        <div class="sit"><p class="sh">招酒水但只想要无酒精</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Could I just get a club soda with lime, and a regular Coke for her? We're driving early tomorrow.</span><span class="zh">给我来杯苏打水加青柠、她要杯可乐就行？我们明天一早还要开车。</span></p>
+        </div>
+        <div class="sit"><p class="sh">想离桌休息但保留位子</p>
+          <p class="l you"><span class="who2">你</span><span class="en">I'm gonna step away for a bit — can you mark my spot, or should I color up and come back later?</span><span class="zh">我离开一会儿——能帮我留位吗，还是我换成大筹码待会儿再来？</span></p>
+        </div>
+      </div>
+    </div></details>
   </section>
 
   <!-- ===================== CH 8 ===================== -->
@@ -968,6 +1163,31 @@ footer{max-width:var(--maxw);margin:40px auto 0;padding:24px 20px;color:var(--mu
         <li><span class="en">“Heads up” = 提个醒；“quiet hours” = 安静时段。木屋区夜里很黑，备个手电/手机灯。</span></li>
       </ul></div>
     </div></details>
+    <details class="sc"><summary><span class="ico">⚡️</span><span class="st">进阶 · 长句 &amp; 更多情况<span class="adv-tag">加厚</span><span class="zh">流利长句 + 公园里的各种岔路</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="blk adv"><p class="h">🗣️ 长句进阶 · 流利母语者的说法</p><ul>
+        <li><span class="en">“If we've only got one full day in the park, what would you do — is it worth racing to Old Faithful, or are we better off focusing on the Grand Prismatic and the canyon?”</span><span class="zh">如果园里只有完整一天，你会怎么安排——值得赶去老忠实，还是专心看大棱镜和大峡谷更好？</span></li>
+        <li><span class="en">“We're staying at the Lake Lodge cabins tonight — given the construction near Madison, what's the smartest loop so we're not backtracking?”</span><span class="zh">我们今晚住 Lake Lodge——考虑到 Madison 那段施工，怎么走环线最省、不绕回头路？</span></li>
+        <li><span class="en">“We spotted a bear from the car and pulled over, but we stayed inside and kept our distance — was that the right call?”</span><span class="zh">我们在车里看到熊就靠边停了，但一直没下车、保持距离——这样做对吗？</span></li>
+        <li><span class="en">“There's no cell service out here, so if something happens on a trail, what's the protocol — nearest ranger station, or is there an emergency line that works?”</span><span class="zh">这儿没信号，万一在步道上出事，流程是啥——最近的巡护站，还是有能打通的紧急电话？</span></li>
+      </ul></div>
+      <div class="blk var"><p class="h">🔀 同场景 · 更多情况</p>
+        <div class="sit"><p class="sh">堵野牛群（bison jam）问要等多久</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Any idea how long this bison jam usually takes to clear? We've got cabins to check into before dark.</span><span class="zh">这野牛堵路一般多久能散？我们天黑前得去办木屋入住。</span></p>
+          <p class="l them"><span class="who2">Ranger</span><span class="en">Could be ten minutes, could be forty — just hang back, don't honk, and let 'em move on their own.</span><span class="zh">可能十分钟，也可能四十——往后退着等，别按喇叭，让它们自己走。</span></p>
+        </div>
+        <div class="sit"><p class="sh">看到游客太靠近动物（替自己提醒）</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Honey, let's back up — we're way closer than twenty-five yards and that bull looks agitated.</span><span class="zh">亲，咱往后退——离得远不止 25 码了，那头公牛看着烦躁。</span></p>
+        </div>
+        <div class="sit"><p class="sh">买防熊喷雾 + 问徒步安全</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Do you sell bear spray here, and is the trail to the lower falls safe to do on our own this time of day?</span><span class="zh">你们卖防熊喷雾吗？这个点我们自己走到下瀑布那条道安全吗？</span></p>
+        </div>
+        <div class="sit"><p class="sh">道路临时封闭，问绕行</p>
+          <p class="l them"><span class="who2">Ranger</span><span class="en">Dunraven Pass is closed for weather — you'll have to go the long way around through Norris.</span><span class="zh">Dunraven 山口因天气封了——你们得绕远走 Norris。</span></p>
+          <p class="l you"><span class="who2">你</span><span class="en">Got it — how much extra drive time should we budget for that detour?</span><span class="zh">明白——这段绕行大概要多算多少时间？</span></p>
+        </div>
+      </div>
+    </div></details>
   </section>
 
   <!-- ===================== CH 10 ===================== -->
@@ -1006,6 +1226,28 @@ footer{max-width:var(--maxw);margin:40px auto 0;padding:24px 20px;color:var(--mu
         <li><span class="en">洗手间问 <b>“restroom”</b> 最礼貌（别用 toilet/WC）。加油站、麦当劳、星巴克都可借用。</span></li>
         <li><span class="en">美国可<b>红灯右转</b>（除非有 “No turn on right” 牌），<b>四向停牌 4-way stop 谁先到谁先走</b>，<b>校车闪红灯停车你必须停</b>——这几条考验老司机。</span></li>
       </ul></div>
+    </div></details>
+    <details class="sc"><summary><span class="ico">⚡️</span><span class="st">进阶 · 长句 &amp; 更多情况<span class="adv-tag">加厚</span><span class="zh">流利长句 + 问路的各种岔路</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="blk adv"><p class="h">🗣️ 长句进阶 · 流利母语者的说法</p><ul>
+        <li><span class="en">“My GPS is sending me in circles and there's no signal out here — could you point me toward the I-15 on-ramp going north?”</span><span class="zh">导航把我绕圈了、这儿又没信号——能给我指下往北上 15 号的匝道吗？</span></li>
+        <li><span class="en">“We're trying to get to the Lake Lodge cabins before the front desk closes — roughly how long is that from here if the roads are clear?”</span><span class="zh">我们想在前台关门前赶到 Lake Lodge 木屋——路况好的话从这儿大概要多久？</span></li>
+        <li><span class="en">“Is there a quicker back way, or should I just stick to the highway and not try to be clever about it?”</span><span class="zh">有更快的小路吗，还是我老实走高速、别耍小聪明？</span></li>
+      </ul></div>
+      <div class="blk var"><p class="h">🔀 同场景 · 更多情况</p>
+        <div class="sit"><p class="sh">没听清，请对方重说/比划</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Sorry, I didn't catch all that — so it's left at the second light, then how far until I turn again?</span><span class="zh">抱歉没全听清——是第二个灯左转，那再开多远又要转？</span></p>
+        </div>
+        <div class="sit"><p class="sh">确认走过头的标志物</p>
+          <p class="l you"><span class="who2">你</span><span class="en">And just so I know I haven't gone too far — what's the last landmark I'd see right before it?</span><span class="zh">为确认没走过——快到之前我会看到的最后一个标志物是什么？</span></p>
+        </div>
+        <div class="sit"><p class="sh">问最近的洗手间/ATM/药店</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Is there anywhere close by with a clean restroom and maybe an ATM — a gas station or a fast-food place?</span><span class="zh">附近有干净洗手间、最好还有取款机的地方吗——加油站或快餐店？</span></p>
+        </div>
+        <div class="sit"><p class="sh">堵车/封路问绕行</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Traffic's backed up solid ahead — is there a way around it, or am I better off just waiting it out?</span><span class="zh">前面堵死了——有路绕吗，还是我老实等着更好？</span></p>
+        </div>
+      </div>
     </div></details>
   </section>
 
@@ -1058,6 +1300,30 @@ footer{max-width:var(--maxw);margin:40px auto 0;padding:24px 20px;color:var(--mu
         <li><span class="en">退 = <b>return / refund</b>，换 = <b>exchange / swap</b>。“refund to the original card” = 退回原卡。</span></li>
         <li><span class="en">没小票有时也能退成<b>店内积分（store credit / gift card）</b>。问 “Can I return without a receipt?”</span></li>
       </ul></div>
+    </div></details>
+    <details class="sc"><summary><span class="ico">⚡️</span><span class="st">进阶 · 长句 &amp; 更多情况<span class="adv-tag">加厚</span><span class="zh">流利长句 + 购物的各种岔路</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="blk adv"><p class="h">🗣️ 长句进阶 · 流利母语者的说法</p><ul>
+        <li><span class="en">“I'm trying to find something specific and I've walked every aisle — do you happen to know if you carry travel-size sunscreen and any motion-sickness tablets?”</span><span class="zh">我在找个特定东西、货架都逛遍了——你们有没有旅行装防晒和晕车药？</span></li>
+        <li><span class="en">“The shelf tag says it's on sale but it rang up full price — would you mind doing a price check before I pay?”</span><span class="zh">货架标签写着特价但结账是原价——付钱前能帮我查下价吗？</span></li>
+        <li><span class="en">“We're stocking up for a long drive with no stores along the way, so we're grabbing a lot of water and snacks — is it cheaper by the case?”</span><span class="zh">我们要为一段没补给的长途囤货，水和零食拿得多——整箱买更便宜吗？</span></li>
+      </ul></div>
+      <div class="blk var"><p class="h">🔀 同场景 · 更多情况</p>
+        <div class="sit"><p class="sh">缺货问后仓 / 何时补</p>
+          <p class="l you"><span class="who2">你</span><span class="en">The shelf's empty — any chance you've got more in the back, or do you know when you're getting restocked?</span><span class="zh">货架空了——后仓还有吗，或者知道什么时候补货？</span></p>
+        </div>
+        <div class="sit"><p class="sh">熟食/现切柜台点单</p>
+          <p class="l you"><span class="who2">你</span><span class="en">Could I get half a pound of the turkey, sliced thin, and are there any samples of that cheese?</span><span class="zh">火鸡肉来半磅、切薄点，那个芝士能试吃吗？</span></p>
+        </div>
+        <div class="sit"><p class="sh">自助结账出错叫人</p>
+          <p class="l you"><span class="who2">你</span><span class="en">The machine froze on me — it says “unexpected item in the bagging area” but I scanned everything.</span><span class="zh">机器卡住了——提示“称重区有异常物品”，但我都扫了。</span></p>
+          <p class="l them"><span class="who2">Staff</span><span class="en">No worries, let me clear that for you.</span><span class="zh">没事，我帮你清除。</span></p>
+        </div>
+        <div class="sit"><p class="sh">买酒被查 ID（只带护照）</p>
+          <p class="l them"><span class="who2">Cashier</span><span class="en">I can't take a foreign driver's license for alcohol — do you have a passport on you?</span><span class="zh">买酒不能用外国驾照——你带护照了吗？</span></p>
+          <p class="l you"><span class="who2">你</span><span class="en">I do, here you go — I'm visiting from China.</span><span class="zh">带了，给你——我从中国来旅游的。</span></p>
+        </div>
+      </div>
     </div></details>
   </section>
 
@@ -1194,6 +1460,36 @@ footer{max-width:var(--maxw);margin:40px auto 0;padding:24px 20px;color:var(--mu
         <li><span class="en">收尾不用复杂：<b>“Have a good one!” / “Take care!” / “Safe travels!”</b> 三选一，转身就走，毫不尴尬。</span></li>
         <li><span class="en"><b>话题安全区</b>：天气、风景、行程、运动、狗、吃的。<b>避雷</b>：政治、宗教、收入、年龄、体重——美国人对这些很敏感。</span></li>
       </ul></div>
+    </div></details>
+    <details class="sc"><summary><span class="ico">⚡️</span><span class="st">进阶 · 长句 &amp; 更多情况<span class="adv-tag">高频加厚</span><span class="zh">能聊深一点的长句 + 各种搭话岔路</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="blk adv"><p class="h">🗣️ 长句进阶 · 聊得更深一点</p><ul>
+        <li><span class="en">“Honestly, the scale out here is what gets me — back home everything's packed in tight, and you can drive for an hour here and barely see another car.”</span><span class="zh">说实话最震撼我的是这边的尺度——我们那儿啥都挤得满满当当，这儿能开一小时都见不着几辆车。</span></li>
+        <li><span class="en">“We've been on the road about a week now, and Yellowstone's been the highlight by a mile — though I wasn't ready for how cold it gets at night.”</span><span class="zh">我们上路大概一周了，黄石是目前最大的亮点——不过我没料到那儿晚上那么冷。</span></li>
+        <li><span class="en">“If you had one afternoon in this town and wanted to eat where the locals actually eat, where would you send us?”</span><span class="zh">如果你只有一个下午、又想吃本地人真正去的地方，你会让我们去哪儿？</span></li>
+        <li><span class="en">“We almost skipped this place to save time, and I'm so glad we didn't — it's turned out to be one of the best stops of the whole trip.”</span><span class="zh">我们差点为了赶时间跳过这儿，幸好没跳——结果成了整趟最棒的一站。</span></li>
+      </ul></div>
+      <div class="blk var"><p class="h">🔀 同场景 · 更多搭话岔路</p>
+        <div class="sit"><p class="sh">夸回去 + 接住对方</p>
+          <p class="l them"><span class="who2">Local</span><span class="en">Your English is really good!</span><span class="zh">你英语真好！</span></p>
+          <p class="l you"><span class="who2">你</span><span class="en">Oh, that's kind of you — still working on it. Yours is pretty good too, though.<span style="opacity:.6"> 😄</span></span><span class="zh">哦谢谢你——还在练。不过你的也不赖嘛。（玩笑回敬，气氛立刻起来）</span></p>
+        </div>
+        <div class="sit"><p class="sh">因共同爱好聊起来（车/狗/球队）</p>
+          <p class="l them"><span class="who2">Local</span><span class="en">That's a sweet rental you got there.</span><span class="zh">你这租的车不错啊。</span></p>
+          <p class="l you"><span class="who2">你</span><span class="en">Right? It's been a champ on these mountain roads. You from around here — any hidden gems we shouldn't miss?</span><span class="zh">是吧？这山路上特给力。你本地人吗——有什么我们不该错过的小众好地方？</span></p>
+        </div>
+        <div class="sit"><p class="sh">礼貌挡住过于私人的问题</p>
+          <p class="l them"><span class="who2">Local</span><span class="en">So what's something like this trip run you, if you don't mind me asking?</span><span class="zh">冒昧问下，这么一趟下来大概花多少？</span></p>
+          <p class="l you"><span class="who2">你</span><span class="en">Ha, more than I'd like to admit — let's just say the gas alone adds up out here!</span><span class="zh">哈，多到我不好意思说——这么说吧，光油钱就够呛！（笑着带过，不必正面答）</span></p>
+        </div>
+        <div class="sit"><p class="sh">排队/电梯里短暂寒暄收尾</p>
+          <p class="l them"><span class="who2">Local</span><span class="en">Long line today, huh?</span><span class="zh">今天队真长哈？</span></p>
+          <p class="l you"><span class="who2">你</span><span class="en">Tell me about it — worth it though, I hear. Anyway, you have a good one!</span><span class="zh">可不是嘛——不过听说值得。行，祝你愉快！</span></p>
+        </div>
+        <div class="sit"><p class="sh">对方给了推荐，热情收下</p>
+          <p class="l you"><span class="who2">你</span><span class="en">That's a great tip, thank you — I'm writing that down right now. We'll definitely check it out.</span><span class="zh">这建议太棒了，谢谢——我这就记下来。我们一定去看看。</span></p>
+        </div>
+      </div>
     </div></details>
   </section>
 
