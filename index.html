@@ -151,6 +151,16 @@ details.sc[open] > summary .tw{transform:rotate(90deg)}
 .sit .l.them .who2{background:var(--them);color:var(--them-ink,#1c1c1e)}
 .sit .l.you .who2{background:var(--you);color:#fff}
 .adv-tag{display:inline-block;font-size:10px;font-weight:700;background:#af52de;color:#fff;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px;letter-spacing:.03em}
+/* vocab block */
+.blk.vocab{background:color-mix(in srgb,#30b0c7 9%,var(--card));border-color:color-mix(in srgb,#30b0c7 28%,var(--line))}
+.blk.vocab .h{color:#1c8aa0}
+@media (prefers-color-scheme: dark){.blk.vocab .h{color:#5cd1e6}}
+.blk.vocab li .en{font-size:14.5px}
+.blk.vocab li .en b{color:#127a90;font-size:15px}
+@media (prefers-color-scheme: dark){.blk.vocab li .en b{color:#6dd9ec}}
+.blk.vocab li .ex{display:block;font-style:italic;opacity:.82;margin-top:2px;font-size:13.5px}
+.vocab-tag{display:inline-block;font-size:10px;font-weight:700;background:#30b0c7;color:#fff;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px;letter-spacing:.03em}
+.new-tag{display:inline-block;font-size:10px;font-weight:800;background:var(--pink);color:#fff;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px;letter-spacing:.03em}
 kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--card);border:.5px solid var(--line);border-radius:5px;padding:1px 5px}
 /* hide language */
 body.hide-zh .zh{display:none!important}
@@ -208,7 +218,10 @@ footer{max-width:var(--maxw);margin:40px auto 0;padding:24px 20px;color:var(--mu
     <a href="#c11"><span class="n">11</span><span class="txt">超市 · 便利店 · 购物 <span class="sub">Grocery · self-checkout · returns</span></span><span class="chev">›</span></a>
     <a href="#c12"><span class="n">12</span><span class="txt">应急 <span class="sub">Breakdown · roadside · police stop · ER</span></span><span class="chev">›</span></a>
     <a href="#c13"><span class="n">13</span><span class="txt">日常闲聊 small talk <span class="sub">Weather · "where you from" · lines</span></span><span class="chev">›</span></a>
-    <a href="#c14"><span class="n">14</span><span class="txt">摩托相关（可选） <span class="sub">Rent a bike · rider talk · GS · parts</span></span><span class="chev">›</span></a>
+    <a href="#c14"><span class="n">14</span><span class="txt">盐湖城 &amp; 里诺过夜 <span class="sub">Temple Square · Great Salt Lake · Reno</span></span><span class="chev">›</span></a>
+    <a href="#c15"><span class="n">15</span><span class="txt">旧金山 &amp; 硅谷 <span class="sub">Cable car · Golden Gate · Wharf · Apple Park</span></span><span class="chev">›</span></a>
+    <a href="#c16"><span class="n">16</span><span class="txt">洗衣 &amp; 杂事 <span class="sub">Laundromat · CVS · SIM · ATM · haircut</span></span><span class="chev">›</span></a>
+    <a href="#c17"><span class="n">17</span><span class="txt">摩托相关（可选） <span class="sub">Rent a bike · rider talk · GS · parts</span></span><span class="chev">›</span></a>
   </nav>
 
   <!--CHAPTERS-START-->
@@ -535,6 +548,31 @@ footer{max-width:var(--maxw);margin:40px auto 0;padding:24px 20px;color:var(--mu
         </div>
       </div>
     </div></details>
+    <details class="sc"><summary><span class="ico">🛢️</span><span class="st">买机油 / 补液 / 查胎压<span class="new-tag">新增</span><span class="zh">买 engine oil、top off 各种液、便利店货架</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 加油站便利店 / 汽配区</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hey, the oil light flickered on — it's a rental. Do you carry engine oil? I just need to top it off, not a full change.</p><p class="zh">嘿，机油灯闪了下——租的车。你们卖机油吗？我就想补一点，不用整换。</p></div></div>
+        <div class="turn them"><span class="who">店员</span><div class="b"><p class="en">Yeah, automotive's the back aisle. You'll want 5W-30 for most rentals — grab a quart, that's usually plenty for a top-off.</p><p class="zh">有，汽配在最里那排。多数租车用 5W-30——拿一夸脱，补一下通常够了。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Perfect. Do you have a funnel, and maybe some paper towels? And where's the dipstick usually on these?</p><p class="zh">好。有漏斗吗？再来点纸巾？这种车机油尺一般在哪？</p></div></div>
+        <div class="turn them"><span class="who">店员</span><div class="b"><p class="en">Funnels are right next to the oil. Dipstick's the yellow loop sticking out the engine — pull it, wipe it, dip it again to read the level. Don't overfill it.</p><p class="zh">漏斗就在机油旁边。机油尺是发动机上那个黄环——拔出来擦干净、再插回去读刻度。别加过头。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Got it. I might grab some washer fluid too — the windshield's filthy from the desert.</p><p class="zh">明白。我可能再拿瓶玻璃水——沙漠里挡风玻璃脏死了。</p></div></div>
+        <div class="turn them"><span class="who">店员</span><div class="b"><p class="en">Smart. Blue jug, same aisle. There's a squeegee at every pump if you just need a quick wipe.</p><p class="zh">明智。蓝桶，同一排。每个油泵那儿都有刮水器，想随手擦一下就行。</p></div></div>
+      </div>
+      <div class="blk vocab"><p class="h">🧠 地道词 · 这个场景的母语词</p><ul>
+        <li><span class="en"><b>top off</b> — 加一点到满,不是整换。<span class="ex">“I just need to top off the oil / the tank.”</span></span><span class="zh">补满、加一点。极常用,加油加水都能用。</span></li>
+        <li><span class="en"><b>quart</b> — 夸脱(机油按夸脱卖,≈0.95 升)。<span class="ex">“Grab a quart of 5W-30.”</span></span><span class="zh">机油单位,1 夸脱≈1 升。</span></li>
+        <li><span class="en"><b>dipstick</b> — 机油尺。<span class="ex">“Check the level on the dipstick.”</span></span><span class="zh">查机油量那根尺。(也俚语骂人"蠢蛋",看语境)</span></li>
+        <li><span class="en"><b>washer fluid</b> — 玻璃水。<span class="ex">“The washer fluid's low.”</span></span><span class="zh">喷挡风玻璃的蓝色液体。别和 coolant(防冻液)搞混。</span></li>
+        <li><span class="en"><b>squeegee</b> — 刮水器(油站那个橡皮刮)。<span class="ex">“Use the squeegee on the windshield.”</span></span><span class="zh">读 /ˈskwiːdʒiː/,加油站擦玻璃的工具。</span></li>
+        <li><span class="en"><b>jug</b> — 大塑料桶/壶。<span class="ex">“The blue jug of washer fluid.”</span></span><span class="zh">一大桶液体的口语量词。</span></li>
+        <li><span class="en"><b>flicker on</b> — (灯)闪一下亮起。<span class="ex">“The oil light flickered on.”</span></span><span class="zh">仪表灯一闪一闪地亮,比 turn on 生动。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en">租车真亮油灯/故障灯,<b>第一选择是打 Hertz 道路救援换车</b>(见第 12 章),别自己大动。补一点机油/玻璃水属小事可自理。</span></li>
+        <li><span class="en">机油标号 <b>“weight”</b>(5W-30 读 “five-W-thirty”)。胎压不足看仪表 <b>TPMS</b> 灯,充气说 “I need to put some air in the tires.”</span></li>
+      </ul></div>
+    </div></details>
   </section>
 
   <!-- ===================== CH 4 ===================== -->
@@ -674,6 +712,29 @@ footer{max-width:var(--maxw);margin:40px auto 0;padding:24px 20px;color:var(--mu
           <p class="l you"><span class="who2">你</span><span class="en">Excuse me — when you get a second, could we flag down our server? We're ready to order.</span><span class="zh">不好意思——有空帮我们叫下服务员好吗？我们能点单了。</span></p>
         </div>
       </div>
+    </div></details>
+    <details class="sc"><summary><span class="ico">🍟</span><span class="st">McDonald's 得来速 + 冰淇淋机梗<span class="new-tag">新增</span><span class="zh">value meal、combo、报 app 码、招牌"冰淇淋机坏了"</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · McDonald's drive-thru</p>
+        <div class="turn them"><span class="who">对讲机</span><div class="b"><p class="en">Welcome to McDonald's, I'll take your order when you're ready.</p><p class="zh">欢迎光临麦当劳，您准备好就点。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi — can I get a number two, the Quarter Pounder meal, medium, and make it a Coke? And throw in a McFlurry, Oreo.</p><p class="zh">嗨——来个 2 号套餐，四盎司牛肉堡套餐，中份，饮料要可乐？再加个 McFlurry，奥利奥味的。</p></div></div>
+        <div class="turn them"><span class="who">对讲机</span><div class="b"><p class="en">Ah, the ice cream machine's actually down right now, sorry about that. Anything else instead?</p><p class="zh">啊，冰淇淋机现在坏了，不好意思。换点别的吗？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Ha, of course it is. No worries — just add a small fries then. Oh, and I've got a deal on the app.</p><p class="zh">哈，可不嘛（果然坏了）。没事——那加份小薯条吧。对了，我 app 上有个优惠。</p></div></div>
+        <div class="turn them"><span class="who">对讲机</span><div class="b"><p class="en">Go ahead and scan it at the first window. That's $11.58, pull around.</p><p class="zh">到第一个窗口扫一下。一共 $11.58，往前开。</p></div></div>
+      </div>
+      <div class="blk vocab"><p class="h">🧠 地道词 · 这个场景的母语词</p><ul>
+        <li><span class="en"><b>combo / value meal</b> — 套餐(堡+薯条+饮料)。<span class="ex">“I'll do the number two as a combo.”</span></span><span class="zh">麦当劳常按号点：“a number two”=2号套餐。</span></li>
+        <li><span class="en"><b>down</b> — (机器)坏了/停用。<span class="ex">“The machine's down.”</span></span><span class="zh">设备故障的地道说法,比 broken 更口语。网络/系统挂了也用 down。</span></li>
+        <li><span class="en"><b>throw in / add on</b> — 顺带加一个。<span class="ex">“Throw in a McFlurry.”</span></span><span class="zh">点单时"再加个"。</span></li>
+        <li><span class="en"><b>“of course it is”</b> — 反讽:"果然/可不嘛"。<span class="ex">机器又坏了→ “Ha, of course it is.”</span></span><span class="zh">对意料之中的倒霉事自嘲,非常地道。</span></li>
+        <li><span class="en"><b>pull around / pull up / pull forward</b> — 把车往前开/绕到窗口。<span class="ex">“Pull around to the first window.”</span></span><span class="zh">得来速专用:pull=开动车辆。</span></li>
+        <li><span class="en"><b>a deal / a coupon code</b> — 优惠/券码。<span class="ex">“I've got a deal on the app.”</span></span><span class="zh">麦当劳 app 优惠是真省钱,值得下。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 文化梗</p><ul>
+        <li><span class="en">“The McDonald's ice cream machine is down” 是<b>全美知名的网络梗</b>——麦当劳冰淇淋机出了名爱坏。听到店员说 “down” 你回一句 “of course it is 😆” 瞬间像本地人。</span></li>
+        <li><span class="en">麦当劳 <b>app 优惠极猛</b>(常有 $1 大杯饮料、买一送一),提前下好、点单前说 “I have a mobile order / a deal on the app”。</span></li>
+      </ul></div>
     </div></details>
   </section>
 
@@ -891,6 +952,75 @@ footer{max-width:var(--maxw);margin:40px auto 0;padding:24px 20px;color:var(--mu
         <li><span class="en">不买很正常：“I'll think about it, thanks.” / “Maybe next time.” 转身走，无压力。</span></li>
       </ul></div>
     </div></details>
+    <details class="sc"><summary><span class="ico">🚡</span><span class="st">山顶停车 + tramway / 摆渡车<span class="new-tag">新增</span><span class="zh">Getty 缆车、Griffith 山路抢车位、lot full 绕圈</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · Getty / Griffith 停车场</p>
+        <div class="turn them"><span class="who">Attendant</span><div class="b"><p class="en">Afternoon! Lot A's full, but keep heading up — B and C have spots. From there it's the tram up to the top, runs every five minutes or so.</p><p class="zh">下午好！A 区满了，往上继续开——B、C 区有位。从那儿坐缆车上山顶，大概五分钟一趟。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Got it. Is the tramway the only way up, or can we walk it if the line's long?</p><p class="zh">明白。缆车是唯一上去的方式吗，还是排队长的话能走上去？</p></div></div>
+        <div class="turn them"><span class="who">Attendant</span><div class="b"><p class="en">There's a walking path, but it's a steep climb — most folks just take the tram. Hang on to your parking stub; you pay on the way out.</p><p class="zh">有步道，但坡很陡——大多数人坐缆车。停车票根收好，出去时缴费。</p></div></div>
+        <div class="narr">— Griffith 山路找位 —</div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">It's bumper to bumper up here and every spot's taken — is there overflow parking, or should we just circle until something opens up?</p><p class="zh">这上头堵成一锅粥、位全满了——有备用停车场吗，还是就绕着等空位？</p></div></div>
+        <div class="turn them"><span class="who">Ranger</span><div class="b"><p class="en">Honestly your best bet is to park down the hill and take the shuttle, or wait it out — people cycle through pretty quick around sunset.</p><p class="zh">说实话最好停山下坐摆渡车，或者耐心等——日落前后车位换得挺快。</p></div></div>
+      </div>
+      <div class="blk vocab"><p class="h">🧠 地道词 · 这个场景的母语词</p><ul>
+        <li><span class="en"><b>tram / tramway</b> — 园区缆车/电车(Getty 那个无人电车)。<span class="ex">“Take the tram up to the museum.”</span></span><span class="zh">tramway=电车轨道系统;短程接驳电车口语就叫 tram。</span></li>
+        <li><span class="en"><b>shuttle</b> — 免费接驳巴士。<span class="ex">“Park down the hill and take the shuttle.”</span></span><span class="zh">机场/景点/酒店摆渡车通称 shuttle。</span></li>
+        <li><span class="en"><b>lot full / overflow lot</b> — 停车场满 / 备用(溢出)停车场。<span class="ex">“Lot A's full — try the overflow.”</span></span><span class="zh">lot=停车场;overflow=主场满后的备用场。</span></li>
+        <li><span class="en"><b>bumper to bumper</b> — 车贴车,堵到爆。<span class="ex">“Traffic's bumper to bumper.”</span></span><span class="zh">保险杠顶保险杠,形容严重拥堵。</span></li>
+        <li><span class="en"><b>circle / circle around</b> — 绕圈找车位。<span class="ex">“We circled for twenty minutes.”</span></span><span class="zh">绕场等位的动词。</span></li>
+        <li><span class="en"><b>stub</b> — 票根(停车票/电影票)。<span class="ex">“Hang on to your parking stub.”</span></span><span class="zh">撕一半留存的那截;hang on to=保管好。</span></li>
+        <li><span class="en"><b>your best bet</b> — 你最好的选择。<span class="ex">“Your best bet is to park down the hill.”</span></span><span class="zh">给建议的万能句式。</span></li>
+        <li><span class="en"><b>wait it out</b> — 耗着等到情况好转。<span class="ex">“Just wait it out.”</span></span><span class="zh">等堵车/等位/等天气都能用。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🥑</span><span class="st">LA 超市快闪（Erewhon / Trader Joe's / Ralphs）<span class="new-tag">新增</span><span class="zh">买路上补给、网红 smoothie、问 organic、农夫市集</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · Trader Joe's / Erewhon</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hey, we're stocking up for a road trip — where would I find snacks that travel well, and do you have a cooler bag we could grab?</p><p class="zh">嘿，我们囤点自驾路上的东西——耐放的零食在哪儿？有保温袋能买吗？</p></div></div>
+        <div class="turn them"><span class="who">Crew</span><div class="b"><p class="en">Oh for sure — trail mix and the dried mango are crowd-pleasers, aisle three. Insulated bags are right up by the registers.</p><p class="zh">当然——什锦坚果和芒果干特受欢迎，3 号货架。保温袋就在收银台旁边。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Perfect. And one of those famous smoothies everyone's posting — what's the one to get?</p><p class="zh">好。再来杯大家都在发的那种网红 smoothie——该点哪款？</p></div></div>
+        <div class="turn them"><span class="who">Crew</span><div class="b"><p class="en">Ha, the Hailey Bieber one's the hype, but it'll set you back like seventeen bucks. The regular almond-butter one's just as good, honestly.</p><p class="zh">哈，海莉·比伯那款最火，但要花你差不多 17 块。说实话普通那杯杏仁酱的一样好喝。</p></div></div>
+      </div>
+      <div class="blk vocab"><p class="h">🧠 地道词 · 这个场景的母语词</p><ul>
+        <li><span class="en"><b>stock up (on)</b> — 囤货、备足。<span class="ex">“We're stocking up for the drive.”</span></span><span class="zh">买一批存着,长途前必用。</span></li>
+        <li><span class="en"><b>crew member</b> — Trader Joe's 管店员叫 crew(夏威夷主题)。<span class="ex">“Ask any crew member.”</span></span><span class="zh">不同店店员叫法不同:TJ's=crew,Apple=specialist。</span></li>
+        <li><span class="en"><b>crowd-pleaser</b> — 人人都爱的东西。<span class="ex">“The dried mango's a crowd-pleaser.”</span></span><span class="zh">老少咸宜的"爆款"。</span></li>
+        <li><span class="en"><b>the hype / hyped up</b> — 被炒火的、网红的。<span class="ex">“That smoothie's all hype.”</span></span><span class="zh">名过其实也可说 “overhyped”。</span></li>
+        <li><span class="en"><b>set you back (＄)</b> — 花掉你多少钱。<span class="ex">“It'll set you back seventeen bucks.”</span></span><span class="zh">委婉说"挺贵"的地道动词短语。</span></li>
+        <li><span class="en"><b>trail mix</b> — 什锦坚果果干(徒步零食)。<span class="ex">“Grab some trail mix for the road.”</span></span><span class="zh">自驾/徒步标配零食。</span></li>
+        <li><span class="en"><b>travel well</b> — (食物)耐放好带、路上不坏。<span class="ex">“Snacks that travel well.”</span></span><span class="zh">不易化、不压坏的。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en"><b>Erewhon</b> 是 LA 顶级网红有机超市(贵到离谱,smoothie $15+),拍照打卡用;实惠囤货去 <b>Trader Joe's / Ralphs / Vons</b>。农夫市集 = <b>farmers market</b>(周末,现切水果、food truck)。</span></li>
+        <li><span class="en">LA 加州 <b>购物袋收费</b>,自带或买保温袋(insulated/cooler bag)路上装水。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🃏</span><span class="st">LA 周边赌场 / 扑克房（card room）<span class="new-tag">新增</span><span class="zh">洛杉矶 card room 玩扑克 / 周边部落赌场</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · LA card room（如 Commerce / Bicycle Casino）</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, first time here — how does this work? Do I sign up for a table, and what's the buy-in for the low-stakes hold'em?</p><p class="zh">嗨，第一次来——这怎么玩？要登记排桌吗？最低注德州的 buy-in 多少？</p></div></div>
+        <div class="turn them"><span class="who">Floor</span><div class="b"><p class="en">Put your name on the board for the 1/2 game; buy-in's a hundred minimum. There's a per-hand collection instead of a rake — the dealer'll explain. We'll page you when a seat opens.</p><p class="zh">在板子上登记 1/2 的桌；最低买入 100。这儿不抽 rake，每手收固定台费——发牌员会讲。有空位会叫你。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Got it. And is it customary to tip the dealer here when I win a pot?</p><p class="zh">明白。赢一盘按惯例要给发牌员小费吗？</p></div></div>
+        <div class="turn them"><span class="who">Floor</span><div class="b"><p class="en">Yeah, a dollar or two when you drag a pot is standard. Drinks come around — tip the server a buck too.</p><p class="zh">是的，赢一盘给一两块是惯例。会有人来送饮料——也给服务员一块。</p></div></div>
+      </div>
+      <div class="blk vocab"><p class="h">🧠 地道词 · 这个场景的母语词</p><ul>
+        <li><span class="en"><b>buy-in</b> — 入场买码的钱/最低带入。<span class="ex">“The buy-in's a hundred.”</span></span><span class="zh">坐下玩要换的最低筹码额。</span></li>
+        <li><span class="en"><b>rake</b> — 赌场从每盘彩池抽的分成。<span class="ex">“They don't take a rake here.”</span></span><span class="zh">扑克房的抽水;LA 多按手收固定 collection。</span></li>
+        <li><span class="en"><b>pot</b> / <b>drag a pot</b> — 彩池 / 赢下一盘把池子收走。<span class="ex">“Tip when you drag a pot.”</span></span><span class="zh">drag=把筹码拢到自己面前。</span></li>
+        <li><span class="en"><b>low-stakes / high-stakes</b> — 低注/高注。<span class="ex">“the low-stakes hold'em.”</span></span><span class="zh">stake=赌注大小。</span></li>
+        <li><span class="en"><b>put your name on the board / page you</b> — 登记排号 / 叫号(广播)。<span class="ex">“We'll page you when a seat opens.”</span></span><span class="zh">page=广播呼叫某人。</span></li>
+        <li><span class="en"><b>it's customary to…</b> — 按惯例要…。<span class="ex">“Is it customary to tip the dealer?”</span></span><span class="zh">问当地规矩的礼貌句式。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 文化点</p><ul>
+        <li><span class="en">LA 县内只有 <b>card room(扑克房,如 Commerce、Bicycle、Hustler/HPP)</b>,只玩纸牌、<b>没有老虎机</b>;有老虎机的大赌场是周边<b>部落赌场(tribal casino)</b>:San Manuel、Pechanga、Morongo,开车 1–1.5 小时。</span></li>
+        <li><span class="en">扑克房文化:<b>赢一盘给发牌员 $1–2</b>、给送饮料的 $1。免费/便宜饮料同样要 tip。</span></li>
+      </ul></div>
+    </div></details>
   </section>
 
   <!-- ===================== CH 7 ===================== -->
@@ -1034,6 +1164,43 @@ footer{max-width:var(--maxw);margin:40px auto 0;padding:24px 20px;color:var(--mu
         </div>
       </div>
     </div></details>
+    <details class="sc" open><summary><span class="ico">🧠</span><span class="st">Vegas 必备地道词（perk / comp / on the house…）<span class="vocab-tag">词汇</span><span class="zh">维加斯到处在用、但课本不教的词</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="blk vocab"><p class="h">🧠 地道词 · 维加斯黑话</p><ul>
+        <li><span class="en"><b>perk</b> — 福利、额外好处(perquisite 的简写)。<span class="ex">“Free parking and a buffet credit are nice perks of the players card.”</span></span><span class="zh">超高频!工作福利、会员福利、入住福利都叫 perk。比 benefit 口语。</span></li>
+        <li><span class="en"><b>comp</b> — (动/名)赌场赠送的免费东西(complimentary)。<span class="ex">“They comped our room.” / “Can I get this comped?”</span></span><span class="zh">免房、免餐、免酒;Vegas 核心词,能当动词用。</span></li>
+        <li><span class="en"><b>on the house</b> — 店家请客、免单。<span class="ex">“This round's on the house.”</span></span><span class="zh">"算店里的",这一轮酒/这道菜免费。</span></li>
+        <li><span class="en"><b>hook (someone) up</b> — 给某人开后门/特别照顾。<span class="ex">“The host hooked us up with show tickets.”</span></span><span class="zh">非正式:帮你搞到好处。也指"介绍/搭线"。</span></li>
+        <li><span class="en"><b>high roller / whale</b> — 豪赌客 / 超级巨鲸赌客。<span class="ex">“They treat high rollers like royalty.”</span></span><span class="zh">赌场最伺候的大客户。</span></li>
+        <li><span class="en"><b>break even / up / down</b> — 不输不赢 / 赢着 / 输着。<span class="ex">“I'm up fifty, she's down a hundred.”</span></span><span class="zh">报战绩:up=净赢,down=净输,break even=打平。</span></li>
+        <li><span class="en"><b>cash out / cage</b> — 兑现 / 兑换窗口。<span class="ex">“Let's cash out at the cage.”</span></span><span class="zh">筹码换现金;cage=收银兑换处。</span></li>
+        <li><span class="en"><b>my treat / I've got this</b> — 我请客 / 我来付。<span class="ex">“Dinner's my treat tonight.”</span></span><span class="zh">抢着买单的地道说法。</span></li>
+        <li><span class="en"><b>splurge</b> — 一掷千金、奢侈一把。<span class="ex">“We're on vacation — let's splurge on the buffet.”</span></span><span class="zh">难得花大钱享受一下。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🍤</span><span class="st">自助餐 Buffet + 观景摩天轮 + 打车排队<span class="new-tag">新增</span><span class="zh">Vegas buffet 排队/付费、High Roller、rideshare 上车点</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · Buffet 入口</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, two for the buffet. Is it all-you-can-eat, and does the players card get us any discount?</p><p class="zh">嗨，两位自助餐。是无限量吃到饱吗？玩家卡有折扣吗？</p></div></div>
+        <div class="turn them"><span class="who">Host</span><div class="b"><p class="en">All-you-can-eat, yep. With your card you get the locals' rate — that's a nice little perk. Drinks are included; just flag down a server for refills.</p><p class="zh">对，吃到饱。刷卡走本地价——挺划算个小福利。饮料含，续杯招呼服务员就行。</p></div></div>
+        <div class="narr">— High Roller 观景轮 —</div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Two tickets for the High Roller — is it timed, or can we just hop on the next pod?</p><p class="zh">两张 High Roller 的票——是定时段的，还是直接上下一个舱？</p></div></div>
+        <div class="turn them"><span class="who">Attendant</span><div class="b"><p class="en">Just hop on the next one. One full loop's about thirty minutes. You can add a bar pod for an open bar up top, if you wanna splurge.</p><p class="zh">上下一个就行。转一整圈约 30 分钟。想奢一把可以加钱选带吧台的舱，上面无限畅饮。</p></div></div>
+        <div class="narr">— 叫 Uber 回酒店 —</div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Excuse me, where's the rideshare pickup? My Uber says zone D but I can't find it.</p><p class="zh">不好意思，网约车上车点在哪？我的 Uber 显示 D 区但我找不到。</p></div></div>
+        <div class="turn them"><span class="who">Security</span><div class="b"><p class="en">Rideshare's up on the parking deck, level two — follow the signs for “ride app pickup.” Cabs are right out front if you're in a hurry.</p><p class="zh">网约车在停车楼二层——跟着 “ride app pickup” 的牌走。赶时间的话出租车就在正门口。</p></div></div>
+      </div>
+      <div class="blk vocab"><p class="h">🧠 地道词 · 这个场景的母语词</p><ul>
+        <li><span class="en"><b>all-you-can-eat</b> — 自助/吃到饱。<span class="ex">“It's all-you-can-eat.”</span></span><span class="zh">buffet 的核心卖点表达。</span></li>
+        <li><span class="en"><b>hop on / hop in</b> — 轻快地上(车/船/缆车)。<span class="ex">“Just hop on the next pod.”</span></span><span class="zh">hop=蹦,引申"一下子上去",随意又地道。</span></li>
+        <li><span class="en"><b>open bar</b> — 无限畅饮(不另收费的吧台)。<span class="ex">“The bar pod has an open bar.”</span></span><span class="zh">婚礼/活动也常说 open bar=酒水免费随便喝。</span></li>
+        <li><span class="en"><b>rideshare / ride app</b> — 网约车(Uber/Lyft)。<span class="ex">“Where's the rideshare pickup?”</span></span><span class="zh">Vegas 大场所有专门 rideshare 上车区,常和出租车分开。</span></li>
+        <li><span class="en"><b>cab / hail a cab</b> — 出租车 / 招出租。<span class="ex">“Cabs are right out front.”</span></span><span class="zh">taxi 口语=cab;hail=招手拦车。</span></li>
+        <li><span class="en"><b>flag down</b> — 招手叫住(服务员/车)。<span class="ex">“Flag down a server for refills.”</span></span><span class="zh">挥手引起注意让其过来。</span></li>
+      </ul></div>
+    </div></details>
   </section>
 
   <!-- ===================== CH 8 ===================== -->
@@ -1084,6 +1251,34 @@ footer{max-width:var(--maxw);margin:40px auto 0;padding:24px 20px;color:var(--mu
         <li><span class="en">距离单位：<b>“three-quarters of a mile” = 0.75 英里</b>，“half a mile” = 0.5，“a couple miles” = 两三英里。1 mile ≈ 1.6 km。</span></li>
         <li><span class="en">观景点 = <b>overlook / viewpoint / lookout</b>。悬崖边大部分<b>无护栏（no railing）</b>，“sheer drop” = 垂直落差，务必 “keep back from the edge”。</span></li>
         <li><span class="en">沙漠午后极晒，记得 “Bring water and sunscreen”——这俩词出门常听。</span></li>
+      </ul></div>
+    </div></details>
+    <details class="sc"><summary><span class="ico">🪶</span><span class="st">和纳瓦霍向导聊人文历史<span class="new-tag">新增</span><span class="zh">问峡谷由来、纳瓦霍文化、语言、山洪故事——聊深一点</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 谷中边走边聊</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Do you mind if I ask — is this canyon sacred to the Navajo, or did it used to be? I'd love to understand what it means to your people.</p><p class="zh">冒昧问一句——这峡谷对纳瓦霍人是不是圣地，或者曾经是？我很想了解它对你们的意义。</p></div></div>
+        <div class="turn them"><span class="who">Guide</span><div class="b"><p class="en">It is, yeah. We call it Hazdistazí — “spiral rock arches.” It's all on Navajo Nation land, so you can only come in with one of us. My grandmother used to herd sheep through here.</p><p class="zh">是的。我们叫它 Hazdistazí——意思是"螺旋的岩拱"。整片都在纳瓦霍部落的土地上，所以只能由我们带进来。我奶奶以前赶着羊群从这儿走过。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">That's incredible. How were these walls carved out — was it one flood, or thousands of years of them?</p><p class="zh">太不可思议了。这些石壁是怎么冲出来的——一次山洪，还是几千年的反复冲刷？</p></div></div>
+        <div class="turn them"><span class="who">Guide</span><div class="b"><p class="en">Flash floods, over millions of years. The water rips through this slot and sculpts the sandstone. That's also why we watch the weather so closely — a storm miles away can send a wall of water through here with no warning.</p><p class="zh">是山洪，历经数百万年。水从这条窄缝里奔涌而过，把砂岩雕成这样。这也是我们死盯天气的原因——几英里外的一场暴雨，能毫无预警地把一墙水送进来。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">I read about the tragedy back in the '90s. Is the language still passed down — do younger folks still speak Navajo?</p><p class="zh">我读到过 90 年代那场悲剧。语言还在传承吗——年轻人还说纳瓦霍语吗？</p></div></div>
+        <div class="turn them"><span class="who">Guide</span><div class="b"><p class="en">Some do, some don't — they're teaching it in schools again to keep it alive. You might know it from the Code Talkers in World War II; the Navajo language was used as an unbreakable code.</p><p class="zh">有的说有的不说——学校又开始教了，为的是别让它失传。你可能听过二战的"风语者"；纳瓦霍语当年被用作破译不了的密码。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">That gives me chills. Thank you for sharing all this — it means a lot more than just the photos.</p><p class="zh">听得我起鸡皮疙瘩。谢谢你讲这些——这比单纯拍照有意义得多。</p></div></div>
+      </div>
+      <div class="blk vocab"><p class="h">🧠 地道词 · 聊人文历史的词</p><ul>
+        <li><span class="en"><b>sacred</b> — 神圣的。<span class="ex">“Is this canyon sacred to your people?”</span></span><span class="zh">问宗教/精神意义的关键词。</span></li>
+        <li><span class="en"><b>Navajo Nation / your people</b> — 纳瓦霍族(自治部落) / "你们族人"。<span class="ex">“It's all on Navajo Nation land.”</span></span><span class="zh">尊称对方民族用 “your people” 真诚不冒犯。</span></li>
+        <li><span class="en"><b>passed down / keep it alive</b> — (文化)代代相传 / 让它存续。<span class="ex">“The language is passed down.”</span></span><span class="zh">谈传承的高频搭配。</span></li>
+        <li><span class="en"><b>flash flood</b> — 山洪暴发(突发洪水)。<span class="ex">“Flash floods carved these walls.”</span></span><span class="zh">峡谷地貌成因 + 安全关键词。</span></li>
+        <li><span class="en"><b>carve / sculpt out</b> — 冲刷/雕琢成形。<span class="ex">“Water sculpts the sandstone.”</span></span><span class="zh">描述地貌被自然力塑造。</span></li>
+        <li><span class="en"><b>Code Talkers</b> — 风语者(二战用母语当密码的纳瓦霍士兵)。<span class="ex">“the Navajo Code Talkers.”</span></span><span class="zh">著名历史典故,提一句向导会很感动。</span></li>
+        <li><span class="en"><b>it gives me chills</b> — 听得我起鸡皮疙瘩(被震撼/感动)。<span class="ex">“That story gives me chills.”</span></span><span class="zh">表达强烈触动,褒义。</span></li>
+        <li><span class="en"><b>means a lot</b> — 意义重大、很感激。<span class="ex">“Thank you, it means a lot.”</span></span><span class="zh">真诚道谢的地道说法。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 文化点（重要·尊重）</p><ul>
+        <li><span class="en">向导是<b>纳瓦霍人</b>,谈他们的土地与文化时<b>带着好奇与尊重</b>,用 “Do you mind if I ask…” 开场最稳。真诚提问他们通常很乐意分享。</span></li>
+        <li><span class="en"><b>别说 “Indian”</b>,用 <b>Native American</b> 或具体族名 <b>Navajo / Diné</b>(他们自称 Diné,意为"人民")。别把圣地/仪式当猎奇谈资。</span></li>
+        <li><span class="en">1997 年下游一处羚羊谷曾发生<b>致命山洪</b>,所以"盯天气、严格跟队"是用生命换来的规矩,跟紧向导。</span></li>
       </ul></div>
     </div></details>
   </section>
@@ -1495,6 +1690,273 @@ footer{max-width:var(--maxw);margin:40px auto 0;padding:24px 20px;color:var(--mu
 
   <!-- ===================== CH 14 ===================== -->
   <section class="chap" id="c14">
+    <h3>Day 7 &amp; Day 11 · 过夜停留</h3>
+    <div class="ct">盐湖城 &amp; 里诺 SLC &amp; Reno</div>
+    <div class="cd">这俩是<b>短暂过夜</b>站。盐湖城绕不开摩门文化（Temple Square 免费导览、传教士很友好）；里诺是"全世界最大的小城"，赌场轻量版。简短但有几个特色场景值得过一遍。</div>
+
+    <details class="sc" open><summary><span class="ico">⛪</span><span class="st">Temple Square + 和传教士交流<span class="new-tag">新增</span><span class="zh">免费导览、sister missionaries、礼貌不皈依</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · Temple Square</p>
+        <div class="turn them"><span class="who">Missionary</span><div class="b"><p class="en">Hi! Welcome to Temple Square. Would you like a free tour? I'm Sister Chen, I'm a volunteer here.</p><p class="zh">嗨！欢迎来到圣殿广场。要不要来个免费导览？我是陈姊妹，这儿的志愿者。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Oh, sure, that'd be lovely — we're just passing through and curious about the history. We're not religious ourselves, I hope that's okay.</p><p class="zh">哦好啊，那太好了——我们路过，对这段历史挺好奇。我们本身不信教，希望没关系。</p></div></div>
+        <div class="turn them"><span class="who">Missionary</span><div class="b"><p class="en">Of course, no pressure at all! Most of our visitors aren't members. Let me show you the tabernacle — the acoustics are amazing.</p><p class="zh">当然，完全没压力！来参观的大多不是教徒。我带你们看大礼拜堂——里面的音响效果绝了。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Amazing. Can we go inside the temple itself, or is that members only?</p><p class="zh">太棒了。圣殿本身能进吗，还是仅限教徒？</p></div></div>
+        <div class="turn them"><span class="who">Missionary</span><div class="b"><p class="en">The temple's reserved for members, but the visitor center and grounds are open to everyone. Feel free to take photos out here.</p><p class="zh">圣殿仅限教徒，但游客中心和园区对所有人开放。外面随便拍照。</p></div></div>
+        <div class="narr">— 结束时礼貌脱身 —</div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Thank you so much, this was really insightful. We'll take a brochure, but we should get going.</p><p class="zh">太谢谢了，很长见识。我们拿份小册子，不过得走了。</p></div></div>
+      </div>
+      <div class="blk vocab"><p class="h">🧠 地道词 · 这个场景的母语词</p><ul>
+        <li><span class="en"><b>no pressure</b> — 别有压力、不勉强。<span class="ex">“Take a look, no pressure.”</span></span><span class="zh">推销/邀约时让对方放松的万能词。</span></li>
+        <li><span class="en"><b>members only</b> — 仅限会员/教徒。<span class="ex">“Is that members only?”</span></span><span class="zh">问能不能进的关键短语。</span></li>
+        <li><span class="en"><b>passing through</b> — 路过、短暂停留。<span class="ex">“We're just passing through.”</span></span><span class="zh">说明你不久留,给自己脱身留余地。</span></li>
+        <li><span class="en"><b>insightful</b> — 很有启发/长见识。<span class="ex">“This was really insightful.”</span></span><span class="zh">夸讲解有深度的高级词。</span></li>
+        <li><span class="en"><b>we should get going</b> — 我们该走了(礼貌脱身)。<span class="ex">“This was great, but we should get going.”</span></span><span class="zh">委婉结束对话的标准句。</span></li>
+        <li><span class="en"><b>brochure / pamphlet</b> — 宣传册/小册子。<span class="ex">“We'll take a brochure.”</span></span><span class="zh">收下册子=礼貌收场,不必深聊。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 文化点</p><ul>
+        <li><span class="en">导览的多是<b>年轻女传教士(“sister missionaries”)</b>,真诚友好、<b>不会硬推皈依</b>。坦白 “we're not religious, just curious” 完全 OK,她们见多了。</span></li>
+        <li><span class="en">犹他州<b>摩门(LDS)文化浓</b>,<b>周日很多店关门、酒类管制严</b>(烈酒只在 state liquor store)。Temple Square 全免费,大礼拜堂(Tabernacle)管风琴值得一听。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🎲</span><span class="st">里诺过夜 + "最大的小城"<span class="new-tag">新增</span><span class="zh">长途后入住、轻量赌场、加油吃饭歇脚</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 黄石开 12 小时到里诺，入住</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, checking in — we just drove twelve hours straight from Yellowstone, so we are wiped. Is the room ready?</p><p class="zh">嗨，入住——我们从黄石一口气开了 12 小时，累瘫了。房间好了吗？</p></div></div>
+        <div class="turn them"><span class="who">Front desk</span><div class="b"><p class="en">Oh man, you've earned it. Yep, you're all set, room's ready. The casino floor and a 24-hour diner are right downstairs if you need a bite.</p><p class="zh">天哪，这觉你们配睡。房好了，都办妥了。楼下就是赌场和 24 小时餐厅，想吃点啥随时。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Perfect. Honestly we might just crash. What time's checkout? We've got an early drive to San Francisco.</p><p class="zh">太好了。说实话我们可能直接睡死。退房几点？明天一早还要开去旧金山。</p></div></div>
+        <div class="turn them"><span class="who">Front desk</span><div class="b"><p class="en">Checkout's 11. Grab a free coffee in the lobby on your way out. Safe travels over the pass — check the road report, it can get snowy up there even now.</p><p class="zh">退房 11 点。走时大堂有免费咖啡。翻山一路平安——查下路况报告，那上头这时候都可能下雪。</p></div></div>
+      </div>
+      <div class="blk vocab"><p class="h">🧠 地道词 · 这个场景的母语词</p><ul>
+        <li><span class="en"><b>wiped / wiped out / beat</b> — 累瘫了、精疲力尽。<span class="ex">“We are absolutely wiped.”</span></span><span class="zh">长途自驾后必用,比 tired 强烈。</span></li>
+        <li><span class="en"><b>crash</b> — 倒头就睡(累到秒睡)。<span class="ex">“We might just crash.”</span></span><span class="zh">也指"借宿"(crash at someone's place)。</span></li>
+        <li><span class="en"><b>grab a bite</b> — 随便吃点。<span class="ex">“Let's grab a bite downstairs.”</span></span><span class="zh">轻松吃顿便饭。</span></li>
+        <li><span class="en"><b>you've earned it</b> — 这是你应得的(辛苦后犒劳)。<span class="ex">“Twelve hours? You've earned it.”</span></span><span class="zh">共情夸赞,很暖。</span></li>
+        <li><span class="en"><b>road report / pass</b> — 路况报告 / 山口。<span class="ex">“Check the road report over the pass.”</span></span><span class="zh">翻山前必查;pass=山口,可能积雪封路。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en">里诺自称 <b>“The Biggest Little City in the World”</b>(进城有这个著名拱门招牌,值得拍)。赌场餐厅常 <b>24 小时</b>、长途司机歇脚刚好。</span></li>
+        <li><span class="en">黄石→里诺这段极长,<b>务必中途多次加油+轮换开车+查内华达山口路况</b>(Sierra 山区天气说变就变)。</span></li>
+      </ul></div>
+    </div></details>
+  </section>
+
+  <!-- ===================== CH 15 ===================== -->
+  <section class="chap" id="c15">
+    <h3>Day 12 · 旧金山 + 硅谷</h3>
+    <div class="ct">旧金山 &amp; 硅谷 SF &amp; Silicon Valley</div>
+    <div class="cd">缆车、金门大桥、渔人码头、唐人街，再去硅谷 Apple Park 朝圣——一天塞满。两个本地刚需:<b>SF 停车贵又难、砸车窗偷东西极猖獗</b>(车里一个包都别留)。</div>
+
+    <details class="sc" open><summary><span class="ico">🚋</span><span class="st">坐缆车 Cable car<span class="new-tag">新增</span><span class="zh">买票、抓杆、conductor 喊站、人多挤不上</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · Powell-Hyde 缆车线</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, two for the cable car — do I buy tickets from you, or is it tap-on with a card?</p><p class="zh">嗨，两位坐缆车——票跟你买，还是刷卡上车？</p></div></div>
+        <div class="turn them"><span class="who">Conductor</span><div class="b"><p class="en">Eight bucks a head, I can take it right here, or you can tap a Clipper card. Hop on, grab a pole and hold on tight — it's a bumpy ride down the hill.</p><p class="zh">每位 8 块，可以现在给我，或者刷 Clipper 卡。上来，抓住杆扶稳——下坡颠得很。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Can we stand on the running board, the outside step? Or do we have to sit?</p><p class="zh">能站在外侧踏板上吗？还是必须坐着？</p></div></div>
+        <div class="turn them"><span class="who">Conductor</span><div class="b"><p class="en">You can stand on the running board, that's the fun part — just keep your arms and bags in when we pass another car. Next stop's Lombard, the crooked street!</p><p class="zh">可以站外踏板，那才好玩——会车时把胳膊和包收进来就行。下一站 Lombard，那条九曲花街！</p></div></div>
+      </div>
+      <div class="blk vocab"><p class="h">🧠 地道词 · 这个场景的母语词</p><ul>
+        <li><span class="en"><b>a head / per head</b> — 每人(收费)。<span class="ex">“Eight bucks a head.”</span></span><span class="zh">按人头算钱的口语,门票/自助餐常用。</span></li>
+        <li><span class="en"><b>hold on (tight)</b> — 抓稳、扶好。<span class="ex">“Grab a pole and hold on tight.”</span></span><span class="zh">缆车/公交启动前必听。</span></li>
+        <li><span class="en"><b>running board</b> — 车外侧的踏板(缆车站立处)。<span class="ex">“Stand on the running board.”</span></span><span class="zh">缆车精髓:站外沿吹风。</span></li>
+        <li><span class="en"><b>conductor</b> — (缆车/火车)售票/乘务员。<span class="ex">“Pay the conductor.”</span></span><span class="zh">在车上收票、喊站的人。</span></li>
+        <li><span class="en"><b>bumpy / jerky ride</b> — 颠簸/一顿一顿的车程。<span class="ex">“It's a bumpy ride down.”</span></span><span class="zh">缆车下陡坡很 jerky。</span></li>
+        <li><span class="en"><b>the crooked street</b> — 那条弯弯曲曲的街(指 Lombard)。<span class="ex">“Lombard, the crooked street.”</span></span><span class="zh">crooked=弯曲的;九曲花街地标说法。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en">缆车 = <b>cable car</b>(不是 trolley/tram)。热门线(Powell-Hyde)<b>排队很长</b>,可在<b>中途站</b>上车避开总站长队。SF 公交卡叫 <b>Clipper</b>(可绑手机)。</span></li>
+        <li><span class="en">“hop on” 上车 / “this is my stop” 我到站了 / “next stop” 下一站——城市交通通用。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🌉</span><span class="st">金门大桥 + 雾 + 观景台<span class="new-tag">新增</span><span class="zh">vista point、起雾看不见、停车、拍照</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 观景台 / 问路人</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Excuse me, what's the best vista point for the bridge? It's totally fogged in right now — does it usually clear up?</p><p class="zh">不好意思，看大桥最好的观景台是哪个？现在全被雾糊住了——一般会散吗？</p></div></div>
+        <div class="turn them"><span class="who">Local</span><div class="b"><p class="en">Ha, welcome to SF — that's Karl the Fog for you. Battery Spencer on the Marin side is the money shot, but the fog usually burns off by early afternoon. Give it a couple hours.</p><p class="zh">哈，欢迎来旧金山——这就是"卡尔雾"。马林那侧的 Battery Spencer 出片最绝，但雾通常午后就散。再等两小时。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Good to know. Is there parking up there, or does it fill up?</p><p class="zh">了解。那上头有停车位吗，还是会满？</p></div></div>
+        <div class="turn them"><span class="who">Local</span><div class="b"><p class="en">It's tiny and it fills up fast, so go early or be ready to circle. And bring a jacket — it's way colder and windier on the bridge than you'd think.</p><p class="zh">位很少、满得快，要么早去要么准备绕圈。带件外套——桥上比你想的冷得多、风又大。</p></div></div>
+      </div>
+      <div class="blk vocab"><p class="h">🧠 地道词 · 这个场景的母语词</p><ul>
+        <li><span class="en"><b>vista point / overlook</b> — 观景台。<span class="ex">“The best vista point for the bridge.”</span></span><span class="zh">公路边专门看风景的地方。</span></li>
+        <li><span class="en"><b>fogged in</b> — 被雾笼罩、看不见。<span class="ex">“The bridge is totally fogged in.”</span></span><span class="zh">SF 招牌天气;雾还有昵称 “Karl the Fog”。</span></li>
+        <li><span class="en"><b>burn off / clear up</b> — (雾)散去 / 转晴。<span class="ex">“The fog burns off by noon.”</span></span><span class="zh">太阳出来把雾"烧没",地道。</span></li>
+        <li><span class="en"><b>the money shot</b> — 最出片、最值的那一张。<span class="ex">“Battery Spencer is the money shot.”</span></span><span class="zh">摄影黑话:最精彩的镜头。</span></li>
+        <li><span class="en"><b>fill up fast</b> — 很快停满/坐满。<span class="ex">“The lot fills up fast.”</span></span><span class="zh">停车/餐厅都能用。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🦀</span><span class="st">渔人码头 + 酸面包 + 海狮<span class="new-tag">新增</span><span class="zh">sourdough bread bowl、clam chowder、Pier 39 sea lions</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · Fisherman's Wharf</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, can I get a clam chowder in a sourdough bread bowl, and is the Dungeness crab in season right now?</p><p class="zh">嗨，来份蛤蜊浓汤装酸面包碗里，珍宝蟹现在当季吗？</p></div></div>
+        <div class="turn them"><span class="who">Vendor</span><div class="b"><p class="en">Chowder bowl, you got it — that's the classic. Crab's just coming into season, so it's fresh but pricey. Cracked and cleaned, or whole?</p><p class="zh">浓汤面包碗，没问题——经典款。蟹刚上市，新鲜但贵。要敲好剥净的，还是整只？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Cracked, please. And where are the sea lions everyone talks about?</p><p class="zh">敲好的吧。大家说的海狮在哪儿？</p></div></div>
+        <div class="turn them"><span class="who">Vendor</span><div class="b"><p class="en">Pier 39, the K-Dock — you'll hear 'em before you see 'em, and smell 'em too! Whole colony just lounges out there barking all day.</p><p class="zh">39 号码头 K 区——还没看见先听见，味儿也大！一整群就在那儿赖着，整天嗷嗷叫。</p></div></div>
+      </div>
+      <div class="blk vocab"><p class="h">🧠 地道词 · 这个场景的母语词</p><ul>
+        <li><span class="en"><b>sourdough bread bowl</b> — 酸面包挖空当碗装汤。<span class="ex">“Chowder in a sourdough bread bowl.”</span></span><span class="zh">SF 招牌吃法;sourdough 是旧金山特产。</span></li>
+        <li><span class="en"><b>clam chowder</b> — 蛤蜊奶油浓汤。<span class="ex">读 “chowder” /ˈtʃaʊdər/。</span></span><span class="zh">渔人码头必点。</span></li>
+        <li><span class="en"><b>in season</b> — 当季的(食材)。<span class="ex">“Is the crab in season?”</span></span><span class="zh">问海鲜/水果是否当令。</span></li>
+        <li><span class="en"><b>pricey</b> — 偏贵。<span class="ex">“Fresh but pricey.”</span></span><span class="zh">比 expensive 随意,日常高频。</span></li>
+        <li><span class="en"><b>colony / lounge / bark</b> — (海狮)群 / 懒躺 / 吠叫。<span class="ex">“The colony lounges and barks all day.”</span></span><span class="zh">海狮叫声像狗吠=bark。</span></li>
+        <li><span class="en"><b>“hear 'em before you see 'em”</b> — 没看见先听见(形容又吵又显眼)。</span><span class="zh">'em = them 的口语缩读,极常见。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🅿️</span><span class="st">SF 停车 + 防砸窗（重要安全）<span class="new-tag">新增</span><span class="zh">车库收费、路边限制、car break-in 猖獗、一个包都别留</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="tip">⚠️ 旧金山<b>砸车窗盗窃(car break-ins / “bipping”)全美出名</b>。停车后<b>车内不留任何东西——包、行李、充电线、零钱全拿走或锁后备箱</b>,后备箱也最好别当众放。游客租车是头号目标。</div>
+      <div class="dlg">
+        <p class="lead">完整对话 · 停车场 / 问当地人</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Where's safe to park around here? I've heard horror stories about break-ins.</p><p class="zh">这附近停哪儿安全？我听了不少砸车窗的恐怖故事。</p></div></div>
+        <div class="turn them"><span class="who">Local</span><div class="b"><p class="en">Yeah, it's no joke — use a paid garage, not the street. And clear everything out, even an empty bag. They'll smash a window for a phone charger.</p><p class="zh">真不是开玩笑——停收费车库，别停路边。东西全清空，哪怕个空包。为根充电线他们都砸窗。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Good call. How much are the garages, and do they take cards?</p><p class="zh">说得对。车库多少钱？收卡吗？</p></div></div>
+        <div class="turn them"><span class="who">Local</span><div class="b"><p class="en">Downtown ones run like $3–4 an hour, card's fine. Watch the street signs too — tow zones and street cleaning will get you ticketed fast.</p><p class="zh">市区车库大概每小时 3–4 块，刷卡可以。也看清路牌——拖车区和洗街时段,分分钟吃罚单。</p></div></div>
+      </div>
+      <div class="blk vocab"><p class="h">🧠 地道词 · 这个场景的母语词</p><ul>
+        <li><span class="en"><b>break-in</b> — 入室/砸车盗窃。<span class="ex">“car break-ins are common.”</span></span><span class="zh">动词 break in,名词 break-in。SF 痛点词。</span></li>
+        <li><span class="en"><b>smash and grab</b> — 砸窗即偷(打砸抢)。<span class="ex">“It's a smash-and-grab city.”</span></span><span class="zh">形容这类快速盗窃。</span></li>
+        <li><span class="en"><b>clear everything out</b> — 把东西全清空。<span class="ex">“Clear everything out of the car.”</span></span><span class="zh">防盗关键动作。</span></li>
+        <li><span class="en"><b>no joke / it's no joke</b> — 不是闹着玩的、很严重。<span class="ex">“The break-ins are no joke.”</span></span><span class="zh">强调"真不是夸张"。</span></li>
+        <li><span class="en"><b>good call</b> — (你这建议)说得对、好主意。<span class="ex">“Good call, thanks.”</span></span><span class="zh">认同对方建议的地道短语。</span></li>
+        <li><span class="en"><b>tow zone / get ticketed / street cleaning</b> — 拖车区 / 吃罚单 / 洗街时段。<span class="ex">“Street cleaning will get you ticketed.”</span></span><span class="zh">SF 路边停车三大坑,看牌子。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🍎</span><span class="st">硅谷朝圣：Apple Park + Google + Stanford<span class="new-tag">新增</span><span class="zh">Apple Park Visitor Center、AR 模型、买纪念品、打卡</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · Apple Park Visitor Center</p>
+        <div class="turn them"><span class="who">Specialist</span><div class="b"><p class="en">Welcome to Apple Park! First time here? Have you tried the AR model of the campus upstairs — you point an iPad at the table and the whole ring comes to life.</p><p class="zh">欢迎来到 Apple Park！第一次来吗？试过楼上那个园区 AR 模型没——iPad 对着桌子一照，整个环形大楼就活了。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Not yet — we'll check it out. Can we go see the actual building, the spaceship, or is it off-limits?</p><p class="zh">还没——我们去看看。能去看真正那栋"飞船"大楼吗，还是禁止入内？</p></div></div>
+        <div class="turn them"><span class="who">Specialist</span><div class="b"><p class="en">The main ring's employees only, but you get a great view from our rooftop terrace. Grab a coffee, and the exclusive merch — the T-shirts are only sold here.</p><p class="zh">主环楼仅限员工，但我们屋顶平台视野很棒。买杯咖啡，还有独家周边——这些 T 恤只在这儿卖。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Oh nice, I'll definitely grab a couple shirts. Is it cool to take photos everywhere?</p><p class="zh">哦不错，我肯定买几件 T 恤。到处拍照没问题吧？</p></div></div>
+        <div class="turn them"><span class="who">Specialist</span><div class="b"><p class="en">Totally, snap away! The terrace is the spot for that classic shot.</p><p class="zh">完全可以，随便拍！屋顶平台是拍经典照的最佳点。</p></div></div>
+      </div>
+      <div class="blk vocab"><p class="h">🧠 地道词 · 这个场景的母语词</p><ul>
+        <li><span class="en"><b>off-limits</b> — 禁入、不对外。<span class="ex">“The main building's off-limits.”</span></span><span class="zh">问能不能进时对方常这么答。</span></li>
+        <li><span class="en"><b>merch (merchandise)</b> — 周边商品/纪念品。<span class="ex">“The exclusive merch is only sold here.”</span></span><span class="zh">演唱会/品牌限定周边都叫 merch。</span></li>
+        <li><span class="en"><b>snap away / snap a pic</b> — 尽管拍 / 拍张照。<span class="ex">“Totally, snap away!”</span></span><span class="zh">snap=随手拍;鼓励对方放心拍。</span></li>
+        <li><span class="en"><b>is it cool to…?</b> — …可以吗/没问题吧?<span class="ex">“Is it cool to take photos?”</span></span><span class="zh">超口语的征求许可,比 “May I” 随意。</span></li>
+        <li><span class="en"><b>the spot for…</b> — 做某事的最佳地点。<span class="ex">“The terrace is the spot for that shot.”</span></span><span class="zh">“the spot”=不二之选的地方。</span></li>
+        <li><span class="en"><b>come to life</b> — 活过来、生动起来(AR/演出)。<span class="ex">“The model comes to life.”</span></span><span class="zh">形容静物变生动。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en"><b>Apple Park Visitor Center</b> 对公众开放(免费,有屋顶平台、AR 模型、限定 T 恤),但<b>主环楼"飞船"只能远观</b>。Apple 店员叫 <b>specialist</b>。</span></li>
+        <li><span class="en"><b>Googleplex</b> 外的 Android 雕像/彩色单车可打卡(园区内部不开放);<b>Stanford</b> 校园(Main Quad、胡佛塔)可自由逛。都在 San Bruno 酒店往南 30–60 分钟。</span></li>
+      </ul></div>
+    </div></details>
+  </section>
+
+  <!-- ===================== CH 16 ===================== -->
+  <section class="chap" id="c16">
+    <h3>全程 · 路上杂事</h3>
+    <div class="ct">洗衣 &amp; 杂事 Laundry &amp; Errands</div>
+    <div class="cd">两周自驾,衣服总得洗一回;再加买药、办电话卡、取现金、剪头发这些零碎事。每件都有一套地道说法,过一遍到现场不卡壳。</div>
+
+    <details class="sc" open><summary><span class="ico">🧺</span><span class="st">自助洗衣店 Laundromat<span class="new-tag">新增</span><span class="zh">投币机、换硬币、洗衣液、washer/dryer、占机</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · Laundromat / 问店员</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, first time in a laundromat — how does this work? Are these machines coin-op, or do I need a card?</p><p class="zh">嗨，第一次来自助洗衣店——这怎么用？这些机器是投币的，还是要刷卡？</p></div></div>
+        <div class="turn them"><span class="who">Attendant</span><div class="b"><p class="en">Coin-op mostly — a wash is $3.50 in quarters. There's a change machine on the wall if you've got bills. Detergent's in the vending machine, or you can buy a single pod from me.</p><p class="zh">主要投币——洗一次 $3.5 硬币。墙上有换币机，有纸币去换。洗衣液在自动售货机里，或者跟我买一颗胶囊。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Got it. Is this washer free, or is someone using it? I don't want to take anyone's machine.</p><p class="zh">明白。这台洗衣机空着吗，还是有人在用？我不想占了别人的机器。</p></div></div>
+        <div class="turn them"><span class="who">Attendant</span><div class="b"><p class="en">That one's free — the ones with stuff on top are taken. Set it to warm for mixed colors, then move it to a dryer. Dryers are a quarter for every ten minutes.</p><p class="zh">那台空着——上面放了东西的是有人占了。混色用温水档，洗完移到烘干机。烘干机每 10 分钟一个 25 美分。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Perfect. How long's a full cycle? We might run grab a coffee while it washes.</p><p class="zh">好。一整轮多久？洗的时候我们可能去买杯咖啡。</p></div></div>
+        <div class="turn them"><span class="who">Attendant</span><div class="b"><p class="en">Wash is about 30 minutes, dryer another 45. Just don't leave your stuff in too long — folks'll pile it on the table if they need the machine.</p><p class="zh">洗约 30 分钟，烘再 45 分钟。别洗完晾太久——有人要用会把你衣服堆到台子上。</p></div></div>
+      </div>
+      <div class="blk vocab"><p class="h">🧠 地道词 · 这个场景的母语词</p><ul>
+        <li><span class="en"><b>laundromat</b> — 自助投币洗衣店。<span class="ex">“There's a laundromat down the block.”</span></span><span class="zh">英式叫 launderette;美式就是 laundromat。</span></li>
+        <li><span class="en"><b>coin-op (coin-operated)</b> — 投币式的。<span class="ex">“The machines are coin-op.”</span></span><span class="zh">很多还要 quarters(25 美分硬币),备零钱。</span></li>
+        <li><span class="en"><b>change machine</b> — 换零钱/换硬币机。<span class="ex">“Use the change machine for quarters.”</span></span><span class="zh">把纸币换成硬币的机器。</span></li>
+        <li><span class="en"><b>detergent / a pod</b> — 洗衣液 / 一颗洗衣胶囊。<span class="ex">“Grab a detergent pod.”</span></span><span class="zh">pod=Tide 那种一次性胶囊。</span></li>
+        <li><span class="en"><b>washer / dryer / a load</b> — 洗衣机 / 烘干机 / 一缸(一批)衣物。<span class="ex">“Move the load to the dryer.”</span></span><span class="zh">do a load of laundry=洗一缸衣服。</span></li>
+        <li><span class="en"><b>cycle</b> — (洗衣)一个程序/周期。<span class="ex">“How long's a full cycle?”</span></span><span class="zh">wash cycle / dry cycle。</span></li>
+        <li><span class="en"><b>taken / free</b> — 被占了 / 空着。<span class="ex">“Is this washer free or taken?”</span></span><span class="zh">问机器/座位是否有人,通用。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en">很多酒店有 <b>guest laundry / coin laundry</b>(客用洗衣房),省得找店:问前台 “Is there a guest laundry, and where do I get quarters?”</span></li>
+        <li><span class="en">备品:<b>quarters(25¢ 硬币)</b> 是硬通货,提前在前台/换币机换一把。烘干前看洗涤标签,怕缩水的低温档(<b>low heat / delicate</b>)。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">💊</span><span class="st">CVS / Walgreens 药店 + 冲洗照片<span class="new-tag">新增</span><span class="zh">买非处方药、护照照片、洗照片、会员卡</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · CVS / Walgreens</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, where would I find something for allergies, and maybe some blister bandages? My feet are killing me from all the walking.</p><p class="zh">嗨，抗过敏的药在哪儿？再来点水泡创可贴？走太多路脚疼死了。</p></div></div>
+        <div class="turn them"><span class="who">Staff</span><div class="b"><p class="en">Allergy stuff's aisle 7 — Claritin or Zyrtec, the non-drowsy ones. Bandages are right next to it. Anything stronger, you'd ask the pharmacist in the back.</p><p class="zh">抗过敏在 7 号——Claritin 或 Zyrtec，不犯困那种。创可贴就在旁边。要更强的，去后面问药剂师。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Great. Do you guys do passport photos here? I need a couple for a visa application.</p><p class="zh">好。你们这能拍护照照片吗？我办签证要几张。</p></div></div>
+        <div class="turn them"><span class="who">Staff</span><div class="b"><p class="en">Yep, at the photo counter — takes about ten minutes. You want the regular checkout, or are you a rewards member? You'd save a couple bucks.</p><p class="zh">能，在冲印柜台——大概 10 分钟。普通结账还是会员？能省几块。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">I'm not a member, but no worries — just regular's fine.</p><p class="zh">我不是会员，没事——普通结账就行。</p></div></div>
+      </div>
+      <div class="blk vocab"><p class="h">🧠 地道词 · 这个场景的母语词</p><ul>
+        <li><span class="en"><b>pharmacist</b> — 药剂师(柜台后,可咨询用药)。<span class="ex">“Ask the pharmacist in the back.”</span></span><span class="zh">pharmacy=药房;pharmacist=人。</span></li>
+        <li><span class="en"><b>non-drowsy</b> — 不犯困的(药)。<span class="ex">“The non-drowsy allergy ones.”</span></span><span class="zh">drowsy=昏昏欲睡;选药关键词。</span></li>
+        <li><span class="en"><b>“my feet are killing me”</b> — 我脚疼死了。<span class="ex">夸张表达身体不适。</span></span><span class="zh">X is killing me=X 疼/折磨死我了,超地道。</span></li>
+        <li><span class="en"><b>blister / bandage (Band-Aid)</b> — 水泡 / 创可贴。<span class="ex">“blister bandages.”</span></span><span class="zh">Band-Aid 是品牌名当通用词,人人懂。</span></li>
+        <li><span class="en"><b>rewards member</b> — 会员(积分卡)。<span class="ex">“Are you a rewards member?”</span></span><span class="zh">没有就说 “No, I'm good” 即可。</span></li>
+        <li><span class="en"><b>aisle</b> — 货架通道(发音 /aɪl/,s 不发音)。<span class="ex">“Aisle 7.”</span></span><span class="zh">店内找货必用。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">📱</span><span class="st">办电话卡 / SIM / eSIM<span class="new-tag">新增</span><span class="zh">游客预付卡、流量、激活、不够信号</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · T-Mobile / AT&amp;T 门店</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, I'm visiting from China for two weeks — what's the best prepaid option with a lot of data? My phone's unlocked and supports eSIM.</p><p class="zh">嗨，我从中国来玩两周——流量多的预付套餐哪个最划算？我手机是无锁的、支持 eSIM。</p></div></div>
+        <div class="turn them"><span class="who">Rep</span><div class="b"><p class="en">For a visitor, our prepaid tourist plan's your best bet — unlimited talk and text, and a big data bucket, all for a flat rate, no contract. I can set up the eSIM right now and have you up and running in five minutes.</p><p class="zh">游客的话，我们的预付旅游套餐最合适——无限通话短信、大流量包，一口价、无合约。我现在就能给你装 eSIM，五分钟就能用。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Perfect. Does it have good coverage out in the national parks? We're driving through Yellowstone.</p><p class="zh">好。国家公园里信号好吗？我们要穿黄石。</p></div></div>
+        <div class="turn them"><span class="who">Rep</span><div class="b"><p class="en">Honestly, no carrier's great out there — it'll be spotty to no service in the backcountry. I'd download offline maps before you go.</p><p class="zh">说实话，那边哪家信号都不行——荒野里时有时无、甚至完全没信号。出发前下好离线地图。</p></div></div>
+      </div>
+      <div class="blk vocab"><p class="h">🧠 地道词 · 这个场景的母语词</p><ul>
+        <li><span class="en"><b>prepaid plan</b> — 预付套餐(无合约)。<span class="ex">“the prepaid tourist plan.”</span></span><span class="zh">游客首选,vs postpaid(后付合约)。</span></li>
+        <li><span class="en"><b>unlocked phone</b> — 无锁手机(能换卡)。<span class="ex">“My phone's unlocked.”</span></span><span class="zh">关键前提,否则插不了别家卡。</span></li>
+        <li><span class="en"><b>data / a data bucket</b> — 流量 / 流量包。<span class="ex">“a big data bucket.”</span></span><span class="zh">手机流量统称 data;run out of data=流量用完。</span></li>
+        <li><span class="en"><b>coverage</b> — 信号覆盖。<span class="ex">“Does it have good coverage?”</span></span><span class="zh">问哪儿有信号的关键词。</span></li>
+        <li><span class="en"><b>spotty / no service</b> — 信号时有时无 / 没信号。<span class="ex">“It'll be spotty out there.”</span></span><span class="zh">spotty=断断续续;dead zone=信号盲区。</span></li>
+        <li><span class="en"><b>up and running</b> — 弄好能用了、运转起来。<span class="ex">“You'll be up and running in five minutes.”</span></span><span class="zh">设备/系统装好可用,超常用。</span></li>
+        <li><span class="en"><b>carrier</b> — 电信运营商(Verizon/AT&amp;T/T-Mobile)。<span class="ex">“No carrier's great out there.”</span></span><span class="zh">指移动网络公司。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en">最省事其实是<b>出国前买好 eSIM</b>(Airalo 等)落地即用。到店办也行,带<b>护照</b>。黄石/Page 信号差,<b>离线地图必备</b>(前面多次强调)。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">💈</span><span class="st">理发 Haircut + 取现金 ATM<span class="new-tag">新增</span><span class="zh">barber shop、"just a trim"、fade、ATM 取现/手续费</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · Barber shop</p>
+        <div class="turn them"><span class="who">Barber</span><div class="b"><p class="en">What are we doing today, my man? Same as usual, or something new?</p><p class="zh">今天剪啥，老兄？照旧还是来点新的？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Just a trim, nothing drastic — take a little off the top and clean up the sides. Maybe a low fade if you've got time.</p><p class="zh">就修一修，别动太大——上面剪短一点，两侧收干净。有时间的话来个低渐变。</p></div></div>
+        <div class="turn them"><span class="who">Barber</span><div class="b"><p class="en">You got it. How short on the sides — number two, number three? And you want me to take the neckline up?</p><p class="zh">没问题。两侧多短——2 号还是 3 号推子？后颈线要往上推吗？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Number two's good, and yeah, clean up the neckline. Leave enough on top to style it.</p><p class="zh">2 号就行，后颈收一下。上面留够能打理造型的长度。</p></div></div>
+        <div class="narr">— 剪完 + 给小费 —</div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">That's perfect, man, thank you. Keep the change — that's for you.</p><p class="zh">太完美了哥们，谢谢。零钱不用找了——给你的。</p></div></div>
+      </div>
+      <div class="blk vocab"><p class="h">🧠 地道词 · 这个场景的母语词</p><ul>
+        <li><span class="en"><b>just a trim</b> — 只修一修(别剪太多)。<span class="ex">“Just a trim, nothing drastic.”</span></span><span class="zh">保命句,防止被剪太短。</span></li>
+        <li><span class="en"><b>take a little off (the top)</b> — (上面)剪短一点。<span class="ex">“Take a little off the top.”</span></span><span class="zh">指明哪儿剪多少。</span></li>
+        <li><span class="en"><b>fade (low/high/skin fade)</b> — 渐变(两侧由短到长)。<span class="ex">“A low fade on the sides.”</span></span><span class="zh">当下最流行男士理发术语。</span></li>
+        <li><span class="en"><b>number two/three (clipper guard)</b> — 几号推子(决定留多长)。<span class="ex">“Number two on the sides.”</span></span><span class="zh">数字越小越短;理发师必问。</span></li>
+        <li><span class="en"><b>neckline / clean up</b> — 后颈发际线 / 修整干净。<span class="ex">“Clean up the neckline.”</span></span><span class="zh">收拾边角=clean up。</span></li>
+        <li><span class="en"><b>keep the change</b> — 不用找零(零钱给你当小费)。<span class="ex">“Keep the change.”</span></span><span class="zh">理发给小费 ~15–20%;现金党常用此句。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 取现金 ATM 小场景</p><ul>
+        <li><span class="en">取现金:找<b>银行 ATM</b>(手续费低),便利店/赌场的独立 ATM 手续费高($3–6)。屏幕会问 <b>“with or without conversion”</b>——<b>永远选 “without conversion / decline conversion”(用你银行的汇率更划算)</b>。</span></li>
+        <li><span class="en">取款 = <b>withdraw / take out cash</b>;手续费 = <b>ATM fee / surcharge</b>。问 “Does this ATM charge a fee?”</span></li>
+      </ul></div>
+    </div></details>
+  </section>
+
+  <!-- ===================== CH 17 ===================== -->
+  <section class="chap" id="c17">
     <h3>可选 · 如果租了摩托</h3>
     <div class="ct">摩托相关 Riding 🏍️</div>
     <div class="cd">你这趟是 Hertz 汽车自驾，<b>本章为可选/备用</b>——万一临时想在某站租台摩托（EagleRider 最大连锁，能租 BMW GS / 哈雷），或路上想跟本地骑士聊两句车。语气 <b>casual、行话拉满</b>。</div>

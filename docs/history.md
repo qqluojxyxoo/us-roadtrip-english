@@ -18,3 +18,12 @@
 
 ### git
 - `加厚高频场景：补长难句与同场景的更多情况`
+
+## 2026-06-15 · 大扩充：细分场景 + 地道词 + 新章节
+- 新增「🧠 地道词」模块(青色 blk.vocab):每个场景挑母语者真用的词,给用法+例句(perk/comp/on the house/tramway/top off/stock up/break-in 等)。共 19 个词汇块。
+- 按用户点名补细分场景:买机油(Ch3)、McDonald's 得来速(Ch4)、山顶停车+tramway/LA超市/LA card room(Ch6)、Vegas perk词汇+buffet/High Roller/rideshare(Ch7)、和纳瓦霍向导聊人文历史(Ch8)。
+- 顺 itinerary 补 3 个新章节:Ch14 盐湖城&里诺(Temple Square 传教士/里诺过夜)、Ch15 旧金山&硅谷(缆车/金门雾/渔人码头/SF防砸窗/Apple Park)、Ch16 洗衣&杂事(laundromat/CVS/SIM/理发/ATM)。摩托章顺延为 Ch17。
+- TOC 同步加 c14–c17。结构自检:details 67↔67 / section 18↔18 / 词汇块 19 / 情况卡 49,无未闭合标签,无损坏 emoji。
+
+### git
+- `大扩充:补细分场景、地道词汇模块与旧金山/硅谷等新章节`
