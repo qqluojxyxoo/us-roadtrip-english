@@ -27,3 +27,12 @@
 
 ### git
 - `大扩充:补细分场景、地道词汇模块与旧金山/硅谷等新章节`
+
+## 2026-06-15 夜 · 双语播客 + Cadence App（通宵自主交付）
+- 把这套手册做成 **NotebookLM 式双语播客**：每章一集，Gemini 3.1 Flash TTS 配音（白女 Leda + 新闻小老弟 Zubenelgenubi，一女一男），豆包 ASR 逐句对齐出**精确时间戳双语歌词**。
+- 内容产线 `podcast/`（已 gitignore，含豆包密钥）：`build_album.py` 编排，`doubao_asr.py` 对齐，`make_podcast` skill 配音，17 集双语脚本 Claude 手写。
+- 发布到 `podcasts/`（`publish.sh` 拷干净内容，无密钥）→ GitHub Pages：`/podcasts/albums.json` + `/podcasts/us-roadtrip/epNN.{mp3,json}` + 封面。
+- 配套 iOS App **Cadence**（`../播客App`，私有仓 qqluojxyxoo/cadence）：Apple Music 风、双语滚动歌词、离线下载、可扩展多专辑。
+
+### git
+- `上线播客内容：美国之旅双语播客前 5 集 + albums 目录`
