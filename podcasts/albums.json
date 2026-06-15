@@ -45,6 +45,102 @@
      "audio": "us-roadtrip/ep05_hotel.mp3",
      "lyrics": "us-roadtrip/ep05_hotel.json",
      "duration": 101.52
+    },
+    {
+     "id": "ep06_la",
+     "num": 6,
+     "title": "L.A. Days: The Getty, the Sign & Sunset at the Pier",
+     "audio": "us-roadtrip/ep06_la.mp3",
+     "lyrics": "us-roadtrip/ep06_la.json",
+     "duration": 92.8
+    },
+    {
+     "id": "ep07_vegas",
+     "num": 7,
+     "title": "House Rules: Chips, Comps & Free Drinks in Vegas",
+     "audio": "us-roadtrip/ep07_vegas.mp3",
+     "lyrics": "us-roadtrip/ep07_vegas.json",
+     "duration": 102.4
+    },
+    {
+     "id": "ep08_antelope",
+     "num": 8,
+     "title": "Slot Canyons & Sacred Ground: A Day with a Navajo Guide",
+     "audio": "us-roadtrip/ep08_antelope.mp3",
+     "lyrics": "us-roadtrip/ep08_antelope.json",
+     "duration": 106.64
+    },
+    {
+     "id": "ep09_yellowstone",
+     "num": 9,
+     "title": "Bison Jams & Boiling Earth: A Day in Yellowstone",
+     "audio": "us-roadtrip/ep09_yellowstone.mp3",
+     "lyrics": "us-roadtrip/ep09_yellowstone.json",
+     "duration": 100.04
+    },
+    {
+     "id": "ep10_directions",
+     "num": 10,
+     "title": "Which Way's the Freeway? Asking Directions Like a Local",
+     "audio": "us-roadtrip/ep10_directions.mp3",
+     "lyrics": "us-roadtrip/ep10_directions.json",
+     "duration": 79.56
+    },
+    {
+     "id": "ep11_shopping",
+     "num": 11,
+     "title": "Aisles, IDs & the Self-Checkout Shuffle",
+     "audio": "us-roadtrip/ep11_shopping.mp3",
+     "lyrics": "us-roadtrip/ep11_shopping.json",
+     "duration": 82.92
+    },
+    {
+     "id": "ep12_emergency",
+     "num": 12,
+     "title": "When Things Go Sideways: Breakdowns, Cops & the ER",
+     "audio": "us-roadtrip/ep12_emergency.mp3",
+     "lyrics": "us-roadtrip/ep12_emergency.json",
+     "duration": 125.08
+    },
+    {
+     "id": "ep13_smalltalk",
+     "num": 13,
+     "title": "Hot Enough For Ya? The Art of American Small Talk",
+     "audio": "us-roadtrip/ep13_smalltalk.mp3",
+     "lyrics": "us-roadtrip/ep13_smalltalk.json",
+     "duration": 81.16
+    },
+    {
+     "id": "ep14_slc-reno",
+     "num": 14,
+     "title": "Temple Square to the Biggest Little City",
+     "audio": "us-roadtrip/ep14_slc-reno.mp3",
+     "lyrics": "us-roadtrip/ep14_slc-reno.json",
+     "duration": 73.44
+    },
+    {
+     "id": "ep15_sf",
+     "num": 15,
+     "title": "Cable Cars, Karl the Fog & the Spaceship",
+     "audio": "us-roadtrip/ep15_sf.mp3",
+     "lyrics": "us-roadtrip/ep15_sf.json",
+     "duration": 104.52
+    },
+    {
+     "id": "ep16_errands",
+     "num": 16,
+     "title": "Quarters, Pharmacies & a Fresh Fade",
+     "audio": "us-roadtrip/ep16_errands.mp3",
+     "lyrics": "us-roadtrip/ep16_errands.json",
+     "duration": 97.52
+    },
+    {
+     "id": "ep17_moto",
+     "num": 17,
+     "title": "Two Wheels: Renting a Bike & Talking Shop",
+     "audio": "us-roadtrip/ep17_moto.mp3",
+     "lyrics": "us-roadtrip/ep17_moto.json",
+     "duration": 105.64
     }
    ]
   }

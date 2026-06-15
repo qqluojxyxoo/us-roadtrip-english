@@ -1,0 +1,80 @@
+{
+ "id": "ep10_directions",
+ "num": 10,
+ "title": "Which Way's the Freeway? Asking Directions Like a Local",
+ "duration": 79.56,
+ "lines": [
+  {
+   "t": 0.68,
+   "sp": "Maya",
+   "en": "Your GPS dies, no signal, and you need to ask a human for directions. First, the basics: 'Is there a gas station nearby? And a restroom?'",
+   "zh": "导航挂了、没信号,你得问真人路。先说基础:「附近有加油站吗?还有洗手间?」"
+  },
+  {
+   "t": 10.29,
+   "sp": "Theo",
+   "en": "Use 'restroom' — it's the polite American word. Not toilet, not WC. Restroom.",
+   "zh": "用「restroom」——这是美国礼貌的说法。不是 toilet,不是 WC。restroom。"
+  },
+  {
+   "t": 16.07,
+   "sp": "Maya",
+   "en": "And they'll answer in very American directions: 'Go down to the second light, take a right, it's on your left.'",
+   "zh": "他们会用很美式的方式指路:「开到第二个红绿灯,右转,在你左手边。」"
+  },
+  {
+   "t": 24.41,
+   "sp": "Theo",
+   "en": "A 'light' is a traffic light. 'Hang a right' just means turn right. Same thing, more casual.",
+   "zh": "「light」就是红绿灯。「Hang a right」就是右转。一个意思,更随意。"
+  },
+  {
+   "t": 32.11,
+   "sp": "Maya",
+   "en": "To get back on the highway: 'How do I get back on the I-15 heading north?'",
+   "zh": "要回到高速:「怎么回到 15 号州际公路往北?」"
+  },
+  {
+   "t": 36.63,
+   "sp": "Theo",
+   "en": "They'll mention an 'on-ramp' — that's the entrance. 'Merge onto the freeway' means blend into traffic.",
+   "zh": "他们会提到「on-ramp」——就是上高速的入口。「Merge onto the freeway」是并入车流。"
+  },
+  {
+   "t": 43.41,
+   "sp": "Maya",
+   "en": "Californians say 'the I-15' or 'the 5,' with a 'the' in front. You'll get used to it.",
+   "zh": "加州人说「the I-15」或「the 5」,号前面加个 the。你会习惯的。"
+  },
+  {
+   "t": 49.64,
+   "sp": "Theo",
+   "en": "And the classic American reassurance: 'You can't miss it.' Famous last words, but usually true.",
+   "zh": "还有那句经典的美式安慰:「你绝对错不了(You can't miss it)。」常被打脸,但一般是真的。"
+  },
+  {
+   "t": 56.14,
+   "sp": "Maya",
+   "en": "If you didn't catch it, just ask again — no shame. 'Sorry, could you say that again, slower?'",
+   "zh": "没听清就再问一遍——不丢人。「不好意思,能慢点再说一遍吗?」"
+  },
+  {
+   "t": 61.44,
+   "sp": "Theo",
+   "en": "Or confirm the landmark: 'And if I hit the river, I've gone too far?' That locks it in.",
+   "zh": "或者确认标志物:「我要是看到河,就是走过头了?」这样就稳了。"
+  },
+  {
+   "t": 66.74,
+   "sp": "Maya",
+   "en": "Two driving rules that trip up visitors: you can usually turn right on a red light, unless a sign says no.",
+   "zh": "两条坑游客的驾驶规则:红灯一般可以右转,除非有牌子写禁止。"
+  },
+  {
+   "t": 73.34,
+   "sp": "Theo",
+   "en": "And a school bus with flashing red lights? You stop. Both directions. No exceptions. That one's serious.",
+   "zh": "还有,校车闪红灯停车时?你必须停。两个方向都停。没有例外。这条很严肃。"
+  }
+ ]
+}
