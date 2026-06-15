@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>US Road Trip · 自驾英语情景语料</title>
+<style>
+:root{
+  --bg:#f2f2f7; --card:#ffffff; --card2:#f7f7fa; --ink:#1c1c1e; --ink2:#3a3a3c;
+  --mut:#8e8e93; --line:#e5e5ea; --blue:#0a84ff; --blue-d:#0071e3;
+  --them:#e9e9eb; --you:#0a84ff; --green:#34c759; --orange:#ff9f0a; --pink:#ff375f;
+  --r:18px; --maxw:760px;
+  --san:env(safe-area-inset-top); --sab:env(safe-area-inset-bottom);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#000000; --card:#1c1c1e; --card2:#2c2c2e; --ink:#f5f5f7; --ink2:#d1d1d6;
+    --mut:#98989d; --line:#38383a; --them:#2c2c2e; --you:#0a84ff; --them-ink:#f5f5f7;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",
+    "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.5;letter-spacing:.01em;
+  padding-bottom:calc(40px + var(--sab));
+}
+/* ====== Top bar ====== */
+header.bar{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 78%,transparent);
+  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:.5px solid var(--line);
+  padding:calc(8px + var(--san)) 16px 8px;
+}
+.bar .row{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:10px}
+.bar h1{font-size:17px;font-weight:700;margin:0;letter-spacing:-.01em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .flag{font-size:18px}
+.seg{display:inline-flex;background:var(--card2);border:.5px solid var(--line);border-radius:9px;padding:2px;gap:2px}
+.seg button{
+  font:inherit;font-size:12px;font-weight:600;border:0;background:transparent;color:var(--mut);
+  padding:5px 10px;border-radius:7px;cursor:pointer;transition:.15s;line-height:1
+}
+.seg button.on{background:var(--blue);color:#fff;box-shadow:0 1px 3px rgba(10,132,255,.4)}
+/* ====== Layout ====== */
+main{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+.hero{padding:26px 4px 10px}
+.hero .kick{color:var(--blue);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.hero h2{font-size:30px;line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:.18em 0 .1em}
+.hero p{color:var(--mut);font-size:15px;margin:.3em 0 0;max-width:60ch}
+.hero .route{
+  margin-top:14px;font-size:13px;color:var(--ink2);background:var(--card);border:.5px solid var(--line);
+  border-radius:14px;padding:12px 14px;line-height:1.7
+}
+.hero .route b{color:var(--blue)}
+/* ====== TOC ====== */
+.toc{margin:18px 0 8px;display:grid;grid-template-columns:1fr;gap:8px}
+.toc a{
+  display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);
+  background:var(--card);border:.5px solid var(--line);border-radius:14px;padding:12px 14px;
+  transition:.15s;font-size:15px;font-weight:600
+}
+.toc a:active{transform:scale(.985);background:var(--card2)}
+.toc a .n{
+  flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  font-size:15px;font-weight:700;color:#fff;background:var(--blue)
+}
+.toc a .sub{display:block;font-size:12px;font-weight:500;color:var(--mut);margin-top:1px}
+.toc a .txt{flex:1;min-width:0}
+.toc a .chev{color:var(--mut);font-size:16px}
+/* ====== Chapter ====== */
+.chap{margin:30px 0 8px;scroll-margin-top:80px}
+.chap > h3{
+  font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);
+  margin:0 4px 2px;display:flex;align-items:center;gap:8px
+}
+.chap > .ct{font-size:23px;font-weight:800;letter-spacing:-.02em;margin:0 4px 4px;line-height:1.2}
+.chap > .cd{font-size:14px;color:var(--mut);margin:0 4px 14px;line-height:1.5}
+/* ====== Scenario (collapsible) ====== */
+details.sc{
+  background:var(--card);border:.5px solid var(--line);border-radius:var(--r);
+  margin:10px 0;overflow:hidden
+}
+details.sc[open]{box-shadow:0 6px 22px rgba(0,0,0,.06)}
+@media (prefers-color-scheme: dark){details.sc[open]{box-shadow:0 6px 22px rgba(0,0,0,.4)}}
+details.sc > summary{
+  list-style:none;cursor:pointer;padding:15px 16px;display:flex;align-items:flex-start;gap:12px;
+  font-weight:700;font-size:16px;line-height:1.35;user-select:none
+}
+details.sc > summary::-webkit-details-marker{display:none}
+summary .ico{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;background:var(--card2);border:.5px solid var(--line)}
+summary .st{flex:1;min-width:0}
+summary .st .zh{display:block;font-size:12.5px;font-weight:500;color:var(--mut);margin-top:2px}
+summary .tw{flex:none;color:var(--mut);font-size:13px;transition:.25s;margin-top:6px}
+details.sc[open] > summary .tw{transform:rotate(90deg)}
+.sc .body{padding:0 16px 16px;border-top:.5px solid var(--line);margin-top:-2px}
+/* ====== Dialogue ====== */
+.dlg{margin:14px 0 6px}
+.dlg .lead{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px}
+.turn{display:flex;margin:7px 0;gap:8px}
+.turn .b{max-width:84%;padding:9px 13px;border-radius:18px;font-size:15px;line-height:1.42}
+.turn .b .en{margin:0}
+.turn .b .zh{margin:5px 0 0;font-size:13px;line-height:1.4;opacity:.78}
+.turn.them{justify-content:flex-start}
+.turn.them .b{background:var(--them);color:var(--them-ink,#1c1c1e);border-bottom-left-radius:5px}
+.turn.them .b .zh{color:var(--mut)}
+.turn.you{justify-content:flex-end}
+.turn.you .b{background:var(--you);color:#fff;border-bottom-right-radius:5px}
+.turn.you .b .zh{color:rgba(255,255,255,.82)}
+.turn .who{font-size:10px;font-weight:700;color:var(--mut);align-self:flex-end;margin-bottom:3px;letter-spacing:.03em}
+.turn.you .who{order:2}
+/* narration line */
+.narr{text-align:center;color:var(--mut);font-size:12px;margin:12px 0;font-style:italic}
+/* ====== Variant / note blocks ====== */
+.blk{margin:16px 0 4px;border-radius:14px;padding:13px 15px;border:.5px solid var(--line);background:var(--card2)}
+.blk.hear{background:color-mix(in srgb,var(--orange) 10%,var(--card));border-color:color-mix(in srgb,var(--orange) 28%,var(--line))}
+.blk.say{background:color-mix(in srgb,var(--blue) 9%,var(--card));border-color:color-mix(in srgb,var(--blue) 25%,var(--line))}
+.blk.note{background:color-mix(in srgb,var(--green) 9%,var(--card));border-color:color-mix(in srgb,var(--green) 26%,var(--line))}
+.blk .h{font-size:13px;font-weight:800;letter-spacing:.02em;margin:0 0 8px;display:flex;align-items:center;gap:7px}
+.blk.hear .h{color:#c77700}.blk.say .h{color:var(--blue-d)}.blk.note .h{color:#1a8f3c}
+@media (prefers-color-scheme: dark){.blk.hear .h{color:#ffb340}.blk.say .h{color:#5eb1ff}.blk.note .h{color:#5fe07f}}
+.blk ul{margin:0;padding:0;list-style:none}
+.blk li{padding:7px 0;border-top:.5px solid color-mix(in srgb,var(--line) 70%,transparent);font-size:14.5px;line-height:1.45}
+.blk li:first-child{border-top:0;padding-top:2px}
+.blk li .en{display:block}
+.blk li .zh{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.blk li .tag{display:inline-block;font-size:10px;font-weight:700;color:#fff;background:var(--mut);border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px;letter-spacing:.03em}
+.blk li .tag.fc{background:var(--green)} .blk li .tag.fm{background:var(--ink2)} .blk li .tag.slang{background:var(--pink)}
+.blk.note li{font-size:14px}
+.blk.note b{color:var(--ink)}
+kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--card);border:.5px solid var(--line);border-radius:5px;padding:1px 5px}
+/* hide language */
+body.hide-zh .zh{display:none!important}
+body.hide-en .en{display:none!important}
+body.hide-en .turn .b .zh{font-size:15px;opacity:1}
+/* ====== misc ====== */
+.tip{font-size:13px;color:var(--mut);background:var(--card);border:.5px dashed var(--line);border-radius:12px;padding:10px 13px;margin:12px 0}
+.toolbar{display:flex;gap:8px;margin:6px 0 2px;flex-wrap:wrap}
+.toolbar button{font:inherit;font-size:12.5px;font-weight:600;color:var(--blue);background:var(--card);border:.5px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer}
+.toolbar button:active{background:var(--card2)}
+footer{max-width:var(--maxw);margin:40px auto 0;padding:24px 20px;color:var(--mut);font-size:13px;text-align:center;line-height:1.7;border-top:.5px solid var(--line)}
+.up{position:fixed;right:16px;bottom:calc(16px + var(--sab));z-index:40;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;border:0;font-size:20px;box-shadow:0 6px 20px rgba(10,132,255,.45);cursor:pointer;opacity:0;pointer-events:none;transition:.2s}
+.up.show{opacity:1;pointer-events:auto}
+.section-rule{height:.5px;background:var(--line);margin:26px 4px}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="row">
+    <span class="flag">🇺🇸</span>
+    <h1>自驾英语情景语料</h1>
+    <div class="seg" id="lang">
+      <button data-l="both" class="on">双语</button>
+      <button data-l="en">EN</button>
+      <button data-l="zh">中</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="kick">LA · Vegas · Page · Yellowstone · SF</div>
+    <h2>美国自驾<br>实战情景语料手册</h2>
+    <p>不是“May I have your passport”那种入门例句。这里是你真会用到的、地道、密集的 micro-situations —— 出发前过一遍，到现场张口就有。</p>
+    <div class="route">
+      <b>主线 ·</b> 洛杉矶入境 → 提车 Hertz → 拉斯维加斯（Rio · 迈克尔·杰克逊 ONE）→ Page（羚羊谷 · 马蹄湾）→ 盐湖城 → 大提顿 + 黄石 → 里诺 → 旧金山 + 硅谷 → 还车回 LA
+    </div>
+    <div class="toolbar">
+      <button onclick="allDetails(true)">展开全部</button>
+      <button onclick="allDetails(false)">收起全部</button>
+    </div>
+  </section>
+
+  <nav class="toc" id="toc">
+    <a href="#c1"><span class="n">1</span><span class="txt">入境海关 <span class="sub">LAX immigration & customs</span></span><span class="chev">›</span></a>
+    <a href="#c2"><span class="n">2</span><span class="txt">提车 · Hertz <span class="sub">Rental counter · insurance · fuel</span></span><span class="chev">›</span></a>
+    <a href="#c3"><span class="n">3</span><span class="txt">加油站自助 <span class="sub">Pay-at-pump · ZIP code · prepay</span></span><span class="chev">›</span></a>
+    <a href="#c4"><span class="n">4</span><span class="txt">餐饮 · 咖啡 · drive-thru <span class="sub">Restaurant · fast food · coffee · tipping</span></span><span class="chev">›</span></a>
+    <a href="#c5"><span class="n">5</span><span class="txt">酒店 Check-in <span class="sub">Resort fee · parking · gym · late checkout</span></span><span class="chev">›</span></a>
+    <a href="#c6"><span class="n">6</span><span class="txt">洛杉矶观光 <span class="sub">Getty · Griffith · Santa Monica · Rodeo</span></span><span class="chev">›</span></a>
+    <a href="#c7"><span class="n">7</span><span class="txt">维加斯 · 赌场 & 秀场 <span class="sub">Chips · free drinks · MJ ONE · pool party</span></span><span class="chev">›</span></a>
+    <a href="#c8"><span class="n">8</span><span class="txt">Page · 羚羊谷 · 马蹄湾 <span class="sub">Antelope Canyon · Horseshoe Bend</span></span><span class="chev">›</span></a>
+    <a href="#c9"><span class="n">9</span><span class="txt">国家公园 · 黄石 <span class="sub">Entrance · rangers · wildlife rules</span></span><span class="chev">›</span></a>
+    <a href="#c10"><span class="n">10</span><span class="txt">问路 · 导航 <span class="sub">Directions · "how far" · highway talk</span></span><span class="chev">›</span></a>
+    <a href="#c11"><span class="n">11</span><span class="txt">超市 · 便利店 · 购物 <span class="sub">Grocery · self-checkout · returns</span></span><span class="chev">›</span></a>
+    <a href="#c12"><span class="n">12</span><span class="txt">应急 <span class="sub">Breakdown · roadside · police stop · ER</span></span><span class="chev">›</span></a>
+    <a href="#c13"><span class="n">13</span><span class="txt">日常闲聊 small talk <span class="sub">Weather · "where you from" · lines</span></span><span class="chev">›</span></a>
+    <a href="#c14"><span class="n">14</span><span class="txt">摩托相关（可选） <span class="sub">Rent a bike · rider talk · GS · parts</span></span><span class="chev">›</span></a>
+  </nav>
+
+  <!--CHAPTERS-START-->
+
+  <!-- ===================== CH 1 ===================== -->
+  <section class="chap" id="c1">
+    <h3>Day 1 · 抵达 LAX</h3>
+    <div class="ct">入境海关 Immigration & Customs</div>
+    <div class="cd">语气切到<b>礼貌、清晰、中性</b>——别开玩笑、别滔滔不绝。回答简短、直接、对得上你的材料（旅游、住朋友 Chen Jingyu 家、待 14 天、有回程机票）。官员要的是“前后一致”，不是细节。</div>
+
+    <details class="sc" open><summary><span class="ico">🛂</span><span class="st">主检台问话 Primary inspection<span class="zh">CBP 官员的标准盘问 + 你的应答</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · Full exchange</p>
+        <div class="turn them"><span class="who">CBP</span><div class="b"><p class="en">Next. Good evening. Passport, please. Take off the hat and glasses for me.</p><p class="zh">下一位。晚上好。护照给我。帽子墨镜摘一下。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Good evening. Here you go.</p><p class="zh">晚上好，给您。</p></div></div>
+        <div class="turn them"><span class="who">CBP</span><div class="b"><p class="en">What brings you to the States?</p><p class="zh">来美国干什么？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Tourism — a two-week road trip with my partner.</p><p class="zh">旅游——和我对象自驾两周。</p></div></div>
+        <div class="turn them"><span class="who">CBP</span><div class="b"><p class="en">How long are you staying?</p><p class="zh">待多久？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Fourteen days. We fly home on the 30th.</p><p class="zh">14 天，30 号回国。</p></div></div>
+        <div class="turn them"><span class="who">CBP</span><div class="b"><p class="en">Where are you staying?</p><p class="zh">住哪儿？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">The first few nights with a friend here in LA, then hotels along the way — Vegas, Yellowstone, San Francisco.</p><p class="zh">前几晚住 LA 一个朋友家，之后一路住酒店——维加斯、黄石、旧金山。</p></div></div>
+        <div class="turn them"><span class="who">CBP</span><div class="b"><p class="en">What do you do back home?</p><p class="zh">你在国内做什么工作？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">I work in software / I run a small studio. Here's my return ticket if you need it.</p><p class="zh">我做软件 / 自己有个小工作室。需要的话这是我回程机票。</p></div></div>
+        <div class="turn them"><span class="who">CBP</span><div class="b"><p class="en">That's alright. Look at the camera. Both index fingers on the scanner… now the thumbs.</p><p class="zh">不用了。看镜头。两个食指放扫描仪上……现在大拇指。</p></div></div>
+        <div class="turn them"><span class="who">CBP</span><div class="b"><p class="en">Alright, you're all set. Enjoy your trip.</p><p class="zh">好了，可以走了。旅途愉快。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Thank you. Have a good one.</p><p class="zh">谢谢，您也是。</p></div></div>
+      </div>
+
+      <div class="blk hear"><p class="h">🎧 对方可能这么说（听力准备）</p><ul>
+        <li><span class="en">“What's the purpose of your visit?” / “Business or pleasure?”</span><span class="zh">来访目的？/ 公务还是旅游？——答 “Pleasure.” 或 “Tourism.”</span></li>
+        <li><span class="en">“First time in the US?”</span><span class="zh">第一次来美国？</span></li>
+        <li><span class="en">“Who are you traveling with?”</span><span class="zh">和谁一起？——“My girlfriend / my partner, she's right behind me.”</span></li>
+        <li><span class="en">“What's your friend's name? What does he do?”</span><span class="zh">朋友叫什么、做什么的？——名字说得出、对得上即可。</span></li>
+        <li><span class="en">“Do you have a return ticket?” / “Show me your onward ticket.”</span><span class="zh">有回程/续程机票吗？给我看看。</span></li>
+        <li><span class="en">“How much cash are you carrying?”</span><span class="zh">带了多少现金？——超过 $10,000 必须申报。</span></li>
+        <li><span class="en">“Anything to declare? Any food?”</span><span class="zh">有要申报的吗？带吃的了吗？</span></li>
+        <li><span class="en"><span class="tag fm">机械音</span>“Place four fingers on the glass.” / “Roll your thumb.”</span><span class="zh">四指放玻璃上 / 拇指滚一下（指纹机提示）。</span></li>
+      </ul></div>
+
+      <div class="blk say"><p class="h">💬 我可以这么说（同义变体）</p><ul>
+        <li><span class="en"><span class="tag fm">稳</span>“I'm here on vacation, just sightseeing.”</span><span class="zh">来度假，纯观光。</span></li>
+        <li><span class="en">“We're doing a self-drive trip — LA, the national parks, then back.”</span><span class="zh">我们自驾——洛杉矶、几个国家公园、然后回来。</span></li>
+        <li><span class="en">“Two weeks, and we head back to China on the 30th.”</span><span class="zh">两周，30 号回中国。</span></li>
+        <li><span class="en">“Staying with a friend at first, then it's all hotels — I've got the bookings on my phone.”</span><span class="zh">先住朋友家，之后都是酒店——预订都在手机上。</span></li>
+        <li><span class="en">“No, nothing to declare.” / “Just some snacks, no fresh fruit or meat.”</span><span class="zh">没有要申报的 / 就一点零食，没有鲜果和肉。</span></li>
+        <li><span class="en">“Under ten thousand — about two thousand in cash.”</span><span class="zh">不到一万，现金大概两千。</span></li>
+      </ul></div>
+
+      <div class="blk note"><p class="h">📌 地道表达 / 注意</p><ul>
+        <li><span class="en"><b>“What brings you here?”</b> = 你来干嘛，最常听到的开场。回 <b>“Tourism”</b> 或 <b>“Just visiting / on vacation”</b> 干净利落。</span></li>
+        <li><span class="en"><b>别主动多说</b>。问一句答一句。聊起“可能找工作/见客户/想移民”这类词是大忌——哪怕开玩笑也别说。</span></li>
+        <li><span class="en">说住朋友家很正常，但<b>名字、住址、关系、对方做什么</b>要答得上、和你 itinerary 一致。</span></li>
+        <li><span class="en">食物：<b>水果、生肉、种子、肉制品（含真空的）一律申报或别带</b>。被查到没申报罚款很重。零食、密封糖果一般 OK，但有疑问就<b>勾“Yes”申报</b>，申报不犯法、不申报才犯法。</span></li>
+        <li><span class="en">现在多数旅客走 <b>自助 APC kiosk / Mobile Passport Control</b>：机器拍照、回答几个问题、出小票，再到官员处快速核验。流程一样，提前把“住哪、待多久”想好。</span></li>
+        <li><span class="en">结束语对方常说 <b>“You're all set / You're good to go / Welcome to the US.”</b> 回 <b>“Thank you, have a good one.”</b> 即可。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">📋</span><span class="st">海关申报 & 行李提取 Customs / baggage<span class="zh">取行李、过海关红绿通道、被开箱抽查</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · Full exchange</p>
+        <div class="turn them"><span class="who">CBP</span><div class="b"><p class="en">Anything to declare today — food, plants, anything like that?</p><p class="zh">有要申报的吗——食物、植物之类的？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">No, nothing to declare. Just some sealed snacks.</p><p class="zh">没有，就一些密封零食。</p></div></div>
+        <div class="turn them"><span class="who">CBP</span><div class="b"><p class="en">Any meat, fruit, or seeds?</p><p class="zh">有肉、水果、种子吗？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">No, none of that.</p><p class="zh">都没有。</p></div></div>
+        <div class="turn them"><span class="who">CBP</span><div class="b"><p class="en">Okay. Can you pop open this bag for me real quick?</p><p class="zh">行。这个包麻烦打开一下，很快。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Sure, go ahead. It's not locked.</p><p class="zh">好的您请便，没上锁。</p></div></div>
+        <div class="turn them"><span class="who">CBP</span><div class="b"><p class="en">Alright, that's everything. You can zip it up. Welcome to the US.</p><p class="zh">好，没问题，拉上吧。欢迎来美国。</p></div></div>
+      </div>
+      <div class="blk hear"><p class="h">🎧 对方可能这么说</p><ul>
+        <li><span class="en">“Step over to that table for me.” / “Come with me, secondary.”</span><span class="zh">到那张台子来 / 跟我走，二次检查。（见下条，别慌）</span></li>
+        <li><span class="en">“Is this everything? Just the two bags?”</span><span class="zh">就这些？两个包？</span></li>
+        <li><span class="en">“Whose bag is this?” / “Did you pack this yourself?”</span><span class="zh">这是谁的包？自己装的吗？</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en">现在 LAX 多数没有纸质申报单，海关问题在 kiosk 上勾选；下面取完行李走 <b>“Nothing to declare”绿色出口</b>，官员可能随机叫你开箱。</span></li>
+        <li><span class="en">行李别在国内上锁（或用 <b>TSA lock</b>）。被要求开箱时 <b>“Sure, go ahead”</b> 配合即可，态度放松。</span></li>
+        <li><span class="en">行李没出来：找 <b>baggage service office</b>，说 “My bag didn't come out — it's a black hard-shell, ANA from Tokyo.” 给行李条 <kbd>claim tag</kbd>。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🚪</span><span class="st">二次审查 Secondary inspection<span class="zh">被带到小房间——大概率只是随机/排队，配合即可</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · Full exchange</p>
+        <div class="turn them"><span class="who">CBP</span><div class="b"><p class="en">Have a seat. We just need to ask a few more questions, it's routine. Where exactly are you staying the first night?</p><p class="zh">坐吧。例行问几个问题。第一晚具体住哪？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">With my friend Chen Jingyu, in LA. I have his address and number right here on my phone.</p><p class="zh">住朋友陈静宇家，在洛杉矶。地址电话都在我手机里。</p></div></div>
+        <div class="turn them"><span class="who">CBP</span><div class="b"><p class="en">And how do you two know each other?</p><p class="zh">你俩怎么认识的？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">We've been friends for years — he studied here and stayed.</p><p class="zh">认识很多年了——他在这边读书然后留下了。</p></div></div>
+        <div class="turn them"><span class="who">CBP</span><div class="b"><p class="en">Okay. Everything checks out. Sorry for the wait.</p><p class="zh">行，都没问题。让你久等了。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">No worries at all. Thanks.</p><p class="zh">完全没事，谢谢。</p></div></div>
+      </div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en"><b>被叫去 secondary 绝大多数是随机或核对，不代表有问题。</b>保持冷静、礼貌、回答一致就好。</span></li>
+        <li><span class="en">手机里<b>提前存好</b>：朋友姓名/地址/电话、所有酒店确认、回程机票、租车确认——一问就能调出来。</span></li>
+        <li><span class="en">别催、别显得不耐烦。一句 <b>“Take your time, no problem.”</b> 比什么都管用。</span></li>
+      </ul></div>
+    </div></details>
+  </section>
+
+  <!-- ===================== CH 2 ===================== -->
+  <section class="chap" id="c2">
+    <h3>Day 2 · LAX 提车</h3>
+    <div class="ct">提车 · Hertz Rental Counter</div>
+    <div class="cd">你有 <b>Hertz Gold</b>，很多时候车直接停在 Gold Canopy、刷护照/驾照开走，不用排柜台。但保险推销、油箱政策、加驾驶员（Xulin）这些一定会碰到。语气 <b>friendly 但坚定</b>——会主动 <b>“decline”</b> 不需要的附加项。</div>
+
+    <details class="sc" open><summary><span class="ico">🚗</span><span class="st">Gold 取车 + 保险推销应对<span class="zh">柜台/Gold 亭子的全套话术 + 怎么礼貌拒绝加保</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · Full exchange</p>
+        <div class="turn them"><span class="who">Hertz</span><div class="b"><p class="en">Hi there! Last name on the reservation?</p><p class="zh">您好！预订人姓氏？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Luo. I'm a Gold member — confirmation L6070728529.</p><p class="zh">罗。我是 Gold 会员，确认号 L6070728529。</p></div></div>
+        <div class="turn them"><span class="who">Hertz</span><div class="b"><p class="en">Perfect. I've got you in a midsize SUV. Can I see your driver's license, the translation, and a credit card in your name?</p><p class="zh">好的，给您订的中型 SUV。看一下您的驾照、翻译件，和一张您本人名下的信用卡。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Here's my Chinese license, the official English translation, my passport, and the card.</p><p class="zh">这是我的中国驾照、官方英文翻译、护照，还有信用卡。</p></div></div>
+        <div class="turn them"><span class="who">Hertz</span><div class="b"><p class="en">Great. Now, would you like to add our loss damage waiver? It's $39.99 a day and covers you if anything happens to the car — no deductible, total peace of mind.</p><p class="zh">好。要不要加我们的车损免责（LDW）？每天 $39.99，车出任何事都保，零自付，特别省心。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">No thanks, I'm covered through my credit card. I'll decline all the coverage.</p><p class="zh">不用了，我的信用卡自带租车险。所有附加保险都不要。</p></div></div>
+        <div class="turn them"><span class="who">Hertz</span><div class="b"><p class="en">No problem. Just so you know, if there's any damage it goes on your card up front and you'd file with them yourself. You sure?</p><p class="zh">没问题。提醒一下，万一有损坏会先押在您卡上，您自己去找信用卡公司理赔。确定吗？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Yeah, I understand. I'll decline. Can you note on the contract that I declined all optional coverage?</p><p class="zh">明白，我拒绝。能在合同上注明我拒绝了所有可选保险吗？</p></div></div>
+        <div class="turn them"><span class="who">Hertz</span><div class="b"><p class="en">Sure thing. And do you want to prepay the fuel so you can bring it back empty?</p><p class="zh">没问题。油要不要预付？这样可以空着还。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">No, I'll bring it back full. Full-to-full, right?</p><p class="zh">不用，我加满了还。满油取、满油还，对吧？</p></div></div>
+        <div class="turn them"><span class="who">Hertz</span><div class="b"><p class="en">Correct — full when you leave, full when you return. Just keep a receipt from a station near the airport.</p><p class="zh">对——开走是满的，还车也加满。留一张机场附近加油站的小票就行。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Got it. One more thing — I need to add a second driver, my partner.</p><p class="zh">明白。还有件事——我要加一个驾驶员，我对象。</p></div></div>
+        <div class="turn them"><span class="who">Hertz</span><div class="b"><p class="en">Sure, I'll need her license and translation too. You're all set — stall 24, it's the gray Compass. Drop the keys in the car when you return.</p><p class="zh">好，也需要她的驾照和翻译件。都办好了——24 号车位，灰色 Compass。还车时钥匙放车里就行。</p></div></div>
+      </div>
+
+      <div class="blk hear"><p class="h">🎧 对方可能这么说（推销话术，听出来=能拒绝）</p><ul>
+        <li><span class="en">“For just a few dollars more a day, you'd be <b>fully covered</b>…”</span><span class="zh">每天就多几块钱，全保……（升级/加保套路开场）</span></li>
+        <li><span class="en">“I'd <b>highly recommend</b> the coverage — these LA freeways, you never know.”</span><span class="zh">强烈建议加保——LA 高速，谁说得准呢。</span></li>
+        <li><span class="en">“Do you want to <b>prepay fuel</b> at $3.49 a gallon? Saves you stopping on the way back.”</span><span class="zh">要不要预付油？$3.49/加仑，还车前不用专门去加油。（多数情况不划算）</span></li>
+        <li><span class="en">“We've got a <b>free upgrade</b> to a full-size SUV available — interested?”</span><span class="zh">有个升级到全尺寸 SUV 的机会——要吗？（可能免费也可能加钱，先问清楚）</span></li>
+        <li><span class="en">“Want a <b>toll pass</b>? It's PlatePass, covers all the toll roads automatically.”</span><span class="zh">要不要 ETC 收费通行 PlatePass？自动过所有收费路。（按天收费，你这条线几乎用不上，可拒绝）</span></li>
+        <li><span class="en">“I just need a card for the <b>hold / deposit</b> — it's a temporary authorization.”</span><span class="zh">需要张卡做预授权押金——临时冻结，会退。</span></li>
+      </ul></div>
+
+      <div class="blk say"><p class="h">💬 我可以这么说（拒绝 / 确认）</p><ul>
+        <li><span class="en"><span class="tag fm">标准拒绝</span>“I'll decline all the optional coverage, thanks. I'm covered.”</span><span class="zh">所有可选保险都不要，谢谢，我有保障。</span></li>
+        <li><span class="en">“No upgrade, the midsize is fine.” / “Is the upgrade free? If it's extra, I'll pass.”</span><span class="zh">不升级，中型就行 / 升级免费吗？要加钱就算了。</span></li>
+        <li><span class="en">“No toll pass — I don't think our route has tolls.”</span><span class="zh">不要收费通行——我们这条线应该没收费路。</span></li>
+        <li><span class="en">“I'll do full-to-full, no prepaid fuel.”</span><span class="zh">满油取满油还，不预付油。</span></li>
+        <li><span class="en">“Can you walk me through the contract before I sign? I want to see the total daily rate.”</span><span class="zh">签之前能过一遍合同吗？我想看清每天总价。</span></li>
+        <li><span class="en">“How much is the hold on my card, and when does it drop off?”</span><span class="zh">卡上押多少？多久解冻？</span></li>
+        <li><span class="en">“What's the grace period on the return time?”</span><span class="zh">还车时间有多少宽限？（一般 29 分钟、超了算多一天/小时）</span></li>
+      </ul></div>
+
+      <div class="blk note"><p class="h">📌 地道表达 / 文化点 · 关键避坑</p><ul>
+        <li><span class="en"><b>“decline the coverage”</b> = 拒绝加保，地道说法。柜员靠卖保险拿提成，会反复劝，<b>你只要平静重复 “I'll decline, thank you.”</b> 完全合理，别不好意思。</span></li>
+        <li><span class="en">信用卡租车险通常只 cover <b>车损 CDW/LDW</b>，<b>不</b> cover 第三方责任 LIS。用前最好确认自己卡的条款。被问就说 <b>“I'm covered through my card.”</b></span></li>
+        <li><span class="en"><b>Full-to-full</b>（满还满）几乎永远比 <b>prepaid fuel</b>（预付/EPO）划算——预付按整箱收、用不完不退。还车前在机场附近加满，<b>留好小票</b>，否则可能被收天价 “refueling charge”。</span></li>
+        <li><span class="en">加 Xulin 当 second driver：<b>需要她本人在场</b>，带驾照+翻译件。加州加配偶/同居伴侣通常免费，其他州可能每天收 $13–15，问一句 <b>“Is there a fee for an additional driver?”</b></span></li>
+        <li><span class="en">取车时<b>绕车拍一圈视频</b>，已有的刮痕拍清楚，让柜员标到合同上（<b>“Can you note this scratch on the contract?”</b>），还车 dispute 时是救命证据。</span></li>
+        <li><span class="en">中国驾照在美租车：带<b>驾照原件 + 官方英文翻译件</b>（你已备 Xulin 的翻译件）。有的柜员要 IDP，但 Hertz 一般认翻译件；先把翻译件递上去。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🔑</span><span class="st">车辆交接 + 还车 Pickup walk-around & return<span class="zh">问功能、油箱在哪、怎么还车、查损</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · Full exchange（取车时问交接员）</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Quick question before I head out — which side is the gas tank on, and does it take regular?</p><p class="zh">出发前问一下——油箱在哪边？加 87 普通油吗？</p></div></div>
+        <div class="turn them"><span class="who">Agent</span><div class="b"><p class="en">Gas cap's on the passenger side — the little arrow by the fuel gauge tells you. Yep, regular unleaded.</p><p class="zh">油箱盖在副驾那侧——油表旁边有个小箭头指着。对，加普通无铅。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">And how do I pop the gas door? Is there a button?</p><p class="zh">油箱盖怎么开？有按钮吗？</p></div></div>
+        <div class="turn them"><span class="who">Agent</span><div class="b"><p class="en">Just push on it, it's spring-loaded. Lights are on auto, you're good to go.</p><p class="zh">直接按一下，弹簧式的。大灯是自动挡，可以走了。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Great. There's a scuff on the rear bumper — can you log it so I don't get charged?</p><p class="zh">后保险杠有道蹭痕——能记一下吗，免得还车被算账。</p></div></div>
+        <div class="turn them"><span class="who">Agent</span><div class="b"><p class="en">Good catch. I'll mark it as pre-existing. Take a photo too, just in case.</p><p class="zh">看得仔细。我标成原有损伤。你也拍张照，以防万一。</p></div></div>
+      </div>
+      <div class="blk hear"><p class="h">🎧 还车时可能听到</p><ul>
+        <li><span class="en">“Pull right up, leave the keys in it. How was everything?”</span><span class="zh">直接开进来，钥匙留车里。一切都还好吗？</span></li>
+        <li><span class="en">“Is the tank full? Got a receipt?”</span><span class="zh">油加满了吗？有小票吗？</span></li>
+        <li><span class="en">“Any damage I should know about? … Alright, you're checked in, receipt's emailed.”</span><span class="zh">有什么损伤要告诉我吗？……好，还车登记完成，收据发邮箱了。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en">油表旁的<b>小三角箭头 ⛽▸</b> 指向油箱在哪一侧——美国租车这招最实用。</span></li>
+        <li><span class="en">还车一定<b>当场要一张 closed-contract 收据</b>（“Can I get a final receipt showing no charges?”），并再绕车拍照存证。</span></li>
+        <li><span class="en">还车口找不到人：直接停到 “Rental Return”，钥匙留车，行李拿走，收据稍后到邮箱。</span></li>
+      </ul></div>
+    </div></details>
+  </section>
+
+  <!-- ===================== CH 3 ===================== -->
+  <section class="chap" id="c3">
+    <h3>全程 · 自驾刚需</h3>
+    <div class="ct">加油站自助 Gas Station</div>
+    <div class="cd">美国加油 99% 是<b>自助 pay-at-pump</b>。最大的坑：<b>外国信用卡在油泵上会被要求输入美国 ZIP code</b>，你没有，泵就刷不动——下面教你怎么破。</div>
+
+    <details class="sc" open><summary><span class="ico">⛽</span><span class="st">外卡刷不动 → 进店预付<span class="zh">ZIP code 问题 + 让店员 prepay 的标准流程</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 油泵刷外卡失败后进店</p>
+        <div class="turn them"><span class="who">机器</span><div class="b"><p class="en"><span class="tag fm">屏幕</span>“Enter ZIP code.” → “ZIP code invalid. See cashier.”</p><p class="zh">输入邮编 → 邮编无效，请到收银台。</p></div></div>
+        <div class="narr">— 进店找店员 —</div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hey, my card won't go through at the pump — it's a foreign card, it keeps asking for a ZIP. Can I prepay inside?</p><p class="zh">你好，我的卡在油泵刷不了——外国卡，一直要邮编。我能在店里预付吗？</p></div></div>
+        <div class="turn them"><span class="who">店员</span><div class="b"><p class="en">Yeah, that happens a lot. Which pump are you on?</p><p class="zh">嗯，常有的事。你在几号泵？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Pump 6. Can you put forty on it, regular?</p><p class="zh">6 号泵。加 40 块普通油可以吗？</p></div></div>
+        <div class="turn them"><span class="who">店员</span><div class="b"><p class="en">Sure. I'll pre-authorize forty. If you don't pump all of it, the rest goes back to your card. Sign here.</p><p class="zh">好，我先预授权 40。没加满的部分会退回你卡里。这签个字。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">And if I fill up and it's less than forty, you'll refund the difference?</p><p class="zh">如果加满不到 40，差额会退？</p></div></div>
+        <div class="turn them"><span class="who">店员</span><div class="b"><p class="en">Exactly. Or come back in and I'll settle it up exact.</p><p class="zh">没错。或者你加完再进来，我给你结成实际金额。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Perfect, thanks. Oh — do I need to lift the lever or anything?</p><p class="zh">好，谢谢。对了——需要扳开关之类的吗？</p></div></div>
+        <div class="turn them"><span class="who">店员</span><div class="b"><p class="en">Nope, just lift the nozzle, pick the grade, and squeeze. It'll stop on its own.</p><p class="zh">不用，拿起油枪、选油号、捏把手就行，加满会自动跳停。</p></div></div>
+      </div>
+      <div class="blk hear"><p class="h">🎧 对方/机器可能这么说</p><ul>
+        <li><span class="en"><span class="tag fm">屏幕</span>“Pay inside or at pump?” / “Credit or debit?” / “Is this a debit card?”</span><span class="zh">店内付还是泵上付？/ 信用卡还是借记卡？——选 <b>Credit</b>。</span></li>
+        <li><span class="en"><span class="tag fm">屏幕</span>“Remove card quickly” / “See attendant” / “Lift handle to start.”</span><span class="zh">快速抽出卡 / 找店员 / 抬起把手开始。</span></li>
+        <li><span class="en">“How much you want on it?” / “Which pump?” / “Cash or card?”</span><span class="zh">加多少？/ 几号泵？/ 现金还是卡？</span></li>
+        <li><span class="en">“It'll authorize a hundred-dollar hold and refund what you don't use.”</span><span class="zh">会先冻结 $100，没用完的退回。（有些店刷卡默认押 $100–175）</span></li>
+        <li><span class="en">“You're all set, go ahead and pump.”</span><span class="zh">好了，可以加了。</span></li>
+      </ul></div>
+      <div class="blk say"><p class="h">💬 我可以这么说</p><ul>
+        <li><span class="en">“Can I prepay forty on pump six? Regular.”</span><span class="zh">6 号泵预付 40，普通油。</span></li>
+        <li><span class="en">“Just fill it up on pump six — here's my card / here's eighty in cash.”</span><span class="zh">6 号泵加满——这是我的卡 / 这是 80 现金。</span></li>
+        <li><span class="en">“My card's not reading at the pump. Can I pay here instead?”</span><span class="zh">我卡在泵上读不了，能在这儿付吗？</span></li>
+        <li><span class="en">“Can I get a receipt? I'm returning a rental, I need it.”</span><span class="zh">能给张小票吗？我要还租车，需要这个。</span></li>
+        <li><span class="en">“Where's the nearest gas station?” → 导航搜 <b>Costco / Sam's Club</b> 油最便宜（需会员）。</span><span class="zh">最近的加油站在哪？</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 地道表达 / 关键避坑</p><ul>
+        <li><span class="en"><b>ZIP code 破解三招：</b>① 进店让店员预付（最稳）；② 试着输 <kbd>00000</kbd> 或 <kbd>99999</kbd>（有时能过）；③ 用 <b>Apple Pay / Google Pay</b> 在带 NFC 的泵上拍卡，常能绕过邮编。</span></li>
+        <li><span class="en">油号：<b>Regular = 87</b>（最便宜，租车加这个就行）、Plus/Mid = 89、Premium/Supreme = 91-93。<b>别加 Diesel 柴油！</b>柴油枪通常是绿把手、单独一台。</span></li>
+        <li><span class="en">“Fill it up” = 加满。“Forty on pump six” = 6 号泵加 40 块。说<b>钱数</b>比说加仑常见。</span></li>
+        <li><span class="en">很多加油站<b>cash 比 card 便宜</b>（有 “cash price / credit price” 两个价）。现金党可省 10-20¢/加仑。</span></li>
+        <li><span class="en">加完<b>一定拧紧油箱盖</b>（拧到 “咔咔” 响），否则租车还车前会亮 <b>“Check Engine”</b> 灯吓你一跳。</span></li>
+        <li><span class="en">黄石/Page 之间<b>荒野路段加油站稀少且贵</b>，看到 <b>“Last gas for 80 miles”</b> 牌子就加满。养成<b>半箱就加</b>的习惯。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🧼</span><span class="st">便利店 / 洗车 / 充气<span class="zh">加油站附带的小场景</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Do you have a restroom? And is there air for the tires?</p><p class="zh">有洗手间吗？有充气的地方吗？</p></div></div>
+        <div class="turn them"><span class="who">店员</span><div class="b"><p class="en">Restroom's around the side, here's the key. Air pump's out back — it's a buck-fifty in quarters, or free if you buy gas, just ask me.</p><p class="zh">洗手间在侧面，钥匙给你。打气机在后面——投币 $1.5，加油的话免费，跟我说一声就行。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">We bought gas, so could you turn it on for me? And a car wash — how much?</p><p class="zh">我们加了油，能帮我开一下吗？还有洗车多少钱？</p></div></div>
+        <div class="turn them"><span class="who">店员</span><div class="b"><p class="en">I'll switch it on. Car wash is $12 for the basic, $18 with the wax. Code prints on your gas receipt.</p><p class="zh">我给你开。洗车基础款 $12，带打蜡 $18。洗车码会印在加油小票上。</p></div></div>
+      </div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en"><b>“a buck” = 1 美元</b>，“buck-fifty” = $1.5，“five bucks” = $5。极常用。</span></li>
+        <li><span class="en">很多加油站充气机要投 <b>quarters 25 美分硬币</b>，备点硬币；不少州法律规定加油客可免费用气，开口问。</span></li>
+        <li><span class="en">胎压：路上看仪表盘 <b>TPMS ⚠️</b> 黄灯，或车门内侧贴纸标的 PSI（一般 33-36）。问 “What's the recommended PSI?” 看车门贴纸最准。</span></li>
+      </ul></div>
+    </div></details>
+  </section>
+
+  <!-- ===================== CH 4 ===================== -->
+  <section class="chap" id="c4">
+    <h3>全程 · 一日三餐</h3>
+    <div class="ct">餐饮 · 快餐 · 咖啡 Eating Out</div>
+    <div class="cd">服务员（server）会非常热情、话很多——“How are you guys doing tonight?” 是寒暄不是真问诊。语气 <b>friendly-casual</b>，学会接服务员的节奏，最后<b>小费</b>那一关别懵。</div>
+
+    <details class="sc" open><summary><span class="ico">🍽️</span><span class="st">正餐餐厅 全流程 Sit-down restaurant<span class="zh">带位→点单→上菜中途→打包→买单给小费</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 从进门到买单</p>
+        <div class="turn them"><span class="who">Host</span><div class="b"><p class="en">Hi guys! How many tonight? … Two? Booth or table — any preference?</p><p class="zh">嗨！今晚几位？……两位？卡座还是普通桌，有偏好吗？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Two, please. A booth would be great.</p><p class="zh">两位，卡座就很好。</p></div></div>
+        <div class="turn them"><span class="who">Server</span><div class="b"><p class="en">Hey there, how are you guys doing tonight? Can I start you off with something to drink?</p><p class="zh">嗨，今晚怎么样？先来点喝的吗？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Good, thanks! Could we get two waters to start, and I'll have an iced tea.</p><p class="zh">挺好的谢谢！先来两杯水，我要一杯冰茶。</p></div></div>
+        <div class="turn them"><span class="who">Server</span><div class="b"><p class="en">You got it. Y'all need a minute with the menu, or any questions?</p><p class="zh">没问题。菜单还要看会儿吗，有问题吗？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">What do you recommend? And is the burger pretty big — should we share or get two?</p><p class="zh">你推荐什么？汉堡分量大吗——我们分一个还是各点一个？</p></div></div>
+        <div class="turn them"><span class="who">Server</span><div class="b"><p class="en">Honestly the burger's huge, comes with fries — y'all could split it. The ribeye's our most popular if you're hungry.</p><p class="zh">说实话汉堡特别大，还配薯条，俩人可以分。要是饿，肋眼牛排是我们最受欢迎的。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Let's do the ribeye, medium, and the burger to share. Can we sub a side salad for the fries?</p><p class="zh">那来份肋眼，五分熟，再一个汉堡分着吃。薯条能换成沙拉吗？</p></div></div>
+        <div class="turn them"><span class="who">Server</span><div class="b"><p class="en">Absolutely. What dressing — ranch, blue cheese, balsamic? And how do you want that steak again, medium?</p><p class="zh">当然。沙拉酱要哪种——牧场酱、蓝纹芝士、香醋？牛排再确认下，五分熟？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Balsamic, and yeah, medium. That's it for now.</p><p class="zh">香醋，对，五分熟。先这些。</p></div></div>
+        <div class="narr">— 上菜几分钟后 —</div>
+        <div class="turn them"><span class="who">Server</span><div class="b"><p class="en">How's everything tasting? Need anything — more water, hot sauce?</p><p class="zh">味道怎么样？还需要什么——加水、辣酱？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">It's all great, thank you. Could we get a refill on the iced tea?</p><p class="zh">都很好谢谢。冰茶能续一杯吗？</p></div></div>
+        <div class="narr">— 吃完 —</div>
+        <div class="turn them"><span class="who">Server</span><div class="b"><p class="en">Can I tempt you with dessert, or should I bring the check?</p><p class="zh">来点甜品吗，还是直接拿账单？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Just the check, please. And could we get a box for the rest?</p><p class="zh">买单就好。剩的能给个打包盒吗？</p></div></div>
+        <div class="turn them"><span class="who">Server</span><div class="b"><p class="en">Of course. I'll grab a to-go box. Is this all together or separate?</p><p class="zh">当然。我拿个打包盒。一起结还是分开？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">All together, on one card.</p><p class="zh">一起结，一张卡。</p></div></div>
+      </div>
+      <div class="blk hear"><p class="h">🎧 服务员高频话术（听力准备）</p><ul>
+        <li><span class="en">“How are <b>y'all / you guys</b> doing?” / “Y'all doing alright?”</span><span class="zh">寒暄，回 “Good, thanks, you?” 就行。</span></li>
+        <li><span class="en">“Can I <b>start you off</b> with some drinks / appetizers?”</span><span class="zh">先来点喝的/前菜吗？</span></li>
+        <li><span class="en">“Are you still <b>working on</b> that, or can I take it?”</span><span class="zh">还在吃吗，还是我可以收了？（盘子）</span></li>
+        <li><span class="en">“How do you want your steak / eggs cooked?”</span><span class="zh">牛排/鸡蛋要几分熟/怎么做？</span></li>
+        <li><span class="en">“Is that <b>for here or to go</b>?”</span><span class="zh">堂食还是带走？</span></li>
+        <li><span class="en">“Y'all <b>all set</b>? Take your time.” / “I'll get this <b>out of your way</b>.”</span><span class="zh">都好了吗？不急 / 我把这个收走。</span></li>
+        <li><span class="en">“Did you want that <b>split</b>, or all on one?”</span><span class="zh">分开结还是一起？</span></li>
+      </ul></div>
+      <div class="blk say"><p class="h">💬 我可以这么说</p><ul>
+        <li><span class="en">“Could I get the…?” / “I'll have the…” / “Can we do two of those?”</span><span class="zh">点菜三种地道开头，比 “I want” 自然得多。</span></li>
+        <li><span class="en">“What's good here?” / “What's the house specialty?”</span><span class="zh">这儿什么好吃？/ 招牌是什么？</span></li>
+        <li><span class="en">“Can I sub the fries for a salad?” / “Hold the onions, please.”</span><span class="zh">薯条换沙拉？/ 不要洋葱。</span></li>
+        <li><span class="en">“Could we get some more napkins / another fork / some water?”</span><span class="zh">能再给点纸巾/一副叉子/加水吗？</span></li>
+        <li><span class="en">“Could we get the check whenever you get a chance?”</span><span class="zh">方便的时候给我们账单就行。（礼貌催单）</span></li>
+        <li><span class="en">“Can we get this to go / boxed up?” / “A box, please.”</span><span class="zh">这个打包 / 给个打包盒。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 小费 & 文化点（最关键）</p><ul>
+        <li><span class="en"><b>正餐小费 = 税前 18–20% 是默认。</b>服务正常给 18-20%，超棒给 22%+。低于 15% 等于明示“服务差”。账单上 <b>tip line</b> 自己填，total 自己加总。</span></li>
+        <li><span class="en">很多账单印 <b>“suggested gratuity 18/20/22%”</b> 帮你算好金额，直接照填。<b>6 人以上</b>常自动加 <b>“gratuity / service charge 18%”</b>，已含就别重复给。</span></li>
+        <li><span class="en">刷卡机/iPad 会弹 <b>tip 选项</b>，点对应百分比或 “Custom / No tip”。</span></li>
+        <li><span class="en">“the check”（账单）≠ “the bill”也行；英式才说 bill。美国 server <b>不会主动催你走</b>，要买单就开口要 check。</span></li>
+        <li><span class="en">水是免费的、续杯（refill）软饮/冰茶/咖啡通常免费。“Still or sparkling?” 问的是要不要<b>付费气泡水</b>，要免费的就说 “Just tap water's fine.”</span></li>
+        <li><span class="en">牛排熟度：rare（一分）/ medium-rare（三分，最受欢迎）/ medium（五分）/ medium-well（七分）/ well-done（全熟）。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🚙</span><span class="st">快餐 Drive-thru（得来速）<span class="zh">对着对讲机点单，最容易听不清的场景</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · In-N-Out / McDonald's 得来速</p>
+        <div class="turn them"><span class="who">对讲机</span><div class="b"><p class="en">Welcome to In-N-Out, what can I get started for you?</p><p class="zh">欢迎光临 In-N-Out，您要点什么？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi! Can I get two Double-Doubles, one with no onions, two fries, and a Coke and a lemonade?</p><p class="zh">嗨！两个 Double-Double，一个不要洋葱，两份薯条，一杯可乐一杯柠檬水。</p></div></div>
+        <div class="turn them"><span class="who">对讲机</span><div class="b"><p class="en">Got it — two Double-Doubles, one no onion, two fries, a Coke, a lemonade. Anything else?</p><p class="zh">好的——两个 Double-Double，一个不要洋葱，两份薯条，一可乐一柠檬水。还要别的吗？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">That'll do it.</p><p class="zh">就这些。</p></div></div>
+        <div class="turn them"><span class="who">对讲机</span><div class="b"><p class="en">That's $18.45 at the first window. Pull on around.</p><p class="zh">一共 $18.45，第一个窗口付款，往前开。</p></div></div>
+        <div class="narr">— 窗口 —</div>
+        <div class="turn them"><span class="who">店员</span><div class="b"><p class="en">Eighteen forty-five. … Card's good. Sauce or napkins?</p><p class="zh">18 块 4 毛 5。……卡过了。要酱或纸巾吗？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Some ketchup, please. Thanks!</p><p class="zh">来点番茄酱，谢谢！</p></div></div>
+      </div>
+      <div class="blk hear"><p class="h">🎧 可能这么说</p><ul>
+        <li><span class="en">“What can I get for ya?” / “Go ahead whenever you're ready.” / “For here or to go?”</span><span class="zh">点什么？/ 准备好就说 / 堂食还是带走？</span></li>
+        <li><span class="en">“Is that gonna be everything?” / “Anything to drink with that?”</span><span class="zh">就这些吗？/ 配点喝的吗？</span></li>
+        <li><span class="en">“Pull up to the <b>first window</b> / <b>second window</b>.” / “Pull forward, we'll bring it out.”</span><span class="zh">开到第一/第二个窗口 / 往前开，我们送出来。</span></li>
+        <li><span class="en">“What size?” / “You want that meal or just the sandwich?”</span><span class="zh">要什么尺寸？/ 要套餐还是单点汉堡？</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en"><b>“combo / meal”</b> = 套餐（含薯条饮料），<b>“just the sandwich”</b> = 只要汉堡。Size: small / medium / large。</span></li>
+        <li><span class="en">对讲机音质差很正常，没听清直接说 <b>“Sorry, could you repeat the total?”</b>，店员见怪不怪。</span></li>
+        <li><span class="en">快餐 / 自助柜台<b>不需要小费</b>。柜台 iPad 弹小费可以点 “No tip”，完全正常。</span></li>
+        <li><span class="en">In-N-Out 隐藏菜单：<b>“Animal Style”</b>（酱+烤洋葱）、<b>“Protein Style”</b>（生菜包代替面包）、<b>“Double-Double”</b>（双层双芝士）——装老美必备。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">☕</span><span class="st">咖啡店 Coffee shop（Starbucks 黑话）<span class="zh">尺寸、定制、报名字取餐</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · Starbucks</p>
+        <div class="turn them"><span class="who">Barista</span><div class="b"><p class="en">Hi, what can I get started for you?</p><p class="zh">嗨，您要点什么？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Can I get a grande oat-milk latte, and a tall iced Americano?</p><p class="zh">一杯中杯燕麦拿铁，一杯小杯冰美式。</p></div></div>
+        <div class="turn them"><span class="who">Barista</span><div class="b"><p class="en">Hot latte? And room for cream in the Americano?</p><p class="zh">拿铁要热的？美式留点位置加奶吗？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hot latte, yeah. No room, fill it up. Can I get an extra shot in the latte?</p><p class="zh">拿铁热的。美式不留，加满。拿铁能多加一份浓缩吗？</p></div></div>
+        <div class="turn them"><span class="who">Barista</span><div class="b"><p class="en">You got it. Can I get a name for the order?</p><p class="zh">没问题。麻烦报个名字？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">It's Jiaxi — J-I-A. Or just put "JX".</p><p class="zh">Jiaxi——J-I-A。或者写 “JX” 就行。</p></div></div>
+        <div class="turn them"><span class="who">Barista</span><div class="b"><p class="en">Perfect. That'll be up at the end of the bar.</p><p class="zh">好。在吧台那头取。</p></div></div>
+      </div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en">星巴克尺寸：<b>tall（小，12oz）/ grande（中，16oz）/ venti（大，20oz）</b>。说 “small/medium/large” 也听得懂。</span></li>
+        <li><span class="en">常用定制：<b>“with oat milk”</b>（燕麦奶）、<b>“extra shot”</b>（加浓缩）、<b>“no room”</b>（不留奶位置=加满）、<b>“light ice”</b>（少冰）、<b>“for here”</b>（堂食用瓷杯）。</span></li>
+        <li><span class="en">名字难拼直接给个英文缩写或简单名，没人介意。取餐听<b>叫名字</b>或看杯子。</span></li>
+        <li><span class="en">柜台咖啡<b>给不给小费随意</b>。iPad 弹 $1 / 15% / No tip——点 No tip 不失礼，但如果定制复杂、店员友好，丢 $1 是 nice gesture。</span></li>
+      </ul></div>
+    </div></details>
+  </section>
+
+  <!-- ===================== CH 5 ===================== -->
+  <section class="chap" id="c5">
+    <h3>每晚 · Rio / Travelodge / Hampton / Lake Lodge / Aluxor</h3>
+    <div class="ct">酒店 Check-in 全颗粒度</div>
+    <div class="cd">不止登记。下面把 <b>resort fee 能不能免、停车自助还是代客、健身房/制冰机在哪、late checkout、升级、换房、加毛巾、wifi、早餐、寄存行李</b> 一次铺满。维加斯 Rio 尤其要盯 <b>resort fee</b>。</div>
+
+    <details class="sc" open><summary><span class="ico">🛎️</span><span class="st">Vegas Rio Check-in：resort fee + 停车 + 押金<span class="zh">维加斯必踩的几个收费点，一次问清</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · Rio 前台</p>
+        <div class="turn them"><span class="who">Front desk</span><div class="b"><p class="en">Welcome to the Rio! Checking in? Can I get a name and a photo ID?</p><p class="zh">欢迎来到 Rio！办入住吗？麻烦报个名字、给张证件。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Yes, checking in under Luo, one night. Here's my passport.</p><p class="zh">是的，罗，住一晚。这是我护照。</p></div></div>
+        <div class="turn them"><span class="who">Front desk</span><div class="b"><p class="en">Got it. So your room rate is $79, plus there's a $44.22 daily resort fee, and I'll need a credit card for incidentals — we hold $100 a night.</p><p class="zh">好的。房费 $79，另加每天 $44.22 度假费，再要一张信用卡做杂费押金——每晚押 $100。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Wait, what does the resort fee actually cover? And is there any way to waive it?</p><p class="zh">等下，这度假费具体包含什么？有办法免掉吗？</p></div></div>
+        <div class="turn them"><span class="who">Front desk</span><div class="b"><p class="en">It covers the wifi, the fitness center, the pool, and two bottled waters. Unfortunately it's mandatory, I can't waive it — it's charged on every room.</p><p class="zh">包含 wifi、健身房、泳池，还有两瓶水。不好意思这是强制的，免不了——每间房都收。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Okay, understood. And parking — is it free, and self or valet?</p><p class="zh">明白。那停车呢——免费吗？自助还是代客？</p></div></div>
+        <div class="turn them"><span class="who">Front desk</span><div class="b"><p class="en">Self-parking's included in the resort fee, garage is right next door. Valet's $35 extra. The hold drops off your card a few days after you check out.</p><p class="zh">自助停车含在度假费里，停车楼就在隔壁。代客额外 $35。押金退房后几天会从卡上解冻。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Got it. Any chance of a room on a higher floor, away from the elevators?</p><p class="zh">明白。能给个高楼层、离电梯远点的房间吗？</p></div></div>
+        <div class="turn them"><span class="who">Front desk</span><div class="b"><p class="en">Let me see what I've got… I can put you on 18, Strip-view side, nice and quiet. Sound good?</p><p class="zh">我看看……可以给您 18 层，面朝大道那侧，安静。可以吗？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">That'd be great, thank you. What time's checkout, and is late checkout possible?</p><p class="zh">太好了谢谢。几点退房？能晚退吗？</p></div></div>
+        <div class="turn them"><span class="who">Front desk</span><div class="b"><p class="en">Checkout's 11. Call down in the morning and we'll see what we can do — usually we can push it to noon or one.</p><p class="zh">退房 11 点。早上打电话下来我们看看——通常能延到中午或 1 点。</p></div></div>
+      </div>
+      <div class="blk hear"><p class="h">🎧 前台高频话术</p><ul>
+        <li><span class="en">“Is this your <b>first time staying with us</b>?” / “Are you a <b>rewards member</b>?”</span><span class="zh">第一次入住吗？/ 是会员吗？（Vegas 注册免费 player's card 有时能减 resort fee 或拿 comp）</span></li>
+        <li><span class="en">“I just need a card <b>on file</b> for incidentals.”</span><span class="zh">需要存张卡做杂费担保。</span></li>
+        <li><span class="en">“You'll get a text when your room's ready.” / “Your room's <b>not quite ready</b> yet.”</span><span class="zh">房好了发短信给你 / 房还没收拾好。</span></li>
+        <li><span class="en">“Elevators are just past the slot machines, on your left.”</span><span class="zh">电梯过了老虎机区，在你左手边。</span></li>
+        <li><span class="en">“Breakfast runs 6 to 10:30 in the café.” / “There's a Starbucks in the lobby.”</span><span class="zh">早餐 6 点到 10:30 在咖啡厅 / 大堂有星巴克。</span></li>
+      </ul></div>
+      <div class="blk say"><p class="h">💬 我可以这么说</p><ul>
+        <li><span class="en">“What's the resort fee, and what does it include?” / “Is the resort fee mandatory?”</span><span class="zh">度假费多少、含什么？/ 是强制的吗？</span></li>
+        <li><span class="en">“Is there any way to <b>waive</b> the resort fee?” / “Can you <b>comp</b> the parking?”</span><span class="zh">度假费能免吗？/ 停车能免费吗？（comp = 赠送/免单，Vegas 万能词）</span></li>
+        <li><span class="en">“Is parking self or valet? Is it included?” / “Where's the garage?”</span><span class="zh">停车自助还是代客？含吗？停车楼在哪？</span></li>
+        <li><span class="en">“How much is the hold, and when does it drop off?”</span><span class="zh">押多少？什么时候解冻？</span></li>
+        <li><span class="en">“Any chance of an upgrade / a higher floor / a Strip view?”</span><span class="zh">能升级 / 高楼层 / 看大道的房吗？</span></li>
+        <li><span class="en">“Can I get a late checkout?” / “What's the latest I can check out?”</span><span class="zh">能晚退吗？最晚几点退？</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 Vegas / resort fee 文化点</p><ul>
+        <li><span class="en"><b>Resort fee 是 Vegas 标配的“隐藏费”</b>（$40-50/晚），网上房价不含，到店才加。<b>基本免不掉</b>，但你完全可以礼貌问 “Any way to waive it?”——偶尔会员/会籍/促销能减。</span></li>
+        <li><span class="en"><b>comp</b> = complimentary 的简称 = 免费赠送。Vegas 文化核心词：comped room（免房）、comped drinks（免酒水）、comped buffet。多玩、办 player's card 才容易拿 comp。</span></li>
+        <li><span class="en">Vegas 停车大多<b>含在 resort fee</b>（自助），<b>valet 代客</b>另收 + 给小费 $2-5。还车给小费时一句 “Thanks man, appreciate it.”</span></li>
+        <li><span class="en">“incidentals / hold / authorization” = 杂费预授权，<b>不是真扣款</b>，退房后 3-7 天自动解冻。</span></li>
+        <li><span class="en">行李员（bellhop）帮提行李给 <b>$1-2/件</b>；客房清洁（housekeeping）每晚留 <b>$3-5</b> 在枕边，附张 “Thank you” 更地道。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🏋️</span><span class="st">设施咨询：健身房 · 制冰机 · wifi · 早餐<span class="zh">放好行李后最常问的一串</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 前台 / 打前台电话</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, a few quick questions — where's the fitness center and what hours is it open?</p><p class="zh">嗨，几个小问题——健身房在哪、几点开？</p></div></div>
+        <div class="turn them"><span class="who">Front desk</span><div class="b"><p class="en">Third floor, by the pool. It's 24 hours — just tap your room key to get in.</p><p class="zh">三楼，泳池旁边。24 小时——刷房卡进。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Perfect. And is there an ice machine on our floor?</p><p class="zh">好。我们这层有制冰机吗？</p></div></div>
+        <div class="turn them"><span class="who">Front desk</span><div class="b"><p class="en">Yep, ice and vending are in the alcove by the elevators on every floor.</p><p class="zh">有，每层电梯旁的小凹间都有制冰机和自动售货机。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Great. What's the wifi — is there a password, or do I log in with my room number?</p><p class="zh">好。wifi 怎么连——有密码，还是用房号登录？</p></div></div>
+        <div class="turn them"><span class="who">Front desk</span><div class="b"><p class="en">Connect to the guest network, then enter your last name and room number. If it's slow, there's a premium tier for streaming.</p><p class="zh">连访客网络，输姓氏+房号。慢的话有个高速付费档适合看视频。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Got it. Last thing — what time does breakfast start, and is it included?</p><p class="zh">明白。最后——早餐几点开始，含吗？</p></div></div>
+        <div class="turn them"><span class="who">Front desk</span><div class="b"><p class="en">Breakfast's complimentary, 6:30 to 9:30 in the dining area off the lobby.</p><p class="zh">早餐免费，6:30 到 9:30，在大堂旁边的餐区。</p></div></div>
+      </div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en"><b>制冰机 = ice machine</b>，美国酒店每层都有，免费自取（房间会有冰桶 ice bucket）。<b>自动售货机 = vending machine</b>。</span></li>
+        <li><span class="en">Hampton Inn（盐湖城那晚）等中端连锁<b>含免费热早餐</b>（hot breakfast）；Travelodge 一般是简易“grab-and-go”；黄石的 Lake Lodge Cabins 偏木屋、设施简单，早餐多半要去 lodge 餐厅另付。</span></li>
+        <li><span class="en">健身房 = <b>fitness center / gym</b>，泳池 = pool，热水浴 = hot tub / jacuzzi。问开放时间用 “What hours…?”</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🔁</span><span class="st">换房 · 加毛巾 · 报修 · 投诉<span class="zh">房间有问题时——friendly 先行，必要时升级到正式</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 打前台 / 下楼</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, this is room 1812. Could we get a couple of extra towels and some more coffee pods sent up?</p><p class="zh">嗨，这里是 1812。能再送几条毛巾和几颗咖啡胶囊上来吗？</p></div></div>
+        <div class="turn them"><span class="who">Front desk</span><div class="b"><p class="en">Absolutely, I'll have housekeeping bring those right up.</p><p class="zh">当然，我让客房马上送。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Thanks. Also — the AC isn't really kicking in, and there's a smell of smoke in here. We booked non-smoking.</p><p class="zh">谢谢。还有——空调不太制冷，房里有股烟味。我们订的是无烟房。</p></div></div>
+        <div class="turn them"><span class="who">Front desk</span><div class="b"><p class="en">I'm so sorry about that. I can send maintenance, or honestly I'd be happy to just move you to another room.</p><p class="zh">非常抱歉。我可以派维修，或者说实话，我直接给您换个房间更省事。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">I'd rather just switch rooms if that's alright — same floor or higher would be ideal.</p><p class="zh">方便的话我宁愿直接换房——同层或更高最好。</p></div></div>
+        <div class="turn them"><span class="who">Front desk</span><div class="b"><p class="en">Done. I've got a non-smoking king on 20. I'll re-key you at the desk, and I'll throw in two breakfast vouchers for the trouble.</p><p class="zh">好了。20 层有间无烟大床房。到前台重新做卡，给您两张早餐券补偿一下。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">That's really kind, thank you.</p><p class="zh">太客气了，谢谢。</p></div></div>
+      </div>
+      <div class="blk say"><p class="h">💬 我可以这么说（friendly → 正式投诉）</p><ul>
+        <li><span class="en"><span class="tag fc">随意</span>“Hey, would it be possible to get some extra towels?”</span><span class="zh">能再加几条毛巾吗？</span></li>
+        <li><span class="en"><span class="tag fc">随意</span>“The toilet's running / the shower's cold / the TV won't turn on — can someone take a look?”</span><span class="zh">马桶一直流水/没热水/电视开不了——能派人看看吗？</span></li>
+        <li><span class="en"><span class="tag fm">正式</span>“I'd like to request a room change. The room isn't what we booked.”</span><span class="zh">我要求换房，房间和预订的不符。</span></li>
+        <li><span class="en"><span class="tag fm">正式</span>“I'm not satisfied with this. I'd appreciate it if you could make this right.”</span><span class="zh">我不太满意，希望你们能妥善处理。（不发火，但明确）</span></li>
+        <li><span class="en"><span class="tag fm">正式</span>“Could I speak with a manager, please?”</span><span class="zh">能让经理来一下吗？（终极手段，礼貌坚定）</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 文化点</p><ul>
+        <li><span class="en">美国酒店<b>换房极常见、几乎零阻力</b>，开口就给。一句 “Is it possible to switch rooms?” 足够。</span></li>
+        <li><span class="en">投诉的黄金句式：<b>“I'd appreciate it if you could make this right.”</b>（希望你们补救一下）——既明确又不撕破脸，往往能换来 comp / 升级 / 代金券。</span></li>
+        <li><span class="en">报修说 <b>“send maintenance”</b>，要东西说 <b>“send up …”</b>（送上来），客房部 = housekeeping。</span></li>
+        <li><span class="en">别一上来就发火。美国服务业吃<b>“友好但坚定”</b>这套，态度好+问题清楚=最容易拿到补偿。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🧳</span><span class="st">寄存行李 · 提前/延迟入住<span class="zh">早到没房 / 退房后还想逛</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, we're checked out but our flight's not till tonight. Can you hold our bags for a few hours?</p><p class="zh">嗨，我们退房了但航班今晚才走。能帮存几小时行李吗？</p></div></div>
+        <div class="turn them"><span class="who">Bell desk</span><div class="b"><p class="en">Of course. Two bags? I'll tag them — here's your claim ticket. Just show it when you're back.</p><p class="zh">当然。两件？我贴个牌——这是取行李的票。回来出示就行。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Perfect. We checked in early too — any chance the room's ready before 3?</p><p class="zh">好。我们也是提前到的——3 点前房能好吗？</p></div></div>
+        <div class="turn them"><span class="who">Bell desk</span><div class="b"><p class="en">I'll flag it as an early check-in. If something opens up, we'll text you.</p><p class="zh">我标成提前入住。有房腾出来就发短信给你。</p></div></div>
+      </div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en">寄存行李 = <b>“hold / store our bags”</b>；取行李的牌叫 <b>claim ticket / luggage tag</b>。取回时给 bell desk <b>$1-2/件</b> 小费。</span></li>
+        <li><span class="en">提前到没房：<b>“early check-in”</b>（看运气，免费但不保证）；想晚走：<b>“late checkout”</b>。标准入住一般 <b>3 PM</b>、退房 <b>11 AM-12 PM</b>。</span></li>
+      </ul></div>
+    </div></details>
+  </section>
+
+  <!-- ===================== CH 6 ===================== -->
+  <section class="chap" id="c6">
+    <h3>Day 3–4 · 洛杉矶本地</h3>
+    <div class="ct">洛杉矶观光 LA Sightseeing</div>
+    <div class="cd">Getty 免门票只收停车、Griffith 看夜景、Santa Monica 看落日、Rodeo Drive 逛奢侈品。下面是这几个<b>具体地点</b>真会用到的对话。</div>
+
+    <details class="sc" open><summary><span class="ico">🏛️</span><span class="st">Getty Center：停车 + 缆车 + 馆内<span class="zh">门票免费，停车收费；问 tram、寄包、闭馆</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话</p>
+        <div class="turn them"><span class="who">Attendant</span><div class="b"><p class="en">Welcome to the Getty. Parking's $25, or $10 after 3. Admission's free. Pull into the garage and take the tram up.</p><p class="zh">欢迎来到盖蒂。停车 $25，下午 3 点后 $10。门票免费。开进车库，坐缆车上去。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Got it. Do we need tickets for anything, or just walk in?</p><p class="zh">明白。需要买什么票吗，还是直接进？</p></div></div>
+        <div class="turn them"><span class="who">Attendant</span><div class="b"><p class="en">Just walk in — it's all free. The tram runs every few minutes from the bottom of the hill.</p><p class="zh">直接进——全免费。缆车在山脚每几分钟一趟。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Is there a bag check? And what time do you close?</p><p class="zh">有寄包处吗？几点闭馆？</p></div></div>
+        <div class="turn them"><span class="who">Attendant</span><div class="b"><p class="en">Coat check is by the entrance hall. We close at 5:30, last tram down is 6.</p><p class="zh">寄存处在入口大厅。5:30 闭馆，最后一趟下山缆车 6 点。</p></div></div>
+      </div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en">Getty <b>门票免费</b>，只收停车费——别在路边被“黄牛”忽悠买票。下午 3 点后停车半价。</span></li>
+        <li><span class="en">缆车 = <b>tram</b>（无人驾驶小火车），从山脚开到山顶展馆。寄包/外套 = <b>coat check / bag check</b>。</span></li>
+        <li><span class="en">问闭馆 “What time do you close?”；问最后入场 “What's the last entry / last tram?”</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🔭</span><span class="st">Griffith 天文台 + Hollywood 标志<span class="zh">看夜景、找拍标志机位、问望远镜</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 问工作人员/路人</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Excuse me, where's the best spot to see the Hollywood Sign from here?</p><p class="zh">不好意思，从这儿哪个位置看好莱坞标志最好？</p></div></div>
+        <div class="turn them"><span class="who">Staff</span><div class="b"><p class="en">Head around the east side of the building — there's a viewing deck. You'll see it lined up perfectly.</p><p class="zh">绕到楼东侧——有个观景台，标志正好对齐。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Awesome. Is the observatory free? And can we look through the telescope tonight?</p><p class="zh">太好了。天文台免费吗？今晚能用望远镜看吗？</p></div></div>
+        <div class="turn them"><span class="who">Staff</span><div class="b"><p class="en">Grounds and the building are free; parking's the only cost. The telescope's open till 9:45, weather permitting — there's usually a line.</p><p class="zh">场地和馆内免费，只收停车。望远镜开到 9:45，天气好的话——通常要排队。</p></div></div>
+      </div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en">Griffith Observatory <b>进馆免费</b>，山上停车位紧张，<b>日落前一两小时到</b>能拍到“天黑前+城市灯亮”最美一刻。</span></li>
+        <li><span class="en">让路人帮拍照：<b>“Hey, would you mind taking a quick photo of us?”</b> 给手机时说 “Just tap here.” 拍完回 “Thanks so much!”</span></li>
+        <li><span class="en">“weather permitting” = 天气允许的话，地道连接词。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🎡</span><span class="st">Santa Monica 码头 + 海滩日落<span class="zh">游乐设施、Route 66 终点、停车</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Where can we park around here? Is there a lot by the pier?</p><p class="zh">这附近哪儿能停车？码头边有停车场吗？</p></div></div>
+        <div class="turn them"><span class="who">Local</span><div class="b"><p class="en">There's a lot right under the pier and a couple on the beach — they fill up fast at sunset, so grab one while you can.</p><p class="zh">码头底下有个停车场，海滩边还有几个——日落时很快满，趁早停。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Thanks. Do you need tickets for the rides, or do you pay each one?</p><p class="zh">谢谢。游乐设施要买票，还是一个一个付？</p></div></div>
+        <div class="turn them"><span class="who">Local</span><div class="b"><p class="en">You buy tickets or an unlimited wristband at the booth on the pier. The Ferris wheel's worth it at sunset.</p><p class="zh">码头上的售票亭买票或买无限次手环。日落坐摩天轮很值。</p></div></div>
+      </div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en">Santa Monica Pier 是 <b>Route 66 的西端终点</b>（“End of the Trail”）——有牌子可打卡。摩天轮 = <b>Ferris wheel</b>。</span></li>
+        <li><span class="en">海滩日落人多，<b>停车场日落前会满</b>。贵重物品别留车里、别露财——LA 砸车窗偷东西常见，一句给自己的提醒：“Don't leave anything visible in the car.”</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🛍️</span><span class="st">Rodeo Drive / Beverly Hills 购物<span class="zh">奢侈品店进店、试穿、退税、只看不买</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 精品店</p>
+        <div class="turn them"><span class="who">Associate</span><div class="b"><p class="en">Hi, welcome in! Is there anything I can help you find, or are you just browsing?</p><p class="zh">嗨，欢迎！需要帮您找什么，还是随便看看？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Just browsing for now, thanks. I might have a question in a bit.</p><p class="zh">先随便看看，谢谢。一会儿可能有问题问你。</p></div></div>
+        <div class="turn them"><span class="who">Associate</span><div class="b"><p class="en">Take your time — my name's Mia, just wave me down if you need anything.</p><p class="zh">慢慢看——我叫 Mia，需要就招呼我。</p></div></div>
+        <div class="narr">— 看中一件 —</div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Could I try this on in a medium? And do you have it in black?</p><p class="zh">这件能试 M 码吗？有黑色的吗？</p></div></div>
+        <div class="turn them"><span class="who">Associate</span><div class="b"><p class="en">Let me check the back. The fitting rooms are right over here.</p><p class="zh">我去后面看看。试衣间在这边。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Thanks. By the way, do you do tax refunds for international visitors?</p><p class="zh">谢谢。对了，国际游客能退税吗？</p></div></div>
+        <div class="turn them"><span class="who">Associate</span><div class="b"><p class="en">Afraid not — California doesn't have a tourist tax refund. Sales tax here is about 9.5%.</p><p class="zh">抱歉没有——加州没有游客退税。这里销售税大约 9.5%。</p></div></div>
+      </div>
+      <div class="blk note"><p class="h">📌 文化点（重要）</p><ul>
+        <li><span class="en"><b>“Just browsing, thanks.”</b> = 只是随便看看——挡推销的万能句，店员立刻退后，绝不死缠。</span></li>
+        <li><span class="en"><b>美国标价不含税</b>，结账才加 <b>sales tax</b>（加州约 7.25-10.25%）。看到 $100 实付约 $110。</span></li>
+        <li><span class="en"><b>加州/美国大部分州没有游客退税（no VAT refund）</b>，别找退税柜台——和欧洲不同。问也无妨：“Do you do tax-free shopping for tourists?”</span></li>
+        <li><span class="en">尺码：S/M/L 或美码数字。试穿 = “try on”，试衣间 = “fitting room / dressing room”。</span></li>
+        <li><span class="en">不买很正常：“I'll think about it, thanks.” / “Maybe next time.” 转身走，无压力。</span></li>
+      </ul></div>
+    </div></details>
+  </section>
+
+  <!-- ===================== CH 7 ===================== -->
+  <section class="chap" id="c7">
+    <h3>Day 5 · 拉斯维加斯</h3>
+    <div class="ct">赌场 & 秀场 Casino & Shows</div>
+    <div class="cd">换筹码、桌边给发牌员小费、招免费酒水、办 player's card 拿 comp、看 <b>Michael Jackson ONE</b> 入场找座、泳池 party / 夜店入场。Vegas 的潜规则：<b>会玩 + 会给小费 = 处处被照顾</b>。</div>
+
+    <details class="sc" open><summary><span class="ico">🎰</span><span class="st">换筹码 + 桌边礼仪 + 给发牌员小费<span class="zh">casino cage 换钱、buy-in、tip the dealer、兑现</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 21 点桌 + 兑换</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Is this table open? What's the minimum?</p><p class="zh">这桌能玩吗？最低下注多少？</p></div></div>
+        <div class="turn them"><span class="who">Dealer</span><div class="b"><p class="en">Yep, have a seat. It's a $15 minimum. Cash plays — just lay it on the table, I can't take it from your hand.</p><p class="zh">能，请坐。最低 $15。可以现金——把钱放桌上，我不能从你手里接。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Okay, change a hundred, please.</p><p class="zh">好，换一百块。</p></div></div>
+        <div class="turn them"><span class="who">Dealer</span><div class="b"><p class="en">Changing a hundred! … Here's your chips — four greens and five reds. Good luck.</p><p class="zh">换一百！……筹码给你——四个绿的五个红的。祝好运。</p></div></div>
+        <div class="narr">— 赢了一手，想谢发牌员 —</div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">This one's for you. <span style="opacity:.7">(把一个筹码推到下注圈前)</span></p><p class="zh">这个给你。（替发牌员下注/直接给小费）</p></div></div>
+        <div class="turn them"><span class="who">Dealer</span><div class="b"><p class="en">Thank you, sir! Appreciate it.</p><p class="zh">谢谢您！太感谢了。</p></div></div>
+        <div class="narr">— 收手，去 cage 兑现 —</div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, I'd like to cash these out.</p><p class="zh">嗨，我想把这些兑成现金。</p></div></div>
+        <div class="turn them"><span class="who">Cashier</span><div class="b"><p class="en">Sure. … That's two hundred eighty. How would you like it — three hundreds? Two hundreds, four twenties?</p><p class="zh">好。……一共 280。怎么给您——三张百元？还是两张百元四张二十？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Smaller bills are fine — a couple of hundreds and the rest in twenties.</p><p class="zh">小钞就行——两张百元，剩下的二十的。</p></div></div>
+      </div>
+      <div class="blk hear"><p class="h">🎧 赌桌高频话术</p><ul>
+        <li><span class="en">“<b>Place your bets.</b>” / “No more bets.” / “Cards.” / “Dealer has 17, stands.”</span><span class="zh">下注 / 停止下注 / 发牌 / 庄家 17 点，不要了。</span></li>
+        <li><span class="en">“You wanna <b>hit, stand, double, or split</b>?”</span><span class="zh">要牌 / 停 / 加倍 / 分牌？（21 点四个动作）</span></li>
+        <li><span class="en">“<b>Change a hundred!</b>” / “<b>Coloring up.</b>”</span><span class="zh">换一百！/ 把小筹码换成大面值（发牌员会喊给监控听）。</span></li>
+        <li><span class="en">“Cash plays.” / “I can't take it from your hand — lay it down.”</span><span class="zh">现金可玩 / 我不能从你手里接，放桌上。（防作弊规矩）</span></li>
+        <li><span class="en">“Good luck, folks.” / “Winner winner!” / “Tough break.”</span><span class="zh">祝好运 / 赢啦 / 真不巧。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 文化点 · 给发牌员小费</p><ul>
+        <li><span class="en"><b>给发牌员小费有两种：</b>① 直接给一个筹码 “This is for you”；② 帮他下注（toke / bet for the dealer）——把筹码放在你注的<b>前缘</b>，赢了他拿双倍，发牌员超爱这种。赢一波就 tip 一下是惯例。</span></li>
+        <li><span class="en">坐下别从手里递钱，<b>把现金平放桌面</b>，发牌员摊开给监控看。这是全美赌场铁规矩，不是针对你。</span></li>
+        <li><span class="en">筹码颜色通用：<b>白$1 / 红$5 / 绿$25 / 黑$100 / 紫$500</b>。“reds” = 5 块的，“a black” = 100 的。</span></li>
+        <li><span class="en">兑现去 <b>cashier / the cage</b>（兑换窗口）。大额赢钱（$1,200+ 老虎机 jackpot）会要你填税表 W-2G、出示护照。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🍸</span><span class="st">招免费酒水 + 给鸡尾酒女郎小费<span class="zh">边玩边喝是免费的，但要给小费</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 老虎机/赌桌旁</p>
+        <div class="turn them"><span class="who">Waitress</span><div class="b"><p class="en">Cocktails! Anyone need a drink? What can I get you, hon?</p><p class="zh">饮料！谁要喝的吗？亲，给你来点什么？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Could I get a Jack and Coke? And a vodka soda for her.</p><p class="zh">来杯威士忌可乐？给她一杯伏特加苏打。</p></div></div>
+        <div class="turn them"><span class="who">Waitress</span><div class="b"><p class="en">You got it. Jack and Coke, vodka soda. I'll be right back.</p><p class="zh">没问题。威士忌可乐、伏特加苏打。马上回来。</p></div></div>
+        <div class="narr">— 她端回来，递酒 —</div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Thank you! Here you go. <span style="opacity:.7">(递上 $2-3 一杯的小费)</span></p><p class="zh">谢谢！给你。（每杯小费 $1-2）</p></div></div>
+        <div class="turn them"><span class="who">Waitress</span><div class="b"><p class="en">Thank you so much, sweetie! I'll come back around in a bit.</p><p class="zh">太谢谢你了亲！我一会儿再过来。</p></div></div>
+      </div>
+      <div class="blk note"><p class="h">📌 文化点（关键）</p><ul>
+        <li><span class="en"><b>只要你在赌场里玩（哪怕老虎机投 $1），酒水是免费的</b>——鸡尾酒女郎会绕场叫 “Cocktails!”。但<b>每杯要给 $1-2 小费</b>，否则下次她就不来你这桌了。这是 Vegas 不成文的核心规矩。</span></li>
+        <li><span class="en">不玩只想喝免费的不太行；坐下投点小钱再招酒最稳妥。点酒说酒名即可：“Jack and Coke”“vodka soda”“a Corona”“just a Sprite”。</span></li>
+        <li><span class="en">“hon / sweetie / hun” 是服务业亲昵称呼，没别的意思，听着别尴尬。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🎟️</span><span class="st">办 Player's Card + 问 comp<span class="zh">免费会员卡，攒积分换免房/免餐</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · Players Club 柜台</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, I'd like to sign up for a players card. It's free, right?</p><p class="zh">嗨，我想办张玩家卡。是免费的对吧？</p></div></div>
+        <div class="turn them"><span class="who">Host</span><div class="b"><p class="en">Totally free. I just need a photo ID. You earn points as you play — slots, tables, even dining.</p><p class="zh">完全免费。给我张证件就行。玩的时候攒积分——老虎机、桌游、甚至餐饮。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Nice. So what can the points get me — can they comp a meal or the resort fee?</p><p class="zh">不错。积分能换什么——能抵餐费或度假费吗？</p></div></div>
+        <div class="turn them"><span class="who">Host</span><div class="b"><p class="en">Play enough and yeah — free buffet, show tickets, even a comped night. Just ask a host once you've got some play in.</p><p class="zh">玩够了就能——免费自助餐、秀票，甚至免一晚房。玩出点量后找 host 问就行。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Good to know. Can you check if I've earned enough for anything yet?</p><p class="zh">了解。能查下我现在攒的够换什么了吗？</p></div></div>
+      </div>
+      <div class="blk note"><p class="h">📌 文化点</p><ul>
+        <li><span class="en"><b>Player's card（玩家卡 / players club card）免费办</b>，插进老虎机或交给发牌员记录你的下注量（“play”）。攒够能换 <b>comp</b>：免餐、秀票、免房、停车。</span></li>
+        <li><span class="en">问 comp 的人叫 <b>casino host</b>。开口：“Have I earned enough for a comp?” / “Can I get this comped?” 短途游客积分有限，但<b>问一句不亏</b>。</span></li>
+        <li><span class="en">Caesars 系卡叫 <b>Caesars Rewards</b>、MGM 系叫 <b>MGM Rewards</b>。Rio 现属 Caesars 体系外的独立运营，办卡时直接问 “Which rewards program is this?”</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🕺</span><span class="st">Michael Jackson ONE 入场 + 找座<span class="zh">Mandalay Bay · 取票、安检、引座、散场</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 秀场入口（你已有 9 PM 票，Order TGLHK1T）</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, will-call pickup — the order's under Luo, TGLHK1T.</p><p class="zh">嗨，现场取票——订单是罗，号码 TGLHK1T。</p></div></div>
+        <div class="turn them"><span class="who">Box office</span><div class="b"><p class="en">Two for the 9 o'clock, perfect. Here are your tickets. Doors are open, head right in — usher will help you find your seats.</p><p class="zh">两张 9 点场，没错。票给您。已开场，直接进——引座员会带你找座。</p></div></div>
+        <div class="narr">— 安检 + 引座 —</div>
+        <div class="turn them"><span class="who">Usher</span><div class="b"><p class="en">Tickets, please. You're in section 102, row J — down the aisle, about halfway, on your right.</p><p class="zh">出示票。您在 102 区 J 排——沿过道下去，大概一半，右手边。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Thanks. Is it okay to take photos, or no?</p><p class="zh">谢谢。可以拍照吗？</p></div></div>
+        <div class="turn them"><span class="who">Usher</span><div class="b"><p class="en">No photo or video during the show, please. Enjoy!</p><p class="zh">演出中请勿拍照录像。好好享受！</p></div></div>
+      </div>
+      <div class="blk hear"><p class="h">🎧 可能这么说</p><ul>
+        <li><span class="en">“Do you have your tickets pulled up / on your phone?”</span><span class="zh">票调出来了吗 / 在手机上吗？</span></li>
+        <li><span class="en">“Any bags? Empty your pockets, step through.”</span><span class="zh">有包吗？掏空口袋，过安检。</span></li>
+        <li><span class="en">“That's an aisle seat / center section.” / “Let me walk you down.”</span><span class="zh">那是过道座 / 中间区 / 我带你过去。</span></li>
+        <li><span class="en">“The show runs about 90 minutes, no intermission.”</span><span class="zh">演出约 90 分钟，没有中场休息。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en">现场取票 = <b>will-call</b>（凭订单号+证件取）。区/排/座 = <b>section / row / seat</b>。引座员 = <b>usher</b>。</span></li>
+        <li><span class="en">迟到可能被拦在外面等到换场点（“You'll be seated at a break”）。<b>提前 30 分钟到</b>过安检最稳。</span></li>
+        <li><span class="en">如果想升级座位/退改，去 <b>box office</b>（售票处）问 “Can I upgrade my seats?”</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🍹</span><span class="st">泳池 party / 夜店入场 + 订位<span class="zh">排队、门票、bottle service、餐厅订位</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 泳池/夜店门口 + 餐厅订位</p>
+        <div class="turn them"><span class="who">Door host</span><div class="b"><p class="en">You guys on the list, or buying tickets at the door?</p><p class="zh">你们在名单上，还是现场买票？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">At the door — two for general admission. What's the cover?</p><p class="zh">现场——两张普通票。门票多少？</p></div></div>
+        <div class="turn them"><span class="who">Door host</span><div class="b"><p class="en">Fifty a head for guys, ladies are twenty. Or you can grab a table — bottle service starts at a grand, skips the line.</p><p class="zh">男士每位 50，女士 20。或者订张桌——bottle service 一千起，免排队。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">We'll just do general admission, thanks. Is there a dress code?</p><p class="zh">我们就普通票，谢谢。有着装要求吗？</p></div></div>
+        <div class="turn them"><span class="who">Door host</span><div class="b"><p class="en">No swim shorts after dark, no flip-flops, collared shirt preferred. ID out, please.</p><p class="zh">天黑后不能穿泳裤、拖鞋，最好有领衬衫。证件拿出来。</p></div></div>
+        <div class="narr">— 餐厅订位 (打电话/前台) —</div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, do you have a table for two tonight around 7? Or is it a long wait?</p><p class="zh">嗨，今晚 7 点左右有两人桌吗？还是要等很久？</p></div></div>
+        <div class="turn them"><span class="who">Host</span><div class="b"><p class="en">Seven's booked, but I can do 7:45, or you can put your name down and wait at the bar.</p><p class="zh">7 点订满了，7:45 可以，或者登记名字在吧台等。</p></div></div>
+      </div>
+      <div class="blk note"><p class="h">📌 文化点</p><ul>
+        <li><span class="en"><b>cover / cover charge</b> = 进场门票费。<b>“on the list”</b> = 在嘉宾名单（promoter 加的）。<b>bottle service</b> = 订桌+整瓶酒，贵但免排队有专座。</span></li>
+        <li><span class="en">Vegas 夜店<b>女士常免费/便宜、男士贵</b>，且查 <b>dress code</b>（禁拖鞋/背心/运动鞋，男士最好衬衫长裤）。永远带 <b>ID（护照）</b>，21 岁以下不能进、不能喝酒。</span></li>
+        <li><span class="en">餐厅订位 = <b>“make a reservation”</b>，没位就 “put your name down”（登记排队）、报到叫 “check in”。热门餐厅用 <b>OpenTced/Resy</b> App 提前订。</span></li>
+        <li><span class="en">体育博彩区 = <b>sportsbook</b>，下注说 “I'd like to put $50 on the Lakers, point spread.” 不懂就让柜员帮你 “Can you walk me through this bet?”</span></li>
+      </ul></div>
+    </div></details>
+  </section>
+
+  <!-- ===================== CH 8 ===================== -->
+  <section class="chap" id="c8">
+    <h3>Day 6 · Page, Arizona</h3>
+    <div class="ct">羚羊谷 · 马蹄湾 Antelope Canyon & Horseshoe Bend</div>
+    <div class="cd">Lower Antelope Canyon 必须<b>纳瓦霍向导带队</b>（你订了 2 PM，号 UTX838488），不能自己进。注意 <b>Page 用亚利桑那时间</b>（夏天和拉斯维加斯/犹他差一小时，别迟到）。</div>
+
+    <details class="sc" open><summary><span class="ico">🏜️</span><span class="st">羚羊谷 check-in + 向导带队<span class="zh">报到、安检包、跟队、拍照、给小费</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 旅行社报到处</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, checking in for the 2 o'clock Lower Antelope tour. Booking UTX838488, under Luo.</p><p class="zh">嗨，办 2 点下羚羊谷的入场。订单 UTX838488，姓罗。</p></div></div>
+        <div class="turn them"><span class="who">Guide</span><div class="b"><p class="en">Got you, two people. Just so you know, no bags or tripods allowed down there — phone and camera only, pockets are fine. Restrooms are over there before we head out.</p><p class="zh">找到了，两位。提醒下，下面不能带包和三脚架——只能带手机相机，装口袋就行。出发前那边有洗手间。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Got it. Is it a tough hike? My partner's a little nervous about the stairs.</p><p class="zh">明白。路难走吗？我对象有点担心那些楼梯。</p></div></div>
+        <div class="turn them"><span class="who">Guide</span><div class="b"><p class="en">It's a series of steep ladders, but go slow and you're fine — I'll be right there. Stay with the group and watch your step.</p><p class="zh">是几段陡梯子，慢点走没问题——我一直在。跟紧队伍，注意脚下。</p></div></div>
+        <div class="narr">— 谷中，向导帮拍照 —</div>
+        <div class="turn them"><span class="who">Guide</span><div class="b"><p class="en">Stop right here — hand me your phone. Turn it to portrait, I'll get the light beam. Look up… perfect.</p><p class="zh">就停这儿——手机给我。竖屏，我拍到光束。往上看……完美。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Wow, that's amazing — thank you! Is there a best time for the light beams?</p><p class="zh">哇太美了——谢谢！光束最佳时间是什么时候？</p></div></div>
+        <div class="turn them"><span class="who">Guide</span><div class="b"><p class="en">Midday, spring to fall, when the sun's high. You guys lucked out today.</p><p class="zh">正午前后、春到秋、太阳高的时候。你们今天运气好。</p></div></div>
+        <div class="narr">— 出谷，给向导小费 —</div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">That was incredible. Here's a little something for you — thanks for the photos.</p><p class="zh">太震撼了。一点心意给你——谢谢帮我们拍照。</p></div></div>
+      </div>
+      <div class="blk hear"><p class="h">🎧 向导可能这么说</p><ul>
+        <li><span class="en">“Single file, stay close, watch your head.”</span><span class="zh">单排走，跟紧，小心碰头。</span></li>
+        <li><span class="en">“Switch your camera to <b>‘Antelope Canyon’ mode</b> / turn up the brightness.”</span><span class="zh">把相机调成羚羊谷模式 / 调亮一点。（iPhone 没这模式，他指的是 vivid/亮度）</span></li>
+        <li><span class="en">“Give me your phone, I know all the shots.”</span><span class="zh">手机给我，机位我都熟。</span></li>
+        <li><span class="en">“No flash, please.” / “Let this group pass.”</span><span class="zh">别开闪光 / 让那队先过。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 文化点 / 注意</p><ul>
+        <li><span class="en">羚羊谷在<b>纳瓦霍保留地</b>，必须跟 <b>Navajo guide</b>，禁自由行、禁包/三脚架/自拍杆。向导服务很到位、会帮你抢机位拍照，<b>结束给 $5-10/人小费</b>是惯例。</span></li>
+        <li><span class="en"><b>时间陷阱：Page(亚利桑那) 夏天不实行夏令时</b>，和隔壁犹他/纳瓦霍保留地可能差一小时。手机时区可能跳来跳去——<b>以旅行社确认的当地时间为准，宁可早到 30 分钟</b>。</span></li>
+        <li><span class="en">“lucked out” = 运气好赶上了。“watch your step / watch your head” = 注意脚下/小心碰头，户外高频。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🐎</span><span class="st">马蹄湾 Horseshoe Bend：停车 + 步道<span class="zh">付停车费、问步道、安全</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 停车场入口</p>
+        <div class="turn them"><span class="who">Attendant</span><div class="b"><p class="en">Parking's $10 per vehicle, cash or card. Lot's straight ahead.</p><p class="zh">停车每辆 $10，现金或卡。停车场直走。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Card's fine. How long's the walk to the overlook?</p><p class="zh">刷卡。走到观景点多远？</p></div></div>
+        <div class="turn them"><span class="who">Attendant</span><div class="b"><p class="en">About three-quarters of a mile each way, mostly flat with one hill. Bring water — there's no shade and it gets hot.</p><p class="zh">单程约 0.75 英里，基本平路有个小坡。带水——没遮荫，很晒。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Is there a railing at the edge?</p><p class="zh">边缘有护栏吗？</p></div></div>
+        <div class="turn them"><span class="who">Attendant</span><div class="b"><p class="en">Only at the main viewpoint. Everywhere else it's a sheer drop, so keep back from the edge.</p><p class="zh">只有主观景台有。别处都是垂直悬崖，离边缘远点。</p></div></div>
+      </div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en">距离单位：<b>“three-quarters of a mile” = 0.75 英里</b>，“half a mile” = 0.5，“a couple miles” = 两三英里。1 mile ≈ 1.6 km。</span></li>
+        <li><span class="en">观景点 = <b>overlook / viewpoint / lookout</b>。悬崖边大部分<b>无护栏（no railing）</b>，“sheer drop” = 垂直落差，务必 “keep back from the edge”。</span></li>
+        <li><span class="en">沙漠午后极晒，记得 “Bring water and sunscreen”——这俩词出门常听。</span></li>
+      </ul></div>
+    </div></details>
+  </section>
+
+  <!-- ===================== CH 9 ===================== -->
+  <section class="chap" id="c9">
+    <h3>Day 8–10 · 大提顿 + 黄石</h3>
+    <div class="ct">国家公园 National Parks</div>
+    <div class="cd">进门买/出示 park pass、和 ranger（巡护员）打交道、<b>野生动物距离硬规定</b>（一般动物 25 码、熊和狼 100 码）、看 Old Faithful 喷发、走木栈道别踩偏。你住 Lake Lodge Cabins 和 Mammoth Hot Springs。</div>
+
+    <details class="sc" open><summary><span class="ico">🏞️</span><span class="st">入园关卡 Entrance gate + 年票<span class="zh">买 America the Beautiful 年票 / 出示、问地图</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 入园岗亭</p>
+        <div class="turn them"><span class="who">Ranger</span><div class="b"><p class="en">Afternoon! Do you have a pass, or will you be purchasing one today?</p><p class="zh">下午好！您有通行证吗，还是今天现买？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">We'll buy one. We're hitting Grand Teton and Yellowstone — what's the best option?</p><p class="zh">现买。我们要去大提顿和黄石——买哪种最划算？</p></div></div>
+        <div class="turn them"><span class="who">Ranger</span><div class="b"><p class="en">Then grab the America the Beautiful annual pass — it's $80 and covers every national park for a year, both of these included. Way better than paying per park.</p><p class="zh">那买 “America the Beautiful” 年票——$80，一年内所有国家公园通用，这两个都含。比一个个买划算多了。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Let's do the annual pass. Can I get a park map too?</p><p class="zh">就买年票。能给张公园地图吗？</p></div></div>
+        <div class="turn them"><span class="who">Ranger</span><div class="b"><p class="en">Absolutely. Both of you sign the back of the pass. Here's your map and the newspaper — it's got road closures and ranger program times. Any roads closed right now?... Dunraven Pass is open. Enjoy!</p><p class="zh">当然。你俩在年票背面签名。这是地图和园报——有道路封闭和讲解活动时间。当前有封路吗？……Dunraven 山口开放。玩得开心！</p></div></div>
+      </div>
+      <div class="blk hear"><p class="h">🎧 Ranger 可能这么说</p><ul>
+        <li><span class="en">“How many in the vehicle?” / “Just the two of you?”</span><span class="zh">车上几人？/ 就你俩？</span></li>
+        <li><span class="en">“The pass needs <b>two signatures</b> to be valid.”</span><span class="zh">年票要两个签名才有效。</span></li>
+        <li><span class="en">“Keep your distance from wildlife — <b>25 yards</b>, and <b>100 from bears and wolves</b>.”</span><span class="zh">离野生动物远点——25 码，熊和狼 100 码。</span></li>
+        <li><span class="en">“There's <b>construction</b> near Madison, expect delays.” / “Watch for <b>bison on the road</b>.”</span><span class="zh">Madison 附近在施工，会堵 / 注意路上有野牛。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en"><b>America the Beautiful 年票 $80</b>，覆盖全美所有国家公园一年。你这趟黄石+大提顿（两个分开各收约 $35/车），买年票更值。<b>背面要两人签名</b>。</span></li>
+        <li><span class="en">岗亭发的 <b>park newspaper（园报）</b>有封路、喷发预测、ranger 讲解时间，很实用，别扔。</span></li>
+        <li><span class="en">公园里<b>手机基本没信号</b>。提前<b>离线下载地图</b>（Google Maps offline），把酒店确认截图存好。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🐻</span><span class="st">和 Ranger 互动 + 野生动物规矩<span class="zh">问喷发时间、看到熊/野牛怎么办、求助</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 游客中心 / 路边</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, what time's the next Old Faithful eruption predicted?</p><p class="zh">嗨，老忠实下一次喷发预计几点？</p></div></div>
+        <div class="turn them"><span class="who">Ranger</span><div class="b"><p class="en">Next one's predicted for 3:42, give or take ten minutes. Best viewing is from the boardwalk benches — get there a bit early for a spot.</p><p class="zh">下一次预计 3:42，前后十分钟。木栈道长椅那儿看最好——早点去占位。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Great. We saw a bunch of cars pulled over a few miles back — what was that?</p><p class="zh">好。我们几英里前看到一堆车停路边——那是怎么回事？</p></div></div>
+        <div class="turn them"><span class="who">Ranger</span><div class="b"><p class="en">Probably a bison jam, or someone spotted a bear. If you stop, pull <b>completely</b> off the road, stay by your car, and keep 100 yards from any bear.</p><p class="zh">大概是野牛堵路，或有人看到熊了。要停就<b>彻底</b>停到路肩外，待在车边，离熊至少 100 码。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Good to know. Is it safe to walk off the boardwalk near the geysers?</p><p class="zh">了解。在喷泉附近走出木栈道安全吗？</p></div></div>
+        <div class="turn them"><span class="who">Ranger</span><div class="b"><p class="en">Absolutely not — the ground is a thin crust over boiling water. People have died stepping off. Stay on the boardwalk at all times.</p><p class="zh">绝对不行——地表是薄壳，下面是滚水。有人踩偏丧命过。全程务必走在木栈道上。</p></div></div>
+      </div>
+      <div class="blk hear"><p class="h">🎧 可能这么说</p><ul>
+        <li><span class="en">“The eruption's predicted for ___, give or take.” / “It's running a little behind.”</span><span class="zh">喷发预计 ___ ，前后浮动 / 有点延迟。</span></li>
+        <li><span class="en">“<b>Stay on the boardwalk.</b>” / “Don't approach the wildlife.” / “Pack it in, pack it out.”</span><span class="zh">别离开栈道 / 别靠近动物 / 自己的垃圾自己带走。</span></li>
+        <li><span class="en">“Carry <b>bear spray</b> if you're hiking.” / “Make noise on the trail.”</span><span class="zh">徒步带防熊喷雾 / 在小径上弄出声响（提醒熊避开）。</span></li>
+      </ul></div>
+      <div class="blk say"><p class="h">💬 我可以这么说</p><ul>
+        <li><span class="en">“What's the best route for a one-day loop?” / “What's worth seeing if we only have today?”</span><span class="zh">一天环线怎么走最好？/ 只有今天最值得看什么？</span></li>
+        <li><span class="en">“How far is Grand Prismatic from here?” / “Is the road to Mammoth open?”</span><span class="zh">大棱镜离这儿多远？/ 去 Mammoth 的路开吗？</span></li>
+        <li><span class="en">“We've got cabins at Lake Lodge — what's the drive time from here?”</span><span class="zh">我们住 Lake Lodge 木屋——从这儿开多久？</span></li>
+        <li><span class="en">“Is there cell service or wifi anywhere in the park?”</span><span class="zh">园里哪儿有信号或 wifi 吗？</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 安全 / 文化点（重要）</p><ul>
+        <li><span class="en"><b>距离硬规矩：野牛、麋鹿等 25 码（≈23 米）；熊和狼 100 码（≈91 米）。</b>违规可被罚款甚至驱逐。野牛看着憨，<b>实际每年顶伤的人比熊还多</b>，绝不靠近合影。</span></li>
+        <li><span class="en"><b>“bison jam” = 野牛堵路</b>，黄石特产，老老实实在车里等，<b>别按喇叭、别下车驱赶</b>。看到路边一排车停着多半是有动物（“wildlife jam”）。</span></li>
+        <li><span class="en"><b>木栈道（boardwalk）一步都不能踏出</b>——地热区地表是薄壳，下面滚烫，真的死过人。带小孩/拍照尤其注意。</span></li>
+        <li><span class="en">徒步带 <b>bear spray（防熊喷雾）</b>、结伴、弄出声响。遇熊别跑、别对视挑衅，慢慢后退。</span></li>
+        <li><span class="en">巡护员叫 <b>ranger</b>，超级 helpful，什么都能问。紧急情况园内拨 <b>911</b> 或找最近 ranger station。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🛖</span><span class="st">Lodge 木屋入住 + 园内餐厅<span class="zh">黄石 Lake Lodge / Mammoth——设施简单、无电视无信号</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · Lodge 前台</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, checking in — Lake Lodge Cabins, reservation 20714729.</p><p class="zh">嗨，办入住——Lake Lodge 木屋，预订号 20714729。</p></div></div>
+        <div class="turn them"><span class="who">Front desk</span><div class="b"><p class="en">Welcome! Heads up — the cabins don't have TVs, wifi, or cell service, and no A/C. There's a bathhouse… no wait, yours is a Western cabin with a private bath. Quiet hours start at 10.</p><p class="zh">欢迎！提醒下——木屋没电视、没 wifi、没信号，也没空调。你这间是 Western 木屋，带独立卫浴。10 点后安静时段。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">No problem. Where can we grab dinner nearby, and do we need a reservation?</p><p class="zh">没问题。附近哪儿能吃晚饭，需要订位吗？</p></div></div>
+        <div class="turn them"><span class="who">Front desk</span><div class="b"><p class="en">The dining room at the lodge takes walk-ins, or there's a cafeteria and a general store. Dinner fills up — I'd go before 6 or after 8.</p><p class="zh">Lodge 餐厅可直接进，还有自助餐厅和小卖部。晚饭高峰满——建议 6 点前或 8 点后去。</p></div></div>
+      </div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en">黄石 lodge/cabin <b>普遍无电视、无 wifi、无信号、无空调</b>，主打回归自然。<b>提前下好离线地图、跟家人报备失联</b>。</span></li>
+        <li><span class="en">园内餐厅 = <b>dining room</b>（需排队/有时要订）、<b>cafeteria</b>（自助快餐）、<b>general store</b>（小卖部买零食水）。Walk-in = 不订位直接去。</span></li>
+        <li><span class="en">“Heads up” = 提个醒；“quiet hours” = 安静时段。木屋区夜里很黑，备个手电/手机灯。</span></li>
+      </ul></div>
+    </div></details>
+  </section>
+
+  <!-- ===================== CH 10 ===================== -->
+  <section class="chap" id="c10">
+    <h3>全程 · 路上</h3>
+    <div class="ct">问路 · 导航 Directions</div>
+    <div class="cd">导航大多靠 Google/Apple Maps，但偶尔要问真人——加油站、洗手间、某个入口。学会听懂美式方向词（exit、merge、light、block）。</div>
+
+    <details class="sc" open><summary><span class="ico">🧭</span><span class="st">问路 + 听懂方向<span class="zh">问加油站/洗手间/景点入口，听懂高速指路</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Excuse me, is there a gas station nearby? And a restroom?</p><p class="zh">不好意思，附近有加油站吗？还有洗手间？</p></div></div>
+        <div class="turn them"><span class="who">Local</span><div class="b"><p class="en">Yeah — go down to the second light, take a right, and it's a Chevron on your left. They've got a bathroom inside.</p><p class="zh">有——开到第二个红绿灯右转，左手边有家 Chevron。里面有洗手间。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Got it — second light, right. Is it walkable or should I drive?</p><p class="zh">明白——第二个灯右转。走得到还是开车去？</p></div></div>
+        <div class="turn them"><span class="who">Local</span><div class="b"><p class="en">I'd drive — it's a good mile and a half. You can't miss it, big sign.</p><p class="zh">还是开车吧——有一英里半。招牌很大，错不了。</p></div></div>
+        <div class="narr">— 问高速怎么上 —</div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">How do I get back on the I-15 heading north?</p><p class="zh">怎么回到 15 号州际公路往北？</p></div></div>
+        <div class="turn them"><span class="who">Local</span><div class="b"><p class="en">Hop back on Main, go through two lights, and the on-ramp for I-15 North is right after the overpass. Just merge and you're set.</p><p class="zh">回到 Main 街，过两个灯，15 号北的上匝道就在天桥过后。并进去就行。</p></div></div>
+      </div>
+      <div class="blk hear"><p class="h">🎧 美式方向词（听懂=关键）</p><ul>
+        <li><span class="en">“Take the <b>next exit</b>.” / “Get off at <b>exit 12</b>.” / “Stay in the <b>right lane</b>.”</span><span class="zh">下一个出口下 / 12 号出口下 / 走右车道。</span></li>
+        <li><span class="en">“<b>Merge</b> onto the freeway.” / “Take the <b>on-ramp / off-ramp</b>.”</span><span class="zh">并入高速 / 走上匝道/下匝道。</span></li>
+        <li><span class="en">“At the <b>second light</b>, hang a left.” / “<b>Hang a right</b> at the stop sign.”</span><span class="zh">第二个灯左转 / 停牌处右转。（hang a left/right = 转弯口语）</span></li>
+        <li><span class="en">“It's a couple <b>blocks</b> down.” / “<b>Make a U-turn</b>.” / “You'll see it on your left.”</span><span class="zh">往前几个街区 / 掉头 / 在你左手边。</span></li>
+        <li><span class="en">“You <b>can't miss it</b>.” / “If you hit the river, you've gone <b>too far</b>.”</span><span class="zh">绝对错不了 / 看到河就是走过了。</span></li>
+      </ul></div>
+      <div class="blk say"><p class="h">💬 我可以这么说</p><ul>
+        <li><span class="en">“How far is it?” / “Is it walkable from here?” / “About how long to drive?”</span><span class="zh">多远？/ 走得到吗？/ 开车大概多久？</span></li>
+        <li><span class="en">“Could you point me to the nearest restroom / ATM / pharmacy?”</span><span class="zh">最近的洗手间/取款机/药店在哪？</span></li>
+        <li><span class="en">“Which way to the I-15 / the freeway / downtown?”</span><span class="zh">15 号 / 高速 / 市中心往哪边走？</span></li>
+        <li><span class="en">“Sorry, could you say that again slower?”</span><span class="zh">不好意思，能慢点再说一遍吗？</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en">高速叫 <b>freeway / highway / interstate</b>（如 “the I-15”“the 5”——加州人爱在号前加 the）。红绿灯口语就叫 <b>“a light”</b>（“at the next light”）。</span></li>
+        <li><span class="en">洗手间问 <b>“restroom”</b> 最礼貌（别用 toilet/WC）。加油站、麦当劳、星巴克都可借用。</span></li>
+        <li><span class="en">美国可<b>红灯右转</b>（除非有 “No turn on right” 牌），<b>四向停牌 4-way stop 谁先到谁先走</b>，<b>校车闪红灯停车你必须停</b>——这几条考验老司机。</span></li>
+      </ul></div>
+    </div></details>
+  </section>
+
+  <!-- ===================== CH 11 ===================== -->
+  <section class="chap" id="c11">
+    <h3>全程 · 补给</h3>
+    <div class="ct">超市 · 便利店 · 购物 Shopping</div>
+    <div class="cd">买路上的水和零食（Walmart / Target / Trader Joe's / 7-Eleven）、自助结账、问商品在哪、退换货。美国结账有些独特习惯（要不要袋、装袋、ID 买酒）。</div>
+
+    <details class="sc" open><summary><span class="ico">🛒</span><span class="st">超市结账 + 找东西 + 买酒查 ID<span class="zh">人工/自助结账、问 “哪个 aisle”、买酒被查证件</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Excuse me, which aisle has the water and the sunscreen?</p><p class="zh">不好意思，哪条货架有水和防晒霜？</p></div></div>
+        <div class="turn them"><span class="who">Staff</span><div class="b"><p class="en">Water's on aisle 9, sunscreen's up front by the pharmacy, aisle 2.</p><p class="zh">水在 9 号货架，防晒霜在前面药房旁边，2 号。</p></div></div>
+        <div class="narr">— 结账台 —</div>
+        <div class="turn them"><span class="who">Cashier</span><div class="b"><p class="en">Hi, did you find everything okay? … Did you wanna bag, or is the case fine? Bags are ten cents each.</p><p class="zh">嗨，都找到了吗？……要袋子吗，还是整箱就行？袋子一个一毛。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">The case is fine, no bag. Oh, and a six-pack of beer too.</p><p class="zh">整箱就行，不用袋。哦，再加一手啤酒。</p></div></div>
+        <div class="turn them"><span class="who">Cashier</span><div class="b"><p class="en">I'll need to see ID for that. … Passport works. You're good. That's $24.18. Credit or debit?</p><p class="zh">买酒得看证件。……护照可以。没问题。一共 $24.18。信用卡还是借记卡？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Credit. Do I tap or insert?</p><p class="zh">信用卡。拍卡还是插卡？</p></div></div>
+        <div class="turn them"><span class="who">Cashier</span><div class="b"><p class="en">Tap's fine. … All set. Want your receipt or in the bag?</p><p class="zh">拍卡就行。……好了。小票要拿着还是放袋里？</p></div></div>
+      </div>
+      <div class="blk hear"><p class="h">🎧 收银台高频话术</p><ul>
+        <li><span class="en">“Did you find everything alright?” / “You all set?”</span><span class="zh">都找到了吗？/ 都好了吗？（寒暄，回 “Yep, thanks”）</span></li>
+        <li><span class="en">“Paper or plastic?” / “Need a bag?” / “Bags are extra here.”</span><span class="zh">纸袋还是塑料袋？/ 要袋吗？/ 这儿袋子另收费。</span></li>
+        <li><span class="en">“Any coupons or rewards number?” / “Are you a member?”</span><span class="zh">有优惠券或会员号吗？/ 是会员吗？——没有就说 “No, I'm good.”</span></li>
+        <li><span class="en">“Tap, insert, or swipe?” / “Debit or credit?” / “Cash back?”</span><span class="zh">拍卡/插卡/刷卡？借记还是信用？要找现金吗？（借记卡可顺便取现）</span></li>
+        <li><span class="en">“I'll need to see some ID.” / “Can I see your ID for the alcohol?”</span><span class="zh">要看下证件 / 买酒看下证件。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 文化点</p><ul>
+        <li><span class="en"><b>货架叫 “aisle”</b>（发音 /aɪl/，s 不发音），问 “Which aisle is…?” 或 “Where can I find…?”</span></li>
+        <li><span class="en">很多州<b>购物袋收费或不提供</b>，可说 “No bag, thanks” 或自带。自助结账 = <b>self-checkout</b>，扫码→选有没有自带袋→刷卡。</span></li>
+        <li><span class="en"><b>买酒一律查 ID（21 岁+）</b>，哪怕你看着 40 岁——带护照。超市/便利店买酒，犹他州（盐湖城）酒类管制严，烈酒只在专门的 <b>state liquor store</b> 卖。</span></li>
+        <li><span class="en">“cash back” = 借记卡结账时顺便取点现金（免 ATM 费），信用卡没有。</span></li>
+        <li><span class="en">便宜补给：<b>Walmart / Target</b>（大而全）、<b>Trader Joe's</b>（特色零食）、<b>7-Eleven / Circle K</b>（便利店，贵但全天开）、<b>Costco</b>（量大、油便宜，需会员）。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">↩️</span><span class="st">退货 / 换货 Returns<span class="zh">美国退货超宽松——开口就退</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 服务台</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, I'd like to return this — it's unopened, I changed my mind. Here's the receipt.</p><p class="zh">嗨，我想退这个——没拆封，改主意了。这是小票。</p></div></div>
+        <div class="turn them"><span class="who">Staff</span><div class="b"><p class="en">No problem at all. Refund back to the card you used?</p><p class="zh">完全没问题。退回你付款的那张卡吗？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Yes, please. Actually, could I exchange it for the larger size instead?</p><p class="zh">好的。其实，能换成大号的吗？</p></div></div>
+        <div class="turn them"><span class="who">Staff</span><div class="b"><p class="en">Sure — grab the size you want, I'll just swap it and refund the difference.</p><p class="zh">可以——你去拿想要的尺寸，我给你换，差价退你。</p></div></div>
+      </div>
+      <div class="blk note"><p class="h">📌 文化点</p><ul>
+        <li><span class="en"><b>美国退货文化极宽松</b>，多数店 <b>30-90 天无理由退</b>（“changed my mind” 都行），带<b>小票（receipt）和原包装</b>最顺。Target/Walmart/Costco 尤其好退。</span></li>
+        <li><span class="en">退 = <b>return / refund</b>，换 = <b>exchange / swap</b>。“refund to the original card” = 退回原卡。</span></li>
+        <li><span class="en">没小票有时也能退成<b>店内积分（store credit / gift card）</b>。问 “Can I return without a receipt?”</span></li>
+      </ul></div>
+    </div></details>
+  </section>
+
+  <!-- ===================== CH 12 ===================== -->
+  <section class="chap" id="c12">
+    <h3>但愿用不上 · 关键时刻</h3>
+    <div class="ct">应急 Emergencies</div>
+    <div class="cd">抛锚叫 Hertz 道路救援、爆胎/没电、<b>被警察拦车的礼仪（最重要，照做能保命）</b>、生病去 urgent care / 药店。警察场景语气切到 <b>极度礼貌、动作放慢、双手可见</b>。</div>
+
+    <details class="sc" open><summary><span class="ico">🚓</span><span class="st">被警察拦车 Traffic stop（务必照做）<span class="zh">手放方向盘、别乱掏、说清你在干什么</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="tip">⚠️ 看到警灯：打转向灯 → 安全靠右停 → 熄火 → <b>双手放方向盘 10 点 2 点 → 开内灯（天黑时）→ 别下车、别翻找</b>。等警察开口，要拿证件前先<b>说一声</b>再动。</div>
+      <div class="dlg">
+        <p class="lead">完整对话 · 路边</p>
+        <div class="turn them"><span class="who">Officer</span><div class="b"><p class="en">Good evening. License and registration, please. Do you know why I pulled you over?</p><p class="zh">晚上好。驾照和行驶证。知道我为什么拦你吗？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Good evening, officer. I'm not sure — was I speeding? It's a rental, so the registration's in the glovebox. May I reach for it?</p><p class="zh">晚上好警官。我不太确定——我超速了吗？这是租的车，行驶证在手套箱。我可以去拿吗？</p></div></div>
+        <div class="turn them"><span class="who">Officer</span><div class="b"><p class="en">Go ahead, slowly. You were doing 78 in a 65. Where you folks headed tonight?</p><p class="zh">去吧，慢点。你在限速 65 的路上开到 78。今晚去哪儿？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Here's my Chinese license and the English translation, and the rental agreement. We're driving to Salt Lake City. I'm sorry, I didn't realize I was over.</p><p class="zh">这是我的中国驾照、英文翻译件和租车合同。我们开去盐湖城。抱歉，我没意识到超速了。</p></div></div>
+        <div class="turn them"><span class="who">Officer</span><div class="b"><p class="en">Alright. Sit tight, I'll be right back. … Okay, I'm just gonna give you a warning today. Slow it down, watch your speed through here.</p><p class="zh">好。在车里待着，我去去就回。……行，今天就给你个口头警告。慢点开，这一段注意车速。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Thank you, officer. I really appreciate it. Have a good night.</p><p class="zh">谢谢警官，太感谢了。祝您晚安。</p></div></div>
+      </div>
+      <div class="blk hear"><p class="h">🎧 警察可能这么说</p><ul>
+        <li><span class="en">“<b>License, registration, and proof of insurance.</b>”</span><span class="zh">驾照、行驶证、保险证明。（租车的保险/合同在手套箱）</span></li>
+        <li><span class="en">“Do you know <b>how fast you were going</b>?” / “Any reason you were going so fast?”</span><span class="zh">知道你开多快吗？/ 为什么开这么快？</span></li>
+        <li><span class="en">“Step out of the vehicle, please.” / “Keep your hands where I can see them.”</span><span class="zh">请下车 / 手放在我能看到的地方。（照做，别争辩）</span></li>
+        <li><span class="en">“I'm gonna let you off with a <b>warning</b>.” / “I'm citing you for speeding — sign here, it's not an admission of guilt.”</span><span class="zh">给你个警告 / 给你开超速罚单——签字，签字不等于认罪。</span></li>
+        <li><span class="en">“Sit tight.” / “Stay in the car.”</span><span class="zh">在车里别动 / 待在车里。</span></li>
+      </ul></div>
+      <div class="blk say"><p class="h">💬 我可以这么说</p><ul>
+        <li><span class="en">“Good evening, officer.”（先问好，态度第一）</span><span class="zh">晚上好，警官。</span></li>
+        <li><span class="en">“It's a rental — the documents are in the glovebox. May I reach for them?”</span><span class="zh">这是租的车，证件在手套箱，我可以去拿吗？（拿前必问）</span></li>
+        <li><span class="en">“My hands are on the wheel. Just let me know what you need.”</span><span class="zh">我手放在方向盘上，您要什么告诉我。</span></li>
+        <li><span class="en">“I'm a visitor from China — here's my passport and license translation.”</span><span class="zh">我是中国来的游客——这是护照和驾照翻译件。</span></li>
+        <li><span class="en">“I understand, officer. I'll sign.”（拿到罚单别理论，签了再说）</span><span class="zh">我明白，警官，我签。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 救命礼仪（务必记住）</p><ul>
+        <li><span class="en"><b>美国警察对“突然伸手”极度敏感。</b>停稳后<b>双手放方向盘</b>，要拿任何东西（证件、手机）<b>先口头报备再慢动作</b>：“It's in the glovebox, may I reach for it?” 这一句能避免天大误会。</span></li>
+        <li><span class="en"><b>全程礼貌、配合、不争辩、不下车（除非被要求）。</b>有异议<b>上法庭再说</b>，路边和警察吵=自找麻烦。称呼 <b>“officer”</b>。</span></li>
+        <li><span class="en">收到罚单（<b>ticket / citation</b>）签字只是确认收到，<b>不是认罪</b>。游客可按单上说明在线缴款或委托处理。</span></li>
+        <li><span class="en">天黑时<b>打开车内灯</b>让警察看清车内，是友好且降风险的动作。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🔧</span><span class="st">抛锚 / 爆胎 / 没电 → 叫 Hertz 救援<span class="zh">打道路救援电话、描述位置和故障</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 打 Hertz Roadside Assistance</p>
+        <div class="turn them"><span class="who">Hertz</span><div class="b"><p class="en">Hertz roadside, this is Dana. What's going on with the vehicle?</p><p class="zh">Hertz 道路救援，我是 Dana。车出什么问题了？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, I've got a flat tire — rear passenger side. The car won't be safe to drive. It's a Hertz rental, agreement L6070728529.</p><p class="zh">嗨，我爆胎了——右后轮，车没法安全开。是 Hertz 租的，合同 L6070728529。</p></div></div>
+        <div class="turn them"><span class="who">Hertz</span><div class="b"><p class="en">Got it. Are you somewhere safe, off the road? Can you share your location?</p><p class="zh">明白。你在安全的地方、离开车道了吗？能发个定位吗？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Yes, I pulled onto the shoulder. I'm on I-15 North, about 10 miles past Beaver, Utah. I'll text you my GPS pin.</p><p class="zh">是的，我停到路肩了。在 15 号北，过了犹他 Beaver 镇大约 10 英里。我把 GPS 定位发你。</p></div></div>
+        <div class="turn them"><span class="who">Hertz</span><div class="b"><p class="en">Perfect. I'm dispatching a tow now. Stay in the car with your seatbelt on and your hazards flashing. ETA's about 45 minutes.</p><p class="zh">好。我现在派拖车。系好安全带待车里，开双闪。预计 45 分钟。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Will there be a charge? And can you get me a replacement vehicle?</p><p class="zh">收费吗？能给我换辆车吗？</p></div></div>
+        <div class="turn them"><span class="who">Hertz</span><div class="b"><p class="en">No charge for the tow on our end. The driver will sort out a swap or get you to the nearest Hertz location.</p><p class="zh">拖车我们这边不收费。司机会帮你换车或送你到最近的 Hertz 门店。</p></div></div>
+      </div>
+      <div class="blk say"><p class="h">💬 描述故障的地道说法</p><ul>
+        <li><span class="en">“I've got a <b>flat tire</b>.” / “The car <b>won't start</b> — I think it's the battery.”</span><span class="zh">爆胎了 / 车打不着——估计是电瓶。</span></li>
+        <li><span class="en">“The <b>battery's dead</b>, I need a <b>jump</b>.” / “I <b>locked my keys in the car</b>.”</span><span class="zh">电瓶没电了，要搭电 / 钥匙锁车里了。</span></li>
+        <li><span class="en">“The engine's <b>overheating</b> / there's a <b>warning light</b> on.” / “I ran out of gas.”</span><span class="zh">发动机过热 / 仪表亮警告灯 / 没油了。</span></li>
+        <li><span class="en">“I'm <b>stranded</b> on the shoulder of I-15.” / “I'm <b>broken down</b> near mile marker 112.”</span><span class="zh">困在 15 号路肩了 / 在 112 里程碑附近抛锚了。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en"><b>提车时拍下 Hertz 道路救援电话</b>（合同/钥匙包上有，通常 1-800-654-5060）。报<b>合同号 + 精确位置</b>（高速名+方向+最近 mile marker 里程碑/城镇）最关键。</span></li>
+        <li><span class="en"><b>抛锚先保命：</b>开 <b>hazards（双闪）</b>、尽量停到 <b>shoulder（硬路肩）</b>外侧、人留车内系安全带（高速边下车危险）。后方放警示三角（如车上有）。</span></li>
+        <li><span class="en">“jump / jump-start” = 搭电打火；“tow” = 拖车；“stranded / broken down” = 抛锚困住。</span></li>
+        <li><span class="en">荒野路段没信号无法打电话：开双闪+耐心等过路车，或挪到下一个有信号点。<b>所以前面一直强调半箱就加油、下离线地图</b>。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🏥</span><span class="st">生病 / 受伤 → urgent care + 药店<span class="zh">小病去 urgent care，急症 911/ER，药店买药</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · Urgent Care 前台</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, I'm a visitor from China and I'm not feeling well — bad stomach pain and a fever since last night. I don't have US insurance, I'll pay out of pocket.</p><p class="zh">嗨，我是中国游客，不太舒服——从昨晚开始肚子很痛、发烧。我没有美国保险，自费。</p></div></div>
+        <div class="turn them"><span class="who">Front desk</span><div class="b"><p class="en">Okay, we can see you as a self-pay patient. Fill out this form, and I'll need a photo ID. The visit's around $175 up front, plus anything extra like labs.</p><p class="zh">好，可以自费就诊。填这张表，给我张证件。挂号费大约 $175 预付，化验等另算。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">That's fine. Can I get an itemized receipt for travel insurance back home?</p><p class="zh">没问题。能给张明细收据吗？回国走旅行保险报销。</p></div></div>
+        <div class="turn them"><span class="who">Front desk</span><div class="b"><p class="en">Of course, we'll print an itemized bill with the diagnosis codes. The provider will be with you shortly.</p><p class="zh">当然，会打带诊断代码的明细单。医生稍后来看你。</p></div></div>
+        <div class="narr">— 药店取药 —</div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, I have a prescription to pick up, and I need something over-the-counter for a headache and an upset stomach.</p><p class="zh">嗨，我来取处方药，还想买点非处方的头痛和肠胃不适的药。</p></div></div>
+        <div class="turn them"><span class="who">Pharmacist</span><div class="b"><p class="en">Sure — Tylenol or Advil for the headache, and Pepto or Tums for the stomach. The prescription'll be ready in 15.</p><p class="zh">好——头痛用 Tylenol 或 Advil，肠胃用 Pepto 或 Tums。处方药 15 分钟好。</p></div></div>
+      </div>
+      <div class="blk hear"><p class="h">🎧 可能这么说 / 关键词</p><ul>
+        <li><span class="en">“Are you in pain right now, on a scale of 1 to 10?”</span><span class="zh">现在疼吗，1 到 10 打几分？</span></li>
+        <li><span class="en">“Any allergies? Any medications you're taking?”</span><span class="zh">有过敏吗？在吃什么药吗？</span></li>
+        <li><span class="en">“Is this an emergency? If it's life-threatening, call 911 / go to the ER.”</span><span class="zh">是急症吗？危及生命就打 911 / 去急诊。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 注意（重要）</p><ul>
+        <li><span class="en"><b>分清三档：</b>小病小伤 → <b>urgent care</b>（免预约、便宜快）；危及生命（胸痛、大出血、车祸重伤）→ 打 <b>911</b> 或去 <b>ER 急诊</b>（贵但救命）；买常备药 → <b>pharmacy 药店</b>（CVS / Walgreens / Walmart）。</span></li>
+        <li><span class="en">游客<b>自费 = “self-pay / out of pocket”</b>。一定<b>要 “itemized receipt / bill”（明细收据，含诊断 diagnosis codes）</b>，回国找旅行险报销。出发前买好境外旅行医疗险。</span></li>
+        <li><span class="en">非处方药 = <b>OTC（over-the-counter）</b>：止痛 Tylenol(对乙酰氨基酚)/Advil(布洛芬)，肠胃 Pepto-Bismol/Tums，过敏 Benadryl/Claritin，感冒 DayQuil/NyQuil。</span></li>
+        <li><span class="en">报症状：“I have a fever / a bad headache / I threw up / I'm dizzy / it hurts here.”（这里疼，指给医生看）。</span></li>
+        <li><span class="en">全美紧急电话 <b>911</b>（警/火/医通用），说清 <b>“where” 地点优先</b>，再说 “what happened”。</span></li>
+      </ul></div>
+    </div></details>
+  </section>
+
+  <!-- ===================== CH 13 ===================== -->
+  <section class="chap" id="c13">
+    <h3>全程 · 处处都是</h3>
+    <div class="ct">日常闲聊 Small Talk</div>
+    <div class="cd">美国人爱跟陌生人随口聊几句——电梯里、排队时、停车场、加油站。重点不是信息，是<b>友好的氛围</b>。会接几句，瞬间不像游客。</div>
+
+    <details class="sc" open><summary><span class="ico">💬</span><span class="st">万能 small talk 套路<span class="zh">寒暄、天气、“你哪儿来的”、夸赞、收尾</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 几个典型瞬间</p>
+        <div class="turn them"><span class="who">陌生人</span><div class="b"><p class="en">How's it going? Crazy hot out today, huh?</p><p class="zh">还好吧？今天热得离谱哈？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Tell me about it — we're not used to this at all. Beautiful though.</p><p class="zh">可不是嘛——我们完全不习惯。不过风景是真美。</p></div></div>
+        <div class="turn them"><span class="who">陌生人</span><div class="b"><p class="en">Oh nice, where you guys visiting from?</p><p class="zh">哦不错，你们从哪儿来玩的？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">We're from China — doing a road trip, LA up to Yellowstone and back.</p><p class="zh">我们从中国来——自驾，从 LA 开到黄石再回来。</p></div></div>
+        <div class="turn them"><span class="who">陌生人</span><div class="b"><p class="en">No way, that's awesome! You're gonna love Yellowstone. First time in the States?</p><p class="zh">真的假的，太棒了！你们会爱上黄石的。第一次来美国？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">First time driving this far, yeah. Any spots we shouldn't miss?</p><p class="zh">开这么远是第一次。有什么不该错过的地方吗？</p></div></div>
+        <div class="turn them"><span class="who">陌生人</span><div class="b"><p class="en">Grand Prismatic for sure, go early. Anyway, y'all have a good one — safe travels!</p><p class="zh">大棱镜一定要去，趁早。行，你们玩得开心——一路平安！</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Will do, thanks so much. Take care!</p><p class="zh">一定，太谢谢了。保重！</p></div></div>
+      </div>
+      <div class="blk hear"><p class="h">🎧 寒暄开场（听到=接话，不是真问）</p><ul>
+        <li><span class="en">“How's it going?” / “How are you doing?” / “How's your day?”</span><span class="zh">回 “Good, you?” / “Pretty good, thanks!” 就够，别真汇报。</span></li>
+        <li><span class="en">“Hot enough for ya?” / “Can you believe this weather?”</span><span class="zh">够热的吧？/ 这天儿绝了吧？（天气是万能话题）</span></li>
+        <li><span class="en">“Where you from?” / “You folks on vacation?”</span><span class="zh">哪儿来的？/ 来度假的？</span></li>
+        <li><span class="en">“Have a good one!” / “Take it easy!” / “Y'all be safe!”</span><span class="zh">玩得开心 / 慢走 / 路上小心。（收尾语）</span></li>
+      </ul></div>
+      <div class="blk say"><p class="h">💬 我可以这么说</p><ul>
+        <li><span class="en">“Good, thanks — how about you?”（最安全回应）</span><span class="zh">挺好的谢谢——你呢？</span></li>
+        <li><span class="en">“Tell me about it!”（强烈赞同对方吐槽）/ “Right?!”</span><span class="zh">可不是嘛！/ 就是说啊！</span></li>
+        <li><span class="en">“We're from China, just road-tripping for a couple weeks.”</span><span class="zh">我们中国来的，自驾玩两周。</span></li>
+        <li><span class="en">“Any recommendations around here?”（把球抛回去，万能延续）</span><span class="zh">这附近有什么推荐吗？</span></li>
+        <li><span class="en">“I love your truck / your dog's adorable / great little town you've got.”（夸赞=破冰神器）</span><span class="zh">你的车真好看 / 你狗太可爱了 / 你们这小镇真不错。</span></li>
+        <li><span class="en">“Alright, take care — have a good one!”（自然收尾）</span><span class="zh">行，保重——玩得开心！</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 文化点</p><ul>
+        <li><span class="en"><b>“How are you?” 是问候不是问诊</b>，对方不想听你真实状况，回一句 “Good, you?” 微笑即可。这是美式社交第一课。</span></li>
+        <li><span class="en">陌生人搭话（电梯、排队、加油）很正常，<b>不是别有用心</b>，礼貌接一两句再各走各的，显得自在。</span></li>
+        <li><span class="en">夸别人（车、狗、衣服、小镇）是最高效的破冰，美国人很受用，会立刻热络。</span></li>
+        <li><span class="en">收尾不用复杂：<b>“Have a good one!” / “Take care!” / “Safe travels!”</b> 三选一，转身就走，毫不尴尬。</span></li>
+        <li><span class="en"><b>话题安全区</b>：天气、风景、行程、运动、狗、吃的。<b>避雷</b>：政治、宗教、收入、年龄、体重——美国人对这些很敏感。</span></li>
+      </ul></div>
+    </div></details>
+  </section>
+
+  <!-- ===================== CH 14 ===================== -->
+  <section class="chap" id="c14">
+    <h3>可选 · 如果租了摩托</h3>
+    <div class="ct">摩托相关 Riding 🏍️</div>
+    <div class="cd">你这趟是 Hertz 汽车自驾，<b>本章为可选/备用</b>——万一临时想在某站租台摩托（EagleRider 最大连锁，能租 BMW GS / 哈雷），或路上想跟本地骑士聊两句车。语气 <b>casual、行话拉满</b>。</div>
+
+    <details class="sc" open><summary><span class="ico">🏍️</span><span class="st">租摩托 Rent a bike：取车 · 押金 · 保险 · 头盔<span class="zh">EagleRider 柜台全流程 + 还车</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · EagleRider 柜台</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, I've got a reservation for a BMW R1250GS for two days. Do you guys rent gear too — helmet and jacket?</p><p class="zh">嗨，我订了台 BMW R1250GS，两天。你们也租装备吗——头盔、骑行服？</p></div></div>
+        <div class="turn them"><span class="who">Staff</span><div class="b"><p class="en">We do — helmet's included, jacket and gloves are a small daily add-on. I'll need your motorcycle license, a credit card for the deposit, and you'll initial the damage sheet.</p><p class="zh">租——头盔免费含，骑行服和手套每天小额加租。需要你的摩托驾照、一张押金信用卡，再在验车单上签字。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Here's my license and the translation. What's the deposit, and what does the insurance cover?</p><p class="zh">这是我的驾照和翻译件。押金多少？保险保什么？</p></div></div>
+        <div class="turn them"><span class="who">Staff</span><div class="b"><p class="en">Two grand hold on the card. Basic coverage has a $2,000 deductible; you can buy it down to zero for $25 a day. Tank's full, bring it back full.</p><p class="zh">卡上押 2000。基础保险自付额 $2000，可以每天 $25 买到零自付。油是满的，满油还。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">I'll take the zero-deductible. Can we do a walk-around so we log any existing scratches?</p><p class="zh">我买零自付。能一起绕车验一下，把已有划痕记上吗？</p></div></div>
+        <div class="turn them"><span class="who">Staff</span><div class="b"><p class="en">Smart. Let's mark 'em up. Panniers are included, USB's under the seat. Drop-off's by 6, fuel receipt please.</p><p class="zh">明智。我们标上。边箱含，USB 在座垫下。6 点前还，记得带加油小票。</p></div></div>
+      </div>
+      <div class="blk hear"><p class="h">🎧 可能这么说 / 行话</p><ul>
+        <li><span class="en">“You riding two-up?” / “Need a top case or just the panniers?”</span><span class="zh">带人骑吗（双载）？/ 要尾箱还是只要边箱？</span></li>
+        <li><span class="en">“What's your riding experience?” / “Ridden a big adv bike before?”</span><span class="zh">骑龄多久？/ 骑过大趟车吗？</span></li>
+        <li><span class="en">“Tank bag, GPS mount, heated grips are all on there.”</span><span class="zh">油箱包、GPS 支架、加热把手都有。</span></li>
+        <li><span class="en">“Bring it back on time or it's a late fee per hour.”</span><span class="zh">按时还，超时按小时收费。</span></li>
+      </ul></div>
+      <div class="blk note"><p class="h">📌 行话 / 注意</p><ul>
+        <li><span class="en"><b>租摩托要专门的摩托驾照（motorcycle endorsement/license）</b>+ 翻译件。美国大店：<b>EagleRider</b>（BMW/哈雷/各种 adv），按天租 + 押金 + 保险买断（buy-down deductible）。</span></li>
+        <li><span class="en">行话：<b>adv bike</b>（拉力/探险车，GS 就是）、<b>two-up</b>（双载）、<b>panniers/saddlebags</b>（边箱）、<b>top case</b>（尾箱）、<b>gear</b>（护具装备）、<b>ATGATT</b>（All The Gear All The Time，全程穿齐护具）。</span></li>
+        <li><span class="en">取车<b>绕车拍照验损（walk-around）</b>、确认<b>满油还</b>、问<b>有无 buy-down 把自付额降到 0</b>——和租车一个逻辑。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🤙</span><span class="st">和本地骑士搭话 Rider talk<span class="zh">加油站/观景台聊 GS、路线、改装</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 观景台停车场</p>
+        <div class="turn them"><span class="who">Rider</span><div class="b"><p class="en">Hey man, nice GS! That the 1250? How's she treating ya?</p><p class="zh">嘿哥们，GS 真漂亮！1250 的吧？骑着咋样？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Yeah, the 1250 Adventure — it's a rental, but man, this thing eats up the miles. You ride?</p><p class="zh">对，1250 Adventure——租的，不过这车跑长途是真舒服。你也骑？</p></div></div>
+        <div class="turn them"><span class="who">Rider</span><div class="b"><p class="en">Twenty years. I'm on the GSA too, the older boxer. Where you headed?</p><p class="zh">骑二十年了。我也是 GSA，老款水平对置。你往哪儿去？</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Up toward Yellowstone. Any roads around here worth the detour?</p><p class="zh">往黄石方向。这附近有值得绕路的好道吗？</p></div></div>
+        <div class="turn them"><span class="who">Rider</span><div class="b"><p class="en">Oh yeah — take the Beartooth Pass if it's open. Switchbacks for days, best road in the country. Watch for gravel up top though.</p><p class="zh">那必须的——Beartooth 山口开的话一定走。无数回头弯，全美最棒的路。不过山顶注意有碎石。</p></div></div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Sweet, I'll check it out. Love the setup on yours — those crash bars and the aux lights.</p><p class="zh">太好了，我去看看。你这车改得真带劲——这护杠和辅助灯。</p></div></div>
+        <div class="turn them"><span class="who">Rider</span><div class="b"><p class="en">Thanks! Touratech bars, did 'em myself. Ride safe out there, brother. Keep the rubber side down!</p><p class="zh">谢了！Touratech 护杠，自己装的。路上注意安全，兄弟。轮子朝下别摔！</p></div></div>
+      </div>
+      <div class="blk note"><p class="h">📌 骑士行话 / 文化点</p><ul>
+        <li><span class="en"><b>骑士见面爱夸车、问路线，超友好。</b>常用：<b>“How's she treating ya?”</b>（骑着咋样）、<b>“Where you headed?”</b>（去哪）、<b>“You been riding long?”</b>（骑多久了）。</span></li>
+        <li><span class="en">改装件 = <b>mods</b>：crash bars（护杠）、aux/auxiliary lights（辅助灯）、skid plate（护板）、aftermarket exhaust（社外排气）、tank bag、heated grips。夸一句 “Love the setup!”（这套改装真不错）最受用。</span></li>
+        <li><span class="en">告别经典语：<b>“Ride safe!” / “Keep the rubber side down!”</b>（轮子朝下=别摔，骑士黑话）/ <b>“Two wheels, brother.”</b></span></li>
+        <li><span class="en">路上骑士互相<b>低伸左手/两指朝下</b>致意 = <b>“the wave / biker wave”</b>，回一个即可，瞬间同道中人。</span></li>
+        <li><span class="en">GS 全称 <b>Gelände/Straße</b>（德语 越野/公路），GSA = GS Adventure（大油箱长途版）。boxer = 水平对置发动机。</span></li>
+      </ul></div>
+    </div></details>
+
+    <details class="sc"><summary><span class="ico">🛠️</span><span class="st">配件店买东西 + 路边故障求助<span class="zh">摩托店买护目镜/手套，抛锚拦人帮忙</span></span><span class="tw">›</span></summary>
+    <div class="body">
+      <div class="dlg">
+        <p class="lead">完整对话 · 摩托配件店 + 路边</p>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hi, I'm looking for a clear visor for a Shoei, some summer gloves, and a chain lube.</p><p class="zh">嗨，我想找 Shoei 的透明镜片、夏季手套，还有链条油。</p></div></div>
+        <div class="turn them"><span class="who">Staff</span><div class="b"><p class="en">Visors are on the wall behind you — what model lid? Gloves are over here. Chain lube's in the maintenance aisle.</p><p class="zh">镜片在你身后墙上——哪款头盔？手套在这边。链条油在保养货架。</p></div></div>
+        <div class="narr">— 路边摩托打不着，拦了个骑士 —</div>
+        <div class="turn you"><span class="who">你</span><div class="b"><p class="en">Hey, sorry to bug you — my bike won't fire up, I think the battery's dead. Got any way to jump it, or know a shop nearby?</p><p class="zh">嘿不好意思打扰——我车打不着，估计电瓶没电。能搭个电吗，或知道附近有店吗？</p></div></div>
+        <div class="turn them"><span class="who">Rider</span><div class="b"><p class="en">No worries. I've got a jump pack in my top case — let's give it a shot. If that's no good, there's a dealer about 15 miles back.</p><p class="zh">没事。我尾箱有个应急搭电宝——试试。不行的话，往回 15 英里有家经销店。</p></div></div>
+      </div>
+      <div class="blk note"><p class="h">📌 注意</p><ul>
+        <li><span class="en">头盔口语 = <b>“lid”</b>，镜片 = <b>visor / shield</b>，护目镜 = goggles。链条油 = chain lube。摩托店：<b>RevZilla(网)、Cycle Gear(实体连锁)、dealer(品牌经销店)</b>。</span></li>
+        <li><span class="en">求助开场 <b>“Sorry to bug you, but…”</b>（不好意思打扰）很地道、不卑不亢。搭电宝 = <b>jump pack / jump starter</b>。</span></li>
+        <li><span class="en">摩托道路救援同样可买（很多保险/会员含 towing），或叫你租车行的 roadside。荒野骑行务必提前查清救援电话和信号点。</span></li>
+      </ul></div>
+    </div></details>
+  </section>
+
+  <!--CHAPTERS-END-->
+
+</main>
+
+<footer>
+  <div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px">Safe travels — 一路平安 🚗</div>
+  为 Jiaxi & Xulin 的 2026.6 美西自驾定制 · 内容为语言练习用<br>
+  地名/场馆名为公开信息，不含任何个人隐私 · Tap 顶部「EN / 中」可切换沉浸模式
+</footer>
+
+<button class="up" id="up" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// language toggle
+const seg=document.getElementById('lang');
+seg.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  [...seg.children].forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  document.body.classList.remove('hide-zh','hide-en');
+  if(b.dataset.l==='en')document.body.classList.add('hide-zh');
+  if(b.dataset.l==='zh')document.body.classList.add('hide-en');
+});
+// expand/collapse all
+function allDetails(open){document.querySelectorAll('details.sc').forEach(d=>d.open=open);}
+// back to top
+const up=document.getElementById('up');
+addEventListener('scroll',()=>{up.classList.toggle('show',scrollY>700)},{passive:true});
+</script>
+</body>
+</html>
